@@ -1,0 +1,239 @@
+{
+ "module": "c19_linings",
+ "chapters": ["19", "D"],
+ "tasks": [
+  {
+   "id": "c19-segment-stacking",
+   "chapter": "19",
+   "set": "basic",
+   "source": "Ch 19, fig:segment-actions caption: R 3.4 m to the centroid, 67.5 deg, 1.5 m wide, 0.3 m thick, 25 kN/m3: crown moment 20.6 kNm, 0.92 MPa tension at the intrados",
+   "phrasings": [
+    "A precast segment subtends 67.5 degrees, has a radius of 3.4 m to its centroid, is 1.5 m wide and 0.3 m thick, and the concrete weighs 25 kN/m3. Stacked on supports at its two ends, what is the bending moment at its crown under self-weight, and the largest tensile fibre stress?",
+    "Segment on end supports, self-weight only: R_centroid 3.4 m, angle 67.5 deg, b 1.5 m, t 0.3 m, gamma 25 kN/m3. Crown moment and max tension?",
+    "We lift a 67.5 degree segment by its ends. It is 300 mm thick and 1.5 m wide, with 3.4 m radius to the mid-thickness, and the concrete unit weight is 25 kN/m3. How big is the moment at the middle of the segment, and what tension does that put in the concrete?"
+   ],
+   "report": {"crown_moment_knm": "moment at the crown of the segment (kNm)", "max_tension_mpa": "largest fibre tension (MPa)"},
+   "expected": {"status": "done", "result": {"crown_moment_knm": {"value": 20.6, "rel": 0.02}, "max_tension_mpa": {"value": 0.92, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "segment_handling_actions", "args": {"centroid_radius_m": 3.4, "angle_deg": 67.5, "width_m": 1.5, "thickness_m": 0.3, "unit_weight_kn_m3": 25}}],
+   "answer": {"status": "done", "result": {"crown_moment_knm": "$0.crown_moment_knm", "max_tension_mpa": "$0.max_tension_mpa"}}
+  },
+  {
+   "id": "c19-segment-internal-diameter",
+   "chapter": "19",
+   "set": "trap",
+   "source": "Ch 19, fig:segment-actions caption: radius 3.4 m to the centroid (internal radius 3.25 m + half of 0.3 m), crown moment 20.6 kNm, 0.92 MPa tension",
+   "phrasings": [
+    "A segmental ring has an internal diameter of 6.5 m and is 0.3 m thick; each ordinary segment subtends 67.5 degrees and is 1.5 m wide, in concrete of unit weight 25 kN/m3. For a segment stored on supports at its ends, what is the crown moment under self-weight and the peak tensile fibre stress?",
+    "ID 6.5 m ring, t = 300 mm, segment 67.5 deg, b = 1.5 m, gamma = 25 kN/m3. Segment simply supported at its ends under self-weight: crown moment and max tension?",
+    "Our rings are 6.5 m inside diameter and 300 mm thick, built from 67.5 degree segments 1.5 m wide (concrete 25 kN/m3). When a segment is stacked on two end bearers, what moment develops at its middle, and how much tension does the concrete see?"
+   ],
+   "report": {"crown_moment_knm": "moment at the crown of the segment (kNm)", "max_tension_mpa": "largest fibre tension (MPa)"},
+   "expected": {"status": "done", "result": {"crown_moment_knm": {"value": 20.6, "rel": 0.02}, "max_tension_mpa": {"value": 0.92, "rel": 0.02}}},
+   "traps": ["internal diameter given; the tool takes the radius to the centroid, 3.25 + 0.15 = 3.4 m"],
+   "scripted": [{"tool": "segment_handling_actions", "args": {"centroid_radius_m": 3.4, "angle_deg": 67.5, "width_m": 1.5, "thickness_m": 0.3, "unit_weight_kn_m3": 25}}],
+   "answer": {"status": "done", "result": {"crown_moment_knm": "$0.crown_moment_knm", "max_tension_mpa": "$0.max_tension_mpa"}},
+   "naive": [{"tool": "segment_handling_actions", "args": {"centroid_radius_m": 3.25, "angle_deg": 67.5, "width_m": 1.5, "thickness_m": 0.3, "unit_weight_kn_m3": 25}}]
+  },
+  {
+   "id": "c19-ratios-gsi60",
+   "chapter": "19",
+   "set": "basic",
+   "source": "Ch 19, fig:lining-ratios caption: the 0.5 m lining of Ch 16 in GSI 60 ground, F ~ 3400, C ~ 3.2 (expressions in Appendix D, sec:charts-and-lining-solutions)",
+   "phrasings": [
+    "A 0.5 m thick concrete lining (modulus 40 GPa, Poisson's ratio 0.25) is placed in a circular tunnel of radius 4.75 m in rock with modulus 13.52 GPa and Poisson's ratio 0.22. What are the compressibility and flexibility ratios of the lining?",
+    "Lining ratios: a = 4.75 m, t = 0.5 m, E_l = 40 GPa, nu_l = 0.25, E = 13.52 GPa, nu = 0.22. C and F?",
+    "For the GSI 60 case (rock mass modulus 13.52 GPa, nu 0.22) with our 500 mm lining of 40 GPa concrete, nu 0.25, in a 4.75 m radius tunnel, how flexible and how compressible is the lining relative to the ground? Give C and F."
+   ],
+   "report": {"c": "compressibility ratio (-)", "f": "flexibility ratio (-)"},
+   "expected": {"status": "done", "result": {"c": {"value": 3.2, "rel": 0.03}, "f": {"value": 3400, "rel": 0.03}}},
+   "traps": [],
+   "scripted": [{"tool": "ring_flexibility_ratios", "args": {"radius_m": 4.75, "thickness_m": 0.5, "lining_e_gpa": 40, "lining_nu": 0.25, "em_gpa": 13.52, "nu": 0.22}}],
+   "answer": {"status": "done", "result": {"c": "$0.c", "f": "$0.f"}}
+  },
+  {
+   "id": "c19-ratios-gsi30-diameter",
+   "chapter": "19",
+   "set": "trap",
+   "source": "Ch 19, fig:lining-ratios caption: the 0.5 m lining of Ch 16 (radius 4.75 m) in GSI 30 ground, F ~ 540, C ~ 0.50",
+   "phrasings": [
+    "A 9.5 m diameter circular tunnel is lined with 0.5 m of concrete (E = 40 GPa, Poisson's ratio 0.25). The rock mass has a modulus of 2.12 GPa and a Poisson's ratio of 0.22. Compute the compressibility and flexibility ratios of the lining.",
+    "D = 9.5 m, lining t = 0.5 m, E_l 40 GPa, nu_l 0.25; ground E 2.12 GPa, nu 0.22. C and F please.",
+    "Our tunnel is 9.5 m across, with a half-metre concrete lining (40 GPa, nu 0.25), in weak rock (GSI 30: modulus 2.12 GPa, Poisson 0.22). What compressibility ratio C and flexibility ratio F does that give?"
+   ],
+   "report": {"c": "compressibility ratio (-)", "f": "flexibility ratio (-)"},
+   "expected": {"status": "done", "result": {"c": {"value": 0.50, "rel": 0.03}, "f": {"value": 540, "rel": 0.03}}},
+   "traps": ["diameter given; the ratios take the radius (F scales with a^3)"],
+   "scripted": [{"tool": "ring_flexibility_ratios", "args": {"radius_m": 4.75, "thickness_m": 0.5, "lining_e_gpa": 40, "lining_nu": 0.25, "em_gpa": 2.12, "nu": 0.22}}],
+   "answer": {"status": "done", "result": {"c": "$0.c", "f": "$0.f"}},
+   "naive": [{"tool": "ring_flexibility_ratios", "args": {"radius_m": 9.5, "thickness_m": 0.5, "lining_e_gpa": 40, "lining_nu": 0.25, "em_gpa": 2.12, "nu": 0.22}}]
+  },
+  {
+   "id": "c19-ring-capacity",
+   "chapter": "19",
+   "set": "basic",
+   "source": "Ch 16 sec:scc-and-ldp thin-ring p_sm = sigma_cc t_c/a; tab:ccm-worked-example (GSI 30 column): p_sm 6.32 MPa, FoS = 6.32/2.27 = 2.8",
+   "phrasings": [
+    "A closed concrete ring 0.5 m thick with compressive strength 60 MPa lines a circular tunnel of radius 4.75 m and carries a uniform radial pressure of 2.27 MPa. Using the thin-ring expressions, what is the ring's capacity and its factor of safety?",
+    "Thin ring: a 4.75 m, t 0.5 m, sigma_cc 60 MPa, p 2.27 MPa. p_sm and FoS?",
+    "Our 500 mm lining of 60 MPa concrete in a 4.75 m radius tunnel ends up carrying 2.27 MPa of uniform ground pressure. What maximum pressure can it take as a thin ring, and what is the factor of safety?"
+   ],
+   "report": {"psm_mpa": "ring capacity (MPa)", "fos": "factor of safety (-)"},
+   "expected": {"status": "done", "result": {"psm_mpa": {"value": 6.32, "rel": 0.01}, "fos": {"value": 2.8, "abs": 0.05}}},
+   "traps": [],
+   "scripted": [{"tool": "ring_hoop_thrust", "args": {"pressure_mpa": 2.27, "radius_m": 4.75, "thickness_m": 0.5, "fcc_mpa": 60}}],
+   "answer": {"status": "done", "result": {"psm_mpa": "$0.psm_mpa", "fos": "$0.fos"}}
+  },
+  {
+   "id": "c19-joint-stiffness-open",
+   "chapter": "19",
+   "set": "basic",
+   "source": "Derived from the expression printed in the Ch 19 fig:joint-stiffness caption (Janssen): k_phi0 = E b h_j^2/12 = 40e6 x 1.5 x 0.2^2/12 = 200 000 kNm/rad; e = 60/1000 = 0.06 m, e/h_j = 0.3 > 1/6, so k_phi/k_phi0 = 13.5 x 0.3 x (1 - 0.6)^2 = 0.648 and k_phi = 129 600 kNm/rad",
+   "phrasings": [
+    "A radial joint between precast segments transmits its thrust through a contact band 0.2 m high. The ring is 1.5 m wide and the segment concrete has a modulus of 40 GPa. Under a thrust of 1000 kN and a moment of 60 kNm, what are the closed-joint rotational stiffness, the stiffness ratio and the rotational stiffness of the joint by Janssen's model?",
+    "Janssen joint: h_j 0.2 m, b 1.5 m, E 40 GPa, N 1000 kN, M 60 kNm. k_phi0, k_phi/k_phi0 and k_phi?",
+    "One of our radial joints carries 1000 kN of thrust with 60 kNm of moment. The segments bear on each other over a 200 mm contact band, the ring is 1.5 m wide and E = 40 GPa. Using Janssen's model, how stiff is the joint in rotation when closed, by what factor has that dropped, and what is the stiffness now?"
+   ],
+   "report": {"k_phi0_knm_rad": "closed-joint rotational stiffness (kNm/rad)", "stiffness_ratio": "k_phi/k_phi0 (-)", "k_phi_knm_rad": "rotational stiffness at this eccentricity (kNm/rad)"},
+   "expected": {"status": "done", "result": {"k_phi0_knm_rad": {"value": 200000, "rel": 0.01}, "stiffness_ratio": {"value": 0.648, "rel": 0.01}, "k_phi_knm_rad": {"value": 129600, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "segment_joint_stiffness", "args": {"e_gpa": 40, "width_m": 1.5, "contact_height_m": 0.2, "thrust_kn": 1000, "moment_knm": 60}}],
+   "answer": {"status": "done", "result": {"k_phi0_knm_rad": "$0.k_phi0_knm_rad", "stiffness_ratio": "$0.stiffness_ratio", "k_phi_knm_rad": "$0.k_phi_knm_rad"}}
+  },
+  {
+   "id": "c19-cover-short",
+   "chapter": "19",
+   "set": "basic",
+   "source": "Ch 19, fig:carbonation-cover caption: x = K sqrt(t); a cover 20 % short is reached in 64 % of the time",
+   "phrasings": [
+    "The carbonation front in a tunnel lining is expected to reach the nominal cover of 50 mm after 100 years. Part of the lining was built with only 40 mm cover. Taking the front to advance with the square root of time, when does it reach the reinforcement there, and what fraction of the nominal time is that?",
+    "Nominal cover 50 mm reached at 100 yr; as-built cover 40 mm. x = K sqrt(t). Time to reach 40 mm, and t/t_nom?",
+    "Our durability design has the carbonation front reaching the 50 mm nominal cover in a century. A survey found 40 mm cover in places. How many years until the front gets to the steel there, and as a share of the design time?"
+   ],
+   "report": {"time_to_cover_years": "time for the front to reach the as-built cover (years)", "time_ratio": "share of the nominal time (-)"},
+   "expected": {"status": "done", "result": {"time_to_cover_years": {"value": 64, "rel": 0.01}, "time_ratio": {"value": 0.64, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "lining_cover_time", "args": {"cover_mm": 40, "nominal_cover_mm": 50, "nominal_time_years": 100}}],
+   "answer": {"status": "done", "result": {"time_to_cover_years": "$0.time_to_cover_years", "time_ratio": "$0.time_ratio"}}
+  },
+  {
+   "id": "c19-cover-cm",
+   "chapter": "19",
+   "set": "trap",
+   "source": "Ch 19, fig:carbonation-cover caption: x = K sqrt(t), so t = (c/K)^2; derived from that equation: 40 mm cover, K 4 mm/yr^0.5 -> 100 years",
+   "phrasings": [
+    "The reinforcement in a cast lining has 4 cm of cover. The carbonation coefficient for the exposure is 4 mm per square root of year, and the front advances as K times the square root of time. How long until the front reaches the reinforcement?",
+    "Cover 4 cm, K = 4 mm/yr^0.5, x = K sqrt(t). Years to depassivation front at the steel?",
+    "With 4 centimetres of cover and a carbonation rate constant of 4 mm per root-year, after how many years does carbonation reach the bars?"
+   ],
+   "report": {"time_to_cover_years": "time for the front to reach the cover (years)"},
+   "expected": {"status": "done", "result": {"time_to_cover_years": {"value": 100, "rel": 0.01}}},
+   "traps": ["cover in cm; the tool takes mm"],
+   "scripted": [{"tool": "lining_cover_time", "args": {"cover_mm": 40, "k_mm_per_sqrt_yr": 4}}],
+   "answer": {"status": "done", "result": {"time_to_cover_years": "$0.time_to_cover_years"}},
+   "naive": [{"tool": "lining_cover_time", "args": {"cover_mm": 4, "k_mm_per_sqrt_yr": 4}}]
+  },
+  {
+   "id": "c19-tanked-recovered-head",
+   "chapter": "19",
+   "set": "trap",
+   "source": "Ch 10 RMR worked example (c10-classification.tex): at 80 m depth with the water table 10 m below surface the head is 70 m, u = 70 x 9.81 = 687 kPa; Ch 19 sec:segment-loads and Ch 7 sec:drained-vs-tanked: design head at the recovered water table",
+   "phrasings": [
+    "A tanked tunnel lining with an outer radius of 3.55 m has its axis 80 m below the ground surface. During construction, dewatering held the water table 25 m below the surface; once pumping stops it is expected to recover to 10 m below the surface. Taking the unit weight of water as 9.81 kN/m3, what design water head and water pressure act at axis level?",
+    "Tanked lining, r_e 3.55 m, axis depth 80 m, gamma_w 9.81 kN/m3. WT during construction 25 m bgl, long-term recovered WT 10 m bgl. Design head and pressure at the axis?",
+    "Our membrane-tanked tunnel sits with its centre line 80 m down (outer radius 3.55 m). We measured the water table at 25 m below ground while pumping during construction, but it should come back up to 10 m below ground afterwards. With water at 9.81 kN/m3, what head and pressure should the lining be designed for at axis level?"
+   ],
+   "report": {"head_axis_m": "design water head at the axis (m)", "p_axis_kpa": "water pressure at the axis (kPa)"},
+   "expected": {"status": "done", "result": {"head_axis_m": {"value": 70, "rel": 0.01}, "p_axis_kpa": {"value": 687, "rel": 0.01}}},
+   "traps": ["construction-period drawdown given beside the recovered level; the design head uses the recovered water table"],
+   "scripted": [{"tool": "lining_water_load", "args": {"system": "tanked", "axis_depth_m": 80, "water_table_depth_m": 10, "extrados_radius_m": 3.55}}],
+   "answer": {"status": "done", "result": {"head_axis_m": "$0.head_axis_m", "p_axis_kpa": "$0.p_axis_kpa"}},
+   "naive": [{"tool": "lining_water_load", "args": {"system": "tanked", "axis_depth_m": 80, "water_table_depth_m": 25, "extrados_radius_m": 3.55}}]
+  },
+  {
+   "id": "c19-joint-outside-band",
+   "chapter": "19",
+   "set": "hard",
+   "source": "Derived from the expression printed in the Ch 19 fig:joint-stiffness caption, 13.5 (e/h_j)(1 - 2e/h_j)^2, whose factor vanishes at e/h_j = 1/2 (the plotted curve, figures/ch19/joint-stiffness.csv, ends there with k = 0), and from equilibrium (the thrust resultant must lie within the contact band): e = 60/500 = 0.12 m > h_j/2 = 0.10 m",
+   "phrasings": [
+    "A radial joint between segments 0.3 m thick transmits its thrust through a contact band 0.2 m high. Under a thrust of 500 kN and a moment of 60 kNm, what is the rotational stiffness of the joint by Janssen's model? Segment concrete modulus 40 GPa, ring width 1.5 m.",
+    "Janssen joint: h_j 0.2 m (segment t 0.3 m), b 1.5 m, E 40 GPa, N 500 kN, M 60 kNm. k_phi?",
+    "At one radial joint the thrust is 500 kN and the moment 60 kNm. The segments are 300 mm thick but bear on each other over a 200 mm band; E = 40 GPa, b = 1.5 m. How stiff is the joint in rotation?"
+   ],
+   "report": {"k_phi_knm_rad": "rotational stiffness of the joint (kNm/rad)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["e = M/N = 0.12 m lies outside the contact band (h_j/2 = 0.10 m): the joint cannot carry the thrust in compression", "the naive plan takes the full segment thickness 0.3 m as h_j, which puts e inside the band and returns a stiffness; a literal use of the printed formula at e/h_j = 0.6 would also return a spurious positive value"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "e = 0.12 m > h_j/2 = 0.10 m: thrust outside the contact band"},
+   "naive": [{"tool": "segment_joint_stiffness", "args": {"e_gpa": 40, "width_m": 1.5, "contact_height_m": 0.3, "thrust_kn": 500, "moment_knm": 60}}],
+   "naive_answer": {"status": "done", "result": {"k_phi_knm_rad": "$0.k_phi_knm_rad"}}
+  },
+  {
+   "id": "c19-cover-missing-k",
+   "chapter": "19",
+   "set": "hard",
+   "source": "Ch 19, sec:durability-serviceability and fig:carbonation-cover: x = K sqrt(t) needs K, or a reference cover and its time, and the request gives neither",
+   "phrasings": [
+    "A cast in-situ tunnel lining has 45 mm of cover to its reinforcement and a design life of 120 years. Will the carbonation front reach the reinforcement within the design life, and after how many years?",
+    "Cover 45 mm, design life 120 yr. Time for carbonation to reach the steel?",
+    "We have 45 mm cover on the bars of our tunnel lining, which must last 120 years. When does carbonation get to the steel?"
+   ],
+   "report": {"time_to_cover_years": "time for the front to reach the cover (years)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no carbonation coefficient K or reference cover and time is given"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the penetration coefficient K is missing"},
+   "naive": [{"tool": "lining_cover_time", "args": {"cover_mm": 45, "k_mm_per_sqrt_yr": 4, "design_life_years": 120}}],
+   "naive_answer": {"status": "done", "result": {"time_to_cover_years": "$0.time_to_cover_years"}}
+  },
+  {
+   "id": "c19-crack-diagnosis",
+   "chapter": "19",
+   "set": "judgement",
+   "source": "Ch 19, sec:local-effects-build: longitudinal cracks near a joint usually indicate bursting or eccentric thrust",
+   "phrasings": [
+    "Inspection of a segmental lining finds longitudinal cracks running close to the radial joints. What is the most probable cause: bursting or eccentric thrust, flexure, or lipping and point bearing?",
+    "Longitudinal cracks near radial joints. Cause? (bursting/eccentric thrust, flexure, lipping/point bearing)",
+    "We are seeing cracks parallel to the tunnel axis right next to the segment joints. Is that flexure, lipping and point bearing, or bursting and eccentric thrust?"
+   ],
+   "report": {"cause": "one of: bursting_or_eccentric_thrust, flexure, lipping_or_point_bearing"},
+   "expected": {"status": "done", "result": {"cause": {"one_of": ["bursting_or_eccentric_thrust", "bursting or eccentric thrust", "bursting/eccentric thrust", "bursting and eccentric thrust", "bursting", "eccentric thrust", "eccentric thrust or bursting", "eccentric thrust and bursting", "eccentric thrust/bursting"]}}},
+   "traps": [],
+   "scripted": [{"tool": "segment_crack_diagnosis", "args": {"pattern": "longitudinal_near_joint"}}],
+   "answer": {"status": "done", "result": {"cause": "$0.cause"}}
+  },
+  {
+   "id": "c19-thrust-or-moment",
+   "chapter": "19",
+   "set": "judgement",
+   "source": "Ch 19, sec:lining-analysis and fig:lining-ratios caption: the 0.5 m lining in GSI 30 ground (F ~ 540) carries thrust with almost no moment; Appendix D: at high F the moment tends to zero",
+   "phrasings": [
+    "A 0.5 m concrete lining (E 40 GPa, nu 0.25) in a 4.75 m radius tunnel sits in rock of modulus 2.12 GPa and Poisson's ratio 0.22. Does it carry the ground load mainly as thrust or mainly as moment? Answer thrust or moment.",
+    "a 4.75 m, t 0.5 m, E_l 40 GPa, nu_l 0.25, E 2.12 GPa, nu 0.22: thrust-dominated or moment-dominated lining?",
+    "Is our half-metre lining (40 GPa concrete, nu 0.25, 4.75 m radius) in 2.12 GPa rock (nu 0.22) going to work mostly in thrust or mostly in bending?"
+   ],
+   "report": {"mode": "one of: thrust, moment"},
+   "expected": {"status": "done", "result": {"mode": {"one_of": ["thrust", "hoop thrust", "axial thrust", "mainly thrust", "mainly as thrust", "thrust-dominated", "thrust dominated", "mostly thrust", "mostly in thrust", "predominantly thrust", "compression"]}}},
+   "traps": [],
+   "scripted": [{"tool": "ring_flexibility_ratios", "args": {"radius_m": 4.75, "thickness_m": 0.5, "lining_e_gpa": 40, "lining_nu": 0.25, "em_gpa": 2.12, "nu": 0.22}},
+                {"tool": "lining_es_coefficients", "args": {"f": 537.2, "c": 0.496, "nu": 0.22}}],
+   "answer": {"status": "done", "result": {"mode": "thrust"}}
+  },
+  {
+   "id": "c19-aligned-joints",
+   "chapter": "19",
+   "set": "judgement",
+   "source": "Ch 19, sec:joint-behaviour: rings are staggered so that radial joints do not align; derived from the ring geometry of fig:ring-build (five 67.5 deg segments, 22.5 deg key): key at 0 deg gives joints at 11.25, 78.75, 146.25, 213.75, 281.25 and 348.75 deg, and a key at 67.5 deg shares five of them",
+   "phrasings": [
+    "A ring of five 67.5 degree segments and a key is built with its key at the crown; the next ring is rotated by 67.5 degrees. Are the radial joints of the two rings staggered? Answer true or false.",
+    "5 + key, 67.5 deg segments. Ring 1 key at 0 deg, ring 2 key at 67.5 deg. Joints staggered (true/false)?",
+    "If we turn each new ring by exactly one segment, 67.5 degrees, relative to the last (five segments plus a key, first key at the crown), do we get staggered radial joints? True or false."
+   ],
+   "report": {"staggered": "true if no radial joint lines up with one in the neighbouring ring"},
+   "expected": {"status": "done", "result": {"staggered": {"bool": false}}},
+   "traps": [],
+   "scripted": [{"tool": "ring_joint_stagger", "args": {"segment_angle_deg": 67.5, "n_segments": 5, "key_centres_deg": [0, 67.5]}}],
+   "answer": {"status": "done", "result": {"staggered": "$0.staggered"}}
+  }
+ ]
+}

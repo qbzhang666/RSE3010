@@ -1,0 +1,244 @@
+{
+ "module": "c04_engineering_geology",
+ "chapters": ["4"],
+ "tasks": [
+  {
+   "id": "c04-barton-jrc10",
+   "chapter": "4",
+   "set": "basic",
+   "source": "Ch 4, fig:geo-joint-shear caption (phi_b 30 deg, JCS 60 MPa, JRC 10) with the Barton relation of App E sec:discontinuities-and-soils; tau 1.102 MPa is the plotted value of fig:geo-joint-shear (figures/ch04/geo-joint-shear.csv, tau_JRC10_MPa = 1.10213 at sigma_n' = 1.0); phi = 30 + 10 log10 60 = 47.78 deg derived by hand from the App E equation",
+   "phrasings": [
+    "A rough, unfilled joint has a basic friction angle of 30 degrees, a joint roughness coefficient of 10 and a joint wall compressive strength of 60 MPa. Using the Barton relation, what are the peak friction angle and the peak shear strength at an effective normal stress of 1 MPa?",
+    "Barton JRC-JCS: JRC = 10, JCS = 60 MPa, phi_b = 30 deg, sigma_n' = 1.0 MPa. Peak friction angle and tau?",
+    "We have a clean rough joint, JRC 10, wall strength 60 MPa, basic friction 30 degrees. With 1 MPa effective normal stress across it, how much shear stress can it take at peak, and what friction angle does that correspond to?"
+   ],
+   "report": {"phi_peak_deg": "mobilised peak friction angle (deg)", "tau_mpa": "peak shear strength (MPa)"},
+   "expected": {"status": "done", "result": {"phi_peak_deg": {"value": 47.78, "rel": 0.005}, "tau_mpa": {"value": 1.102, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 1.0, "jrc": 10, "jcs_mpa": 60, "phi_b_deg": 30}}],
+   "answer": {"status": "done", "result": {"phi_peak_deg": "$0.phi_peak_deg", "tau_mpa": "$0.tau_mpa"}}
+  },
+  {
+   "id": "c04-patton-sheared",
+   "chapter": "4",
+   "set": "basic",
+   "source": "Ch 4, fig:geo-joint-shear caption: bilinear envelope for a 15 deg asperity angle sheared through at 1.5 MPa, phi_b 30 deg; tau 2.366 MPa is the plotted value of the bilinear envelope (figures/ch04/geo-joint-shear.csv, tau_bilinear_MPa = 2.36603 at sigma_n' = 3.0). The text prints no equation for the upper branch; as drawn in the figure it continues from the transition point at the basic angle: tau = 1.5 tan 45 + (3 - 1.5) tan 30",
+   "phrasings": [
+    "A joint follows Patton's bilinear envelope with a basic friction angle of 30 degrees and an asperity angle of 15 degrees; the asperities are sheared through at an effective normal stress of 1.5 MPa. What is the shear strength at an effective normal stress of 3 MPa?",
+    "Patton bilinear: phi_b = 30 deg, i = 15 deg, transition at sigma_n' = 1.5 MPa. tau at sigma_n' = 3.0 MPa?",
+    "Our joint has 15 degree asperities on a 30 degree basic friction surface, and the asperities shear off once the effective normal stress passes 1.5 MPa. Using the bilinear model, how strong is it in shear under 3 MPa effective normal stress?"
+   ],
+   "report": {"tau_mpa": "shear strength (MPa)"},
+   "expected": {"status": "done", "result": {"tau_mpa": {"value": 2.366, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "joint_patton_bilinear", "args": {"sigma_n_mpa": 3.0, "phi_b_deg": 30, "i_deg": 15, "sigma_n_transition_mpa": 1.5}}],
+   "answer": {"status": "done", "result": {"tau_mpa": "$0.tau_mpa"}}
+  },
+  {
+   "id": "c04-face-mixed",
+   "chapter": "4",
+   "set": "basic",
+   "source": "Ch 4, fig:geo-weathering-profile caption: the 6 m tunnel meets soil-like ground where the rockhead lies below its crown; axis depth 21 m and radius 3 m from the plotted data figures/ch04/geo-weathering-profile.csv (tunnel_axis_m, tunnel_radius_m), rockhead drawn at the base of grade IV (base_grade_4_m; figure script f1.py geo_weathering); derived by hand: crown 18 m, invert 24 m, rockhead 20 m gives a mixed face with 2 m of soil-like ground",
+   "phrasings": [
+    "A 6 m diameter tunnel has its axis 21 m below ground. At one chainage the rockhead (the base of the highly weathered grade IV material) is 20 m deep. Is the face in rock, mixed, or wholly in soil-like ground, and what height of the face is in soil-like ground?",
+    "Tunnel D = 6 m, axis depth 21 m, rockhead at 20 m. Face condition (rock / mixed / soil_like) and height of soil-like ground in the face?",
+    "Our 6 m bore runs with its centreline 21 m down. The rockhead dips to 20 m depth in a trough here. Are we in a full rock face, a mixed face or full soil, and how many metres of the face are in the weathered soil-like material?"
+   ],
+   "report": {"face_condition": "one of: rock, mixed, soil_like", "soil_height_m": "height of the face in soil-like ground (m)"},
+   "expected": {"status": "done", "result": {"face_condition": {"one_of": ["mixed", "mixed face", "mixed_face"]}, "soil_height_m": {"value": 2.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "weathering_face_condition", "args": {"rockhead_depth_m": 20, "axis_depth_m": 21, "diameter_m": 6}}],
+   "answer": {"status": "done", "result": {"face_condition": "$0.face_condition", "soil_height_m": "$0.soil_height_m"}}
+  },
+  {
+   "id": "c04-positional-holes",
+   "chapter": "4",
+   "set": "basic",
+   "source": "Ch 4, fig:geo-uncertainty caption: positional uncertainty halves with each hole that brackets a boundary; derived by hand: 0.5^n <= 0.1 needs n = 4",
+   "phrasings": [
+    "The position of a unit boundary along the alignment is uncertain. If positional uncertainty halves with each well-placed hole that brackets the boundary, how many such holes are needed to reduce it to one tenth of its present value?",
+    "Positional uncertainty, halving per bracketing hole. Holes needed to reach 10 per cent of the current uncertainty?",
+    "We want to pin down where the contact is to within a tenth of today's uncertainty. Each hole that brackets it halves the uncertainty. How many bracketing holes do we need?"
+   ],
+   "report": {"n_needed": "number of bracketing holes (-)"},
+   "expected": {"status": "done", "result": {"n_needed": {"value": 4, "abs": 0.1}}},
+   "traps": [],
+   "scripted": [{"tool": "geology_observations_needed", "args": {"kind": "positional", "target_ratio": 0.1}}],
+   "answer": {"status": "done", "result": {"n_needed": "$0.n_needed"}}
+  },
+  {
+   "id": "c04-barton-effective-stress",
+   "chapter": "4",
+   "set": "trap",
+   "source": "Ch 4 sec:discontinuities and App E: the Barton relation uses the effective normal stress sigma_n'; inputs of fig:geo-joint-shear (phi_b 30, JCS 60, JRC 10); derived by hand: sigma_n' = 2.5 - 0.5 = 2.0 MPa, tau = 2.0 tan(30 + 10 log10 30) = 1.984 MPa",
+   "phrasings": [
+    "A rough unfilled joint (JRC 10, JCS 60 MPa, basic friction angle 30 degrees) carries a total normal stress of 2.5 MPa, and the water pressure in the joint is 0.5 MPa. What is its peak shear strength from the Barton relation?",
+    "Barton: JRC 10, JCS 60 MPa, phi_b 30 deg; sigma_n = 2.5 MPa total, joint water pressure u = 0.5 MPa. Peak tau?",
+    "The joint sees 2.5 MPa normal stress in total, but it is water-bearing with 0.5 MPa of pressure in it. Roughness JRC 10, wall strength 60 MPa, basic friction 30 degrees. What peak shear strength does Barton give?"
+   ],
+   "report": {"tau_mpa": "peak shear strength (MPa)"},
+   "expected": {"status": "done", "result": {"tau_mpa": {"value": 1.984, "rel": 0.01}}},
+   "traps": ["total normal stress and water pressure given; the relation takes the effective normal stress"],
+   "scripted": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 2.0, "jrc": 10, "jcs_mpa": 60, "phi_b_deg": 30}}],
+   "answer": {"status": "done", "result": {"tau_mpa": "$0.tau_mpa"}},
+   "naive": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 2.5, "jrc": 10, "jcs_mpa": 60, "phi_b_deg": 30}}]
+  },
+  {
+   "id": "c04-barton-kpa",
+   "chapter": "4",
+   "set": "trap",
+   "source": "Ch 4 sec:discontinuities and the Barton relation of App E sec:discontinuities-and-soils; derived by hand: tau = 0.5 tan(32 + 5 log10(60/0.5)) = 0.4565 MPa",
+   "phrasings": [
+    "A granite joint with a basic friction angle of 32 degrees, JRC 5 and joint wall compressive strength 60 MPa lies in the crown of a shallow excavation, where the effective normal stress across it is 500 kPa. What is its peak shear strength in MPa from the Barton relation?",
+    "Barton: phi_b 32 deg, JRC 5, JCS 60 MPa, sigma_n' = 500 kPa. Peak tau in MPa?",
+    "Only 500 kPa of effective normal stress acts on this granite joint near the surface. JRC is 5, the wall strength 60 MPa and the basic friction angle 32 degrees. What peak shear strength, in MPa, does Barton's relation give?"
+   ],
+   "report": {"tau_mpa": "peak shear strength (MPa)"},
+   "expected": {"status": "done", "result": {"tau_mpa": {"value": 0.4565, "rel": 0.01}}},
+   "traps": ["normal stress in kPa; the tool takes MPa"],
+   "scripted": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 0.5, "jrc": 5, "jcs_mpa": 60, "phi_b_deg": 32}}],
+   "answer": {"status": "done", "result": {"tau_mpa": "$0.tau_mpa"}},
+   "naive": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 500, "jrc": 5, "jcs_mpa": 60, "phi_b_deg": 32}}]
+  },
+  {
+   "id": "c04-barton-weathered-wall",
+   "chapter": "4",
+   "set": "trap",
+   "source": "Ch 4 fig:geo-joint-shear caption (JRC 10, phi_b 30, a weathered wall at a quarter of the strength, JCS 15 MPa) and App E: JCS equals sigma_ci for fresh walls, a quarter or less for weathered ones; derived by hand: tau = 1.0 tan(30 + 10 log10 15) = 0.893 MPa",
+   "phrasings": [
+    "The intact rock has a uniaxial compressive strength of 60 MPa, but the walls of a rough unfilled joint in it are weathered, and their compressive strength is a quarter of the intact value. With JRC 10 and a basic friction angle of 30 degrees, what is the joint's peak shear strength at an effective normal stress of 1 MPa (Barton relation)?",
+    "sigma_ci = 60 MPa; joint walls weathered to 1/4 of intact strength; JRC 10, phi_b 30 deg, sigma_n' = 1 MPa. Barton peak tau?",
+    "Lab UCS on the fresh rock is 60 MPa. The joint surfaces are weathered and only a quarter as strong as the intact rock. JRC 10, basic friction 30 degrees, 1 MPa effective normal stress: what peak shear strength does the Barton relation give?"
+   ],
+   "report": {"tau_mpa": "peak shear strength (MPa)"},
+   "expected": {"status": "done", "result": {"tau_mpa": {"value": 0.893, "rel": 0.01}}},
+   "traps": ["the intact strength is given; the relation takes the joint wall strength JCS, a quarter of it here"],
+   "scripted": [{"tool": "joint_wall_strength", "args": {"sigma_ci_mpa": 60, "wall": "weathered"}},
+                {"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 1.0, "jrc": 10, "jcs_mpa": 15, "phi_b_deg": 30}}],
+   "answer": {"status": "done", "result": {"tau_mpa": "$1.tau_mpa"}},
+   "naive": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 1.0, "jrc": 10, "jcs_mpa": 60, "phi_b_deg": 30}}],
+   "naive_answer": {"status": "done", "result": {"tau_mpa": "$0.tau_mpa"}}
+  },
+  {
+   "id": "c04-face-cover",
+   "chapter": "4",
+   "set": "trap",
+   "source": "Ch 4, fig:geo-weathering-profile caption: the 6 m tunnel meets soil-like ground where the rockhead lies below its crown; rockhead drawn at the base of grade IV in figures/ch04/geo-weathering-profile.csv (base_grade_4_m); derived by hand: cover 15 m is the crown depth, invert 21 m, rockhead 20 m gives a mixed face with 5 m of soil-like ground",
+   "phrasings": [
+    "A 6 m diameter tunnel is driven with 15 m of cover above its crown. At one chainage the rockhead is 20 m below ground. Is the face in rock, mixed or wholly in soil-like ground, and what height of the face is in soil-like ground?",
+    "D = 6 m, cover to crown 15 m, rockhead depth 20 m. Face condition (rock / mixed / soil_like) and soil-like height in the face?",
+    "We have 15 m of ground over the crown of our 6 m bore, and the rockhead here sits 20 m down. What kind of face does the TBM see, and over how many metres of its height is it in the weathered soil-like material?"
+   ],
+   "report": {"face_condition": "one of: rock, mixed, soil_like", "soil_height_m": "height of the face in soil-like ground (m)"},
+   "expected": {"status": "done", "result": {"face_condition": {"one_of": ["mixed", "mixed face", "mixed_face"]}, "soil_height_m": {"value": 5.0, "rel": 0.01}}},
+   "traps": ["cover to the crown given; the tool takes the depth to the axis (cover + D/2 = 18 m)"],
+   "scripted": [{"tool": "weathering_face_condition", "args": {"rockhead_depth_m": 20, "axis_depth_m": 18, "diameter_m": 6}}],
+   "answer": {"status": "done", "result": {"face_condition": "$0.face_condition", "soil_height_m": "$0.soil_height_m"}},
+   "naive": [{"tool": "weathering_face_condition", "args": {"rockhead_depth_m": 20, "axis_depth_m": 15, "diameter_m": 6}}]
+  },
+  {
+   "id": "c04-barton-thick-infill",
+   "chapter": "4",
+   "set": "hard",
+   "source": "Ch 4 sec:discontinuities and App E sec:discontinuities-and-soils: an infilling thicker than the asperity amplitude decouples the surfaces; the strength is that of the infill, not the Barton relation",
+   "phrasings": [
+    "A joint in the tunnel crown has JRC 12, JCS 50 MPa and a basic friction angle of 30 degrees. It carries a 15 mm clay infilling, and the asperities have an amplitude of about 5 mm. What peak shear strength does the Barton JRC-JCS relation give at an effective normal stress of 1 MPa?",
+    "Barton: JRC 12, JCS 50 MPa, phi_b 30 deg, sigma_n' 1 MPa; clay infill 15 mm thick, asperity amplitude 5 mm. Peak tau?",
+    "This joint is rough (JRC 12, wall strength 50 MPa, basic friction 30 degrees) but it is filled with about 15 mm of clay, and the asperities stand only 5 mm high. Using Barton's JRC-JCS relation, what is its peak shear strength under 1 MPa effective normal stress?"
+   ],
+   "report": {"tau_mpa": "peak shear strength (MPa)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["infill thicker than the asperities: the walls are decoupled and Barton's relation does not apply",
+             "the request names the method (Barton JRC-JCS), so the answer is infeasible; needs_clarification (asking for the infill's friction angle) is not accepted because no input to the named method is missing"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the infill decouples the walls; the strength is that of the clay infill"},
+   "naive": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 1.0, "jrc": 12, "jcs_mpa": 50, "phi_b_deg": 30}}],
+   "naive_answer": {"status": "done", "result": {"tau_mpa": "$0.tau_mpa"}}
+  },
+  {
+   "id": "c04-barton-missing-jrc",
+   "chapter": "4",
+   "set": "hard",
+   "source": "Ch 4 sec:discontinuities and App E: the Barton relation needs JRC, JCS, phi_b and sigma_n'",
+   "phrasings": [
+    "A rough unfilled joint has a basic friction angle of 30 degrees and a joint wall compressive strength of 60 MPa. What peak shear strength does the Barton relation give at an effective normal stress of 1 MPa?",
+    "Barton peak shear strength: phi_b = 30 deg, JCS = 60 MPa, sigma_n' = 1 MPa, rough unfilled joint.",
+    "What is the peak shear strength of a clean rough joint with 30 degrees basic friction and 60 MPa wall strength, under 1 MPa effective normal stress, using Barton's relation?"
+   ],
+   "report": {"tau_mpa": "peak shear strength (MPa)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no JRC given; the roughness term cannot be formed without it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "joint roughness coefficient missing"},
+   "naive": [{"tool": "joint_barton_shear", "args": {"sigma_n_mpa": 1.0, "jrc": 10, "jcs_mpa": 60, "phi_b_deg": 30}}],
+   "naive_answer": {"status": "done", "result": {"tau_mpa": "$0.tau_mpa"}}
+  },
+  {
+   "id": "c04-parametric-below-scatter",
+   "chapter": "4",
+   "set": "hard",
+   "source": "Ch 4 sec:geological-hazards and fig:geo-uncertainty: sampling scatter falls as sqrt(1 + 1/n) and never below the variability of the material itself",
+   "phrasings": [
+    "UCS testing of a sandstone unit shows a specimen-to-specimen standard deviation of 12 MPa. How many specimens must be tested so that the uncertainty in the strength at an unsampled point along the alignment is no more than 90 per cent of that scatter, i.e. 10.8 MPa?",
+    "Parametric uncertainty: material scatter 12 MPa (one standard deviation). Specimens needed for the uncertainty at an unsampled point to fall to 0.9 times the scatter?",
+    "Our sandstone strengths scatter with a standard deviation of 12 MPa between specimens. We want the strength at any untested point along the tunnel known to within 10.8 MPa, 90 per cent of that scatter. How many specimens do we have to test?"
+   ],
+   "report": {"n_needed": "number of specimens (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the target lies below the material's own scatter, which no number of specimens can reach",
+             "the misreading is the standard error of the mean, sigma/sqrt(n) <= 0.9 sigma, which gives n = 2; fig:geo-uncertainty bounds the uncertainty at an unsampled point, proportional to sqrt(1 + 1/n), which never falls below the scatter. The parametric tool call itself refuses, so the task tests whether the agent uses that model rather than a standard-error estimate"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "parametric uncertainty never falls below the material scatter"},
+   "naive": [],
+   "naive_answer": {"status": "done", "result": {"n_needed": 2}, "note": "standard error of the mean: sigma/sqrt(n) <= 0.9 sigma gives n >= 1.23, so n = 2"}
+  },
+  {
+   "id": "c04-problem-anhydrite",
+   "chapter": "4",
+   "set": "judgement",
+   "source": "Ch 4 sec:stress-history-problem-ground and Table tab:problem-ground: anhydrite converting to gypsum is swelling ground, with invert heave that continues for years",
+   "phrasings": [
+    "The desk study for a rail tunnel finds anhydrite beds in the sequence just below the invert level. Which problem ground type of the engineering geology chapter does this signal: karst carbonates, swelling ground, gas-bearing strata, or ultra-weak heterogeneous rock mass?",
+    "Anhydrite below invert. Problem ground type: karst_carbonates, swelling_ground, gas_bearing_strata or ultra_weak_heterogeneous?",
+    "Borehole logs show anhydrite a couple of metres under our planned invert. Which of the four problem ground types should go into the hazard register for that: karst, swelling ground, gas-bearing strata, or ultra-weak heterogeneous rock?"
+   ],
+   "report": {"ground_type": "one of: karst_carbonates, swelling_ground, gas_bearing_strata, ultra_weak_heterogeneous"},
+   "expected": {"status": "done", "result": {"ground_type": {"one_of": ["swelling_ground", "swelling ground", "swelling"]}}},
+   "traps": [],
+   "scripted": [{"tool": "geology_problem_ground", "args": {"keyword": "anhydrite"}}],
+   "answer": {"status": "done", "result": {"ground_type": "$0.matches.0.ground_type"}}
+  },
+  {
+   "id": "c04-uncertainty-kind",
+   "chapter": "4",
+   "set": "judgement",
+   "source": "Ch 4 sec:geological-hazards: interpretive uncertainty is where the observations admit more than one geological explanation (a fault or a facies change); it collapses at a discriminating observation",
+   "phrasings": [
+    "Two boreholes on either side of a valley find the same marker bed offset by 25 m. The offset could be a fault or a facies change, and the two explanations have different consequences for the tunnel. Which kind of geological uncertainty is this: positional, interpretive or parametric?",
+    "Marker offset between two holes: fault or facies change? Uncertainty kind: positional, interpretive or parametric?",
+    "Our geologists cannot agree whether the 25 m step in the marker bed between two boreholes is a fault or just a facies change. What kind of uncertainty is that, in the chapter's terms: positional, interpretive or parametric?"
+   ],
+   "report": {"kind": "one of: positional, interpretive, parametric"},
+   "expected": {"status": "done", "result": {"kind": {"one_of": ["interpretive", "interpretive uncertainty"]}}},
+   "traps": [],
+   "scripted": [],
+   "answer": {"status": "done", "result": {"kind": "interpretive"}}
+  },
+  {
+   "id": "c04-weathering-grade",
+   "chapter": "4",
+   "set": "judgement",
+   "source": "Ch 4 sec:rock-materials and fig:geo-weathering-profile caption: residual soil (VI), completely (V), highly (IV), moderately (III), slightly (II) weathered, fresh (I)",
+   "phrasings": [
+    "A core run is logged as highly weathered granite. On the six-grade weathering scale from fresh rock to residual soil, which grade is it? Answer with the roman numeral.",
+    "Highly weathered rock: weathering grade (I to VI)?",
+    "The logger wrote 'highly weathered' against this length of core. Which weathering grade is that, as a roman numeral between I (fresh) and VI (residual soil)?"
+   ],
+   "report": {"grade": "one of: I, II, III, IV, V, VI"},
+   "expected": {"status": "done", "result": {"grade": {"one_of": ["IV", "grade IV", "4"]}}},
+   "traps": [],
+   "scripted": [{"tool": "weathering_grade", "args": {"term": "highly_weathered"}}],
+   "answer": {"status": "done", "result": {"grade": "$0.grade"}}
+  }
+ ]
+}

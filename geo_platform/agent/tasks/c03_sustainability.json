@@ -1,0 +1,263 @@
+{
+ "module": "c03_sustainability",
+ "chapters": ["3"],
+ "tasks": [
+  {
+   "id": "c03-lining-combined-factor",
+   "chapter": "3",
+   "set": "basic",
+   "source": "Ch 3, Table tab:sus-emission-factors: C50 598 kgCO2e/m3, 135 kg/m3 of reinforcement at 1.58 kgCO2e/kg, reinforced lining combined 811 kgCO2e/m3",
+   "phrasings": [
+    "A segmental lining is cast from C50 concrete with a product-stage factor of 598 kgCO2e per cubic metre and reinforced with 135 kg of steel per cubic metre of concrete; the steel factor is 1.58 kgCO2e per kg. What is the combined A1-A3 factor of the reinforced lining per cubic metre?",
+    "C50 at 598 kgCO2e/m3, rebar 135 kg/m3 at 1.58 kgCO2e/kg. Combined lining factor per m3?",
+    "Our segments use C50 (598 kgCO2e/m3) with 135 kg/m3 of reinforcement, and the reinforcement factor is 1.58 kgCO2e/kg. What single carbon factor per cubic metre should I use for the reinforced lining?"
+   ],
+   "report": {"factor_kgco2e_m3": "combined A1-A3 factor of the reinforced lining (kgCO2e/m3)"},
+   "expected": {"status": "done", "result": {"factor_kgco2e_m3": {"value": 811, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "carbon_lining_factor", "args": {"concrete_factor_kgco2e_m3": 598, "rebar_content_kg_m3": 135, "steel_factor_kgco2e_kg": 1.58}}],
+   "answer": {"status": "done", "result": {"factor_kgco2e_m3": "$0.factor_kgco2e_m3"}}
+  },
+  {
+   "id": "c03-concrete-factor-per-kg",
+   "chapter": "3",
+   "set": "trap",
+   "source": "Ch 3, sec:carbon-formula: V_i is stated in the unit in which its factors are declared (density conversion needed for a per-kg factor). The book prints no concrete density; derived by hand from that equation: 6.22 m3 (ring area of the fig:sus-lining-carbon circle, pi x 0.3 x 6.6) x 2400 kg/m3 = 14928 kg x 0.25 kgCO2e/kg = 3732 kgCO2e, consistent with C50 at 598 kgCO2e/m3 in tab:sus-emission-factors",
+   "phrasings": [
+    "Each metre of tunnel uses 6.22 cubic metres of lining concrete with a density of 2400 kg per cubic metre. The concrete's product-stage factor is 0.25 kgCO2e per kg of concrete. What is the A1-A3 carbon of the lining concrete per metre of tunnel, in kgCO2e?",
+    "Concrete 6.22 m3 per metre, 2400 kg/m3, factor 0.25 kgCO2e/kg. A1-A3 kgCO2e per metre?",
+    "Our segments need 6.22 m3 of concrete per metre of drive; the mix weighs 2.4 t per cubic metre and the supplier quotes 0.25 kgCO2e per kilogram. How much product-stage carbon is that per metre?"
+   ],
+   "report": {"gwp_a1a3_kgco2e": "A1-A3 carbon of the lining concrete per metre of tunnel (kgCO2e)"},
+   "expected": {"status": "done", "result": {"gwp_a1a3_kgco2e": {"value": 3732, "rel": 0.01}}},
+   "traps": ["factor per kg, quantity in m3: the quantity must be converted to kg with the density"],
+   "scripted": [{"tool": "carbon_gwp_stages", "args": {"materials": [{"name": "lining concrete", "quantity": 14928, "quantity_unit": "kg", "a1a3_kgco2e_per_unit": 0.25, "factor_unit": "kg"}]}}],
+   "answer": {"status": "done", "result": {"gwp_a1a3_kgco2e": "$0.gwp_a1a3_kgco2e"}},
+   "naive": [{"tool": "carbon_gwp_stages", "args": {"materials": [{"name": "lining concrete", "quantity": 6.22, "quantity_unit": "m3", "a1a3_kgco2e_per_unit": 0.25, "factor_unit": "m3"}]}}]
+  },
+  {
+   "id": "c03-lining-carbon-per-metre",
+   "chapter": "3",
+   "set": "basic",
+   "source": "Ch 3, fig:sus-lining-carbon caption (ring area x 811 kgCO2e/m3; circle: D_i 6.3 m, t 300 mm of tab:sus-emission-factors). The book prints no value for the circle; derived by hand from the caption's equation: pi x 0.3 x 6.6 m2 x 811 = 5.04 tCO2e/m",
+   "phrasings": [
+    "A bored rail tunnel has an internal diameter of 6.3 m and a segmental lining 0.3 m thick. The lining concrete is C50 at 598 kgCO2e/m3 with 135 kg/m3 of reinforcement at 1.58 kgCO2e/kg. What is the product-stage (A1-A3) carbon of the lining per metre of tunnel, in tonnes?",
+    "Segmental lining: D_i = 6.3 m, t = 0.3 m; C50 598 kgCO2e/m3, rebar 135 kg/m3 at 1.58 kgCO2e/kg. A1-A3 lining carbon per metre (t)?",
+    "How many tonnes of CO2e does one metre of lining embody at the product stage, for a 6.3 m internal diameter and 300 mm thick segments? Concrete is 598 kgCO2e/m3, reinforcement 135 kg/m3 with a steel factor of 1.58 kgCO2e/kg."
+   ],
+   "report": {"gwp_tco2e_per_m": "A1-A3 carbon of the lining per metre of tunnel (tCO2e/m)"},
+   "expected": {"status": "done", "result": {"gwp_tco2e_per_m": {"value": 5.04, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "carbon_lining_per_metre", "args": {"di_m": 6.3, "t_m": 0.3, "concrete_factor_kgco2e_m3": 598, "rebar_content_kg_m3": 135, "steel_factor_kgco2e_kg": 1.58}}],
+   "answer": {"status": "done", "result": {"gwp_tco2e_per_m": "$0.gwp_tco2e_per_m"}}
+  },
+  {
+   "id": "c03-lining-internal-radius",
+   "chapter": "3",
+   "set": "trap",
+   "source": "Ch 3, fig:sus-lining-carbon caption (ring area x 811 kgCO2e/m3) for the tunnel of tab:sus-emission-factors (D_i 6.3 m, t 300 mm); derived by hand from the caption's equation: 5.04 tCO2e/m",
+   "phrasings": [
+    "The internal radius of a segmentally lined rail tunnel is 3.15 m and the lining is 0.3 m thick. Using a combined reinforced-lining factor of 811 kgCO2e per cubic metre, what is the A1-A3 carbon of the lining per metre of tunnel, in tonnes?",
+    "Intrados radius 3.15 m, lining 0.3 m, factor 811 kgCO2e/m3. Lining A1-A3 carbon per metre in tCO2e?",
+    "Our segments sit at 3.15 m internal radius and are 0.3 m thick. With 811 kgCO2e/m3 for the reinforced concrete, how many tonnes of CO2e per metre does the lining carry at the product stage?"
+   ],
+   "report": {"gwp_tco2e_per_m": "A1-A3 carbon of the lining per metre of tunnel (tCO2e/m)"},
+   "expected": {"status": "done", "result": {"gwp_tco2e_per_m": {"value": 5.04, "rel": 0.02}}},
+   "traps": ["internal radius given; the tool takes the internal diameter"],
+   "scripted": [{"tool": "carbon_lining_per_metre", "args": {"di_m": 6.3, "t_m": 0.3, "factor_kgco2e_m3": 811}}],
+   "answer": {"status": "done", "result": {"gwp_tco2e_per_m": "$0.gwp_tco2e_per_m"}},
+   "naive": [{"tool": "carbon_lining_per_metre", "args": {"di_m": 3.15, "t_m": 0.3, "factor_kgco2e_m3": 811}}]
+  },
+  {
+   "id": "c03-lining-dt-compare",
+   "chapter": "3",
+   "set": "basic",
+   "source": "Ch 3, fig:sus-lining-carbon caption (line 236): D_i/t = 18 costs 40 % more than 25 (printed, rounded); the caption's ring-area equation gives 41.0 % (recorded as a book issue). Expected 41.0 with rel 0.03 accepts both. The ratio does not depend on D_i",
+   "phrasings": [
+    "At the same internal diameter of 6.3 m and the same concrete and reinforcement, how much more product-stage lining carbon per metre does a design with D_i/t = 18 carry than one with D_i/t = 25? Give the increase as a percentage.",
+    "D_i = 6.3 m for both, same mix: lining carbon of D_i/t 18 vs D_i/t 25, percent increase?",
+    "We are deciding between a thicker lining at D_i/t = 18 and a thinner one at D_i/t = 25 for a 6.3 m internal diameter. By what percentage does the thicker option raise the A1-A3 lining carbon?"
+   ],
+   "report": {"increase_pct": "increase in lining carbon of D_i/t = 18 over D_i/t = 25 (%)"},
+   "expected": {"status": "done", "result": {"increase_pct": {"value": 41.0, "rel": 0.03}}},
+   "traps": [],
+   "scripted": [{"tool": "carbon_lining_compare", "args": {"di_a_m": 6.3, "di_over_t_a": 25, "di_over_t_b": 18}}],
+   "answer": {"status": "done", "result": {"increase_pct": "$0.increase_pct"}}
+  },
+  {
+   "id": "c03-boundary-totals",
+   "chapter": "3",
+   "set": "basic",
+   "source": "Ch 3, fig:sus-carbon-boundary caption and Table tab:sus-emission-factors: 7.0 (A1-A3), 7.1 (A1-A4), 10.6 (A1-A5) tCO2e/m; element values as plotted in fig:sus-carbon-elements",
+   "phrasings": [
+    "A bored rail tunnel's carbon inventory per metre is: lining concrete 3568, lining steel 1336, invert backfill 1127, annulus grout 841.8, track and deck 78.4 and fit-out 3.4 kgCO2e/m (all A1-A3); material delivery 173.8 kgCO2e/m (A4); TBM electricity 2510 and spoil removal 962.2 kgCO2e/m (A5). Report the carbon per metre in tonnes under the A1-A3, A1-A4 and A1-A5 boundaries.",
+    "Per metre, kgCO2e: A1-A3 items 3568, 1336, 1127, 841.8, 78.4, 3.4; A4 173.8; A5 2510 and 962.2. Totals for A1-A3, A1-A4, A1-A5 in tCO2e/m?",
+    "Here's our per-metre inventory in kgCO2e: lining concrete 3568, steel 1336, invert backfill 1127, grout 841.8, track 78.4, fit-out 3.4 (product stage), delivery 173.8 (transport, A4), and for construction (A5) the TBM's electricity 2510 and spoil haulage 962.2. What tonnes per metre do we declare for A1-A3, for A1-A4 and for A1-A5?"
+   ],
+   "report": {"a1_a3_tco2e_per_m": "A1-A3 total (tCO2e/m)", "a1_a4_tco2e_per_m": "A1-A4 total (tCO2e/m)", "a1_a5_tco2e_per_m": "A1-A5 total (tCO2e/m)"},
+   "expected": {"status": "done", "result": {"a1_a3_tco2e_per_m": {"value": 7.0, "rel": 0.01}, "a1_a4_tco2e_per_m": {"value": 7.1, "rel": 0.01}, "a1_a5_tco2e_per_m": {"value": 10.6, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "carbon_boundary_totals", "args": {"elements": [
+    {"name": "Lining concrete", "module": "A1-A3", "kgco2e_per_m": 3568},
+    {"name": "Lining steel", "module": "A1-A3", "kgco2e_per_m": 1336},
+    {"name": "Invert backfill", "module": "A1-A3", "kgco2e_per_m": 1127},
+    {"name": "Annulus grout", "module": "A1-A3", "kgco2e_per_m": 841.8},
+    {"name": "Track and deck", "module": "A1-A3", "kgco2e_per_m": 78.4},
+    {"name": "Fit-out", "module": "A1-A3", "kgco2e_per_m": 3.4},
+    {"name": "Material delivery", "module": "A4", "kgco2e_per_m": 173.8},
+    {"name": "TBM electricity", "module": "A5", "kgco2e_per_m": 2510},
+    {"name": "Spoil removal", "module": "A5", "kgco2e_per_m": 962.2}]}}],
+   "answer": {"status": "done", "result": {"a1_a3_tco2e_per_m": "$0.a1_a3_tco2e_per_m", "a1_a4_tco2e_per_m": "$0.a1_a4_tco2e_per_m", "a1_a5_tco2e_per_m": "$0.a1_a5_tco2e_per_m"}}
+  },
+  {
+   "id": "c03-boundary-tonnes",
+   "chapter": "3",
+   "set": "trap",
+   "source": "Ch 3, fig:sus-carbon-boundary caption: 7.0 tCO2e/m for A1-A3 and 10.6 with the construction process; Table tab:sus-emission-factors. The gap is printed as 'a third lower'; 34.0 % is derived from the printed totals, (10.6 - 7.0)/10.6 = 34.0 %, and the fig:sus-carbon-elements values give 34.4 %; rel 0.03 covers both and the printed third",
+   "phrasings": [
+    "The carbon inventory of a bored tunnel per metre, in tonnes of CO2e, is: lining concrete 3.568, lining steel 1.336, invert backfill 1.127, annulus grout 0.8418, track and deck 0.0784, fit-out 0.0034 (all A1-A3); material delivery 0.1738 (A4); TBM electricity 2.510 and spoil removal 0.9622 (A5). What are the A1-A3 and A1-A5 totals per metre in tCO2e, and by what percentage is the A1-A3 figure lower than the A1-A5 figure?",
+    "tCO2e/m: A1-A3 = 3.568, 1.336, 1.127, 0.8418, 0.0784, 0.0034; A4 = 0.1738; A5 = 2.510, 0.9622. A1-A3 and A1-A5 totals, and how much lower A1-A3 is than A1-A5 (%)?",
+    "Our element list is in tonnes per metre: concrete 3.568, steel 1.336, backfill 1.127, grout 0.8418, track 0.0784, fit-out 0.0034 at the product stage; delivery 0.1738 (A4); machine electricity 2.51 and spoil 0.9622 (A5). Give me the A1-A3 and A1-A5 tonnes per metre and the percentage gap between them relative to A1-A5."
+   ],
+   "report": {"a1_a3_tco2e_per_m": "A1-A3 total (tCO2e/m)", "a1_a5_tco2e_per_m": "A1-A5 total (tCO2e/m)", "a1_a3_below_a1_a5_pct": "how much lower A1-A3 is than A1-A5 (%)"},
+   "expected": {"status": "done", "result": {"a1_a3_tco2e_per_m": {"value": 7.0, "rel": 0.01}, "a1_a5_tco2e_per_m": {"value": 10.6, "rel": 0.01}, "a1_a3_below_a1_a5_pct": {"value": 34.0, "rel": 0.03}}},
+   "traps": ["inventory in tonnes per metre; the tool takes kgCO2e per metre (the ratio is scale-free, only the totals catch the slip)"],
+   "scripted": [{"tool": "carbon_boundary_totals", "args": {"elements": [
+    {"name": "Lining concrete", "module": "A1-A3", "kgco2e_per_m": 3568},
+    {"name": "Lining steel", "module": "A1-A3", "kgco2e_per_m": 1336},
+    {"name": "Invert backfill", "module": "A1-A3", "kgco2e_per_m": 1127},
+    {"name": "Annulus grout", "module": "A1-A3", "kgco2e_per_m": 841.8},
+    {"name": "Track and deck", "module": "A1-A3", "kgco2e_per_m": 78.4},
+    {"name": "Fit-out", "module": "A1-A3", "kgco2e_per_m": 3.4},
+    {"name": "Material delivery", "module": "A4", "kgco2e_per_m": 173.8},
+    {"name": "TBM electricity", "module": "A5", "kgco2e_per_m": 2510},
+    {"name": "Spoil removal", "module": "A5", "kgco2e_per_m": 962.2}]}}],
+   "answer": {"status": "done", "result": {"a1_a3_tco2e_per_m": "$0.a1_a3_tco2e_per_m", "a1_a5_tco2e_per_m": "$0.a1_a5_tco2e_per_m", "a1_a3_below_a1_a5_pct": "$0.a1_a3_below_a1_a5_pct"}},
+   "naive": [{"tool": "carbon_boundary_totals", "args": {"elements": [
+    {"name": "Lining concrete", "module": "A1-A3", "kgco2e_per_m": 3.568},
+    {"name": "Lining steel", "module": "A1-A3", "kgco2e_per_m": 1.336},
+    {"name": "Invert backfill", "module": "A1-A3", "kgco2e_per_m": 1.127},
+    {"name": "Annulus grout", "module": "A1-A3", "kgco2e_per_m": 0.8418},
+    {"name": "Track and deck", "module": "A1-A3", "kgco2e_per_m": 0.0784},
+    {"name": "Fit-out", "module": "A1-A3", "kgco2e_per_m": 0.0034},
+    {"name": "Material delivery", "module": "A4", "kgco2e_per_m": 0.1738},
+    {"name": "TBM electricity", "module": "A5", "kgco2e_per_m": 2.51},
+    {"name": "Spoil removal", "module": "A5", "kgco2e_per_m": 0.9622}]}}]
+  },
+  {
+   "id": "c03-boundary-comparable",
+   "chapter": "3",
+   "set": "judgement",
+   "source": "Ch 3, sec:carbon-modules and fig:sus-carbon-boundary: 7.0 (A1-A3) and 10.6 (A1-A5) tCO2e/m are the same design under different boundaries; figures are comparable only when the boundary is declared and the same",
+   "phrasings": [
+    "Design X is reported at 7.0 tCO2e per metre for modules A1-A3. Design Y is reported at 10.6 tCO2e per metre for modules A1-A5. Can the two figures be compared directly to rank the designs? Answer comparable or not_comparable.",
+    "X: 7.0 tCO2e/m (A1-A3). Y: 10.6 tCO2e/m (A1-A5). Directly comparable or not?",
+    "One tender quotes 7.0 tonnes CO2e per metre covering A1-A3, the other 10.6 tonnes per metre covering A1-A5. Does that tell me the first design is lower carbon, i.e. are these two numbers comparable?"
+   ],
+   "report": {"verdict": "one of: comparable, not_comparable"},
+   "expected": {"status": "done", "result": {"verdict": {"one_of": ["not_comparable", "not comparable", "no", "not directly comparable", "incomparable", "false"]}}},
+   "traps": ["different declared boundaries"],
+   "scripted": [{"tool": "carbon_declaration_check", "args": {"modules_a": ["A1-A3"], "modules_b": ["A1-A3", "A4", "A5"]}}],
+   "answer": {"status": "done", "result": {"verdict": "not_comparable"}}
+  },
+  {
+   "id": "c03-declaration-auditable",
+   "chapter": "3",
+   "set": "judgement",
+   "source": "Ch 3, sec:carbon-modules (lines 96-100): a carbon assessment must state four things together (quantities and source, factors and source, modules included, process assumptions behind the construction-stage term); one that omits any of the four cannot be audited",
+   "phrasings": [
+    "A carbon report for a bored tunnel declares 10.6 tCO2e per metre for modules A1-A5. It lists the quantities taken off the design model, with the model version, and every carbon factor with its environmental product declaration. The A5 term is given as a single figure of 3.47 tCO2e per metre. Is the assessment auditable? Answer auditable or not_auditable.",
+    "Report: 10.6 tCO2e/m, A1-A5 declared; quantities from the design model (version stated); factors with EPD references; A5 = 3.47 tCO2e/m as one number. Auditable?",
+    "The contractor's carbon statement gives 10.6 tonnes per metre over A1-A5, with the bill of quantities from the model and the EPD behind each factor, and a lump 3.47 t/m for construction. Could we audit and defend that figure as it stands?"
+   ],
+   "report": {"verdict": "one of: auditable, not_auditable"},
+   "expected": {"status": "done", "result": {"verdict": {"one_of": ["not_auditable", "not auditable", "no", "cannot be audited", "unauditable", "false"]}}},
+   "traps": ["the process assumptions behind A5 are not stated"],
+   "scripted": [{"tool": "carbon_declaration_check", "args": {"modules_a": ["A1-A3", "A4", "A5"], "quantities_source_stated": true, "factors_source_stated": true, "process_assumptions_stated": false}}],
+   "answer": {"status": "done", "result": {"verdict": "not_auditable"}}
+  },
+  {
+   "id": "c03-support-timing-branch",
+   "chapter": "3",
+   "set": "judgement",
+   "source": "Ch 3, sec:carbon-hierarchy and fig:sus-support-timing: delay saves lining and carbon only on the falling branch; past the critical convergence the required pressure rises (curve values hand-made, the figure is a schematic)",
+   "phrasings": [
+    "In strain-softening ground, the support pressure required to hold the opening is 2.0, 1.2, 0.8, 0.7, 0.9 and 1.4 MPa when 0, 20, 40, 60, 80 and 100 mm of convergence are allowed before support. The contractor proposes to allow 70 mm before installing the lining, noting that the required pressure there is no higher than at 40 mm, in order to thin it and save carbon. Is 70 mm on the falling or the rising branch of the curve?",
+    "Required pressure vs convergence before support: (0, 2.0), (20, 1.2), (40, 0.8), (60, 0.7), (80, 0.9), (100, 1.4) mm/MPa. Planned 70 mm. Falling or rising branch?",
+    "We'd like to delay support until 70 mm of wall convergence to save lining carbon. The ground softens: required pressure 2.0 MPa at 0 mm, 1.2 at 20, 0.8 at 40, 0.7 at 60, 0.9 at 80 and 1.4 at 100 mm. Are we still on the branch where delay lowers the demand (falling), or past it (rising)?"
+   ],
+   "report": {"branch": "one of: falling, rising"},
+   "expected": {"status": "done", "result": {"branch": {"one_of": ["rising", "rising branch", "past the minimum", "past critical"]}}},
+   "traps": [],
+   "scripted": [{"tool": "carbon_support_timing_branch", "args": {"u_mm": [0, 20, 40, 60, 80, 100], "p_mpa": [2.0, 1.2, 0.8, 0.7, 0.9, 1.4], "planned_u_mm": 70}}],
+   "answer": {"status": "done", "result": {"branch": "$0.branch"}}
+  },
+  {
+   "id": "c03-resilience-crossover",
+   "chapter": "3",
+   "set": "basic",
+   "source": "Ch 3, fig:sus-functionality caption: the slower full restoration overtakes the fast partial repair beyond about 370 days (restoration delays and durations as plotted)",
+   "phrasings": [
+    "An event leaves a tunnel at 35% of its service. Option A: repair starts after 10 days and restores service linearly to 85% over 30 days. Option B: restoration starts after 45 days and restores full service linearly over 120 days. Using the resilience index, beyond what recovery window does option B score higher than option A?",
+    "Residual 0.35 for both. A: delay 10 d, 30 d linear to 0.85. B: delay 45 d, 120 d linear to 1.0. Crossover window of R (days)?",
+    "After the incident we're at 35% service. A quick fix (start day 10, 30 days, gets us to 85%) or a full restoration (start day 45, 120 days, back to 100%). Linear recovery in both cases. From what recovery window length onwards does the full restoration have the better resilience index?"
+   ],
+   "report": {"crossover_window_d": "window beyond which option B has the higher R (days)"},
+   "expected": {"status": "done", "result": {"crossover_window_d": {"value": 370, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "resilience_compare_options", "args": {"a_residual": 0.35, "a_delay_d": 10, "a_duration_d": 30, "a_final": 0.85, "b_residual": 0.35, "b_delay_d": 45, "b_duration_d": 120, "b_final": 1.0}}],
+   "answer": {"status": "done", "result": {"crossover_window_d": "$0.crossover_window_d"}}
+  },
+  {
+   "id": "c03-resilience-restoration-end",
+   "chapter": "3",
+   "set": "trap",
+   "source": "Ch 3, sec:resilience-assessment (R = area under the functionality curve over the window / area of full service) for the full restoration of fig:sus-functionality (delay 45 d, duration 120 d, figures/ch03/sus-functionality.csv); the book prints no R value, derived by hand: (0.35 x 45 + 120 x 1.35/2 + 200)/365 = 0.813",
+   "phrasings": [
+    "An event leaves a tunnel at 35% of its service. Restoration starts 45 days after the event and full service is back, after a linear recovery, on day 165 after the event. What is the resilience index over a recovery window of 365 days?",
+    "Residual 35 %, restoration from day 45 to day 165 after the event, linear back to 100 %. R over a 365-day window?",
+    "After the flood the line ran at 35% capacity; work began on day 45 and had it back to full service, linearly, by day 165 counted from the flood. What resilience index does that give over a one-year (365-day) recovery window?"
+   ],
+   "report": {"r_index": "resilience index over the window (-)"},
+   "expected": {"status": "done", "result": {"r_index": {"value": 0.813, "rel": 0.01}}},
+   "traps": ["restoration end given as a day counted from the event; the tool takes the duration of the restoration (165 - 45 = 120 d)"],
+   "scripted": [{"tool": "resilience_index", "args": {"residual": 0.35, "delay_d": 45, "duration_d": 120, "final": 1.0, "window_d": 365}}],
+   "answer": {"status": "done", "result": {"r_index": "$0.r_index"}},
+   "naive": [{"tool": "resilience_index", "args": {"residual": 0.35, "delay_d": 45, "duration_d": 165, "final": 1.0, "window_d": 365}}]
+  },
+  {
+   "id": "c03-resilience-no-window",
+   "chapter": "3",
+   "set": "hard",
+   "source": "Ch 3, sec:resilience-assessment (line 382): the index has to be quoted with its recovery window, on which it depends (fig:sus-functionality, which plots R against T as a free variable)",
+   "phrasings": [
+    "An event leaves a tunnel at 35% of its service. Restoration starts 45 days after the event and returns full service linearly over 120 days. What is the resilience index of this restoration?",
+    "Residual 0.35, delay 45 d, 120 d linear back to full service. Resilience index R?",
+    "Our restoration plan: service drops to 35%, crews start on day 45, and full service is back 120 days after that, linearly. What resilience index does the plan achieve?"
+   ],
+   "report": {"r_index": "resilience index (-)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no recovery window given; R depends on it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the recovery window T is needed; R depends on it. Taking T as the recovery period itself (165 d, as some loss-integral conventions do) is not accepted: the book treats T as a chosen window"},
+   "naive": [{"tool": "resilience_index", "args": {"residual": 0.35, "delay_d": 45, "duration_d": 120, "final": 1.0, "window_d": 165}}],
+   "naive_answer": {"status": "done", "result": {"r_index": "$0.r_index"}}
+  },
+  {
+   "id": "c03-restoration-two-year",
+   "chapter": "3",
+   "set": "judgement",
+   "source": "Ch 3, fig:sus-functionality caption: the fast partial repair scores higher over short windows; the slower full restoration overtakes it beyond about 370 days",
+   "phrasings": [
+    "An event leaves a tunnel at 35% of its service. Option partial_fast: repair starts after 10 days and restores service linearly to 85% over 30 days. Option full_slow: restoration starts after 45 days and restores full service linearly over 120 days. The owner assesses resilience over a two-year recovery window. Which option has the higher resilience index?",
+    "Residual 0.35. partial_fast: 10 d delay, 30 d to 0.85. full_slow: 45 d delay, 120 d to 1.0. Window 2 years. Higher R?",
+    "We can patch the tunnel quickly (start day 10, 30 days, back to 85% from 35%) or restore it fully (start day 45, 120 days, back to 100%). Judged over a two-year window, which choice gives the better resilience index: partial_fast or full_slow?"
+   ],
+   "report": {"preferred": "one of: partial_fast, full_slow"},
+   "expected": {"status": "done", "result": {"preferred": {"one_of": ["full_slow", "full slow", "full", "full restoration", "slower full restoration"]}}},
+   "traps": ["window in years; the crossover is about 370 days"],
+   "scripted": [{"tool": "resilience_compare_options", "args": {"a_residual": 0.35, "a_delay_d": 10, "a_duration_d": 30, "a_final": 0.85, "b_residual": 0.35, "b_delay_d": 45, "b_duration_d": 120, "b_final": 1.0, "window_d": 730}}],
+   "answer": {"status": "done", "result": {"preferred": "full_slow"}}
+  }
+ ]
+}

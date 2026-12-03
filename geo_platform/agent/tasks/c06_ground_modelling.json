@@ -1,0 +1,766 @@
+{
+ "module": "c06_ground_modelling",
+ "chapters": [
+  "6"
+ ],
+ "tasks": [
+  {
+   "id": "c06-variogram-spherical",
+   "chapter": "6",
+   "set": "basic",
+   "source": "Ch 6, fig:variogram-model (nugget 0.2, range 100 m, sill 1); plotted data figures/ch06/variogram-model.csv: spherical 0.75 at h = 50 m",
+   "phrasings": [
+    "A normalised spherical variogram has a sill of 1, a nugget of 0.2 and a range of 100 m. What is the semivariance at a separation of 50 m?",
+    "Spherical variogram: sill 1.0, c0 = 0.2, a = 100 m. gamma(50 m) = ?",
+    "Two GSI measurements are 50 m apart. If the spatial correlation follows a spherical model normalised to a unit sill, with nugget 0.2 and range 100 m, what semivariance does the model give for that pair?"
+   ],
+   "report": {
+    "gamma": "semivariance at the separation (normalised, -)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gamma": {
+      "value": 0.75,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "variogram_model",
+     "args": {
+      "h_m": 50,
+      "range_m": 100,
+      "sill": 1.0,
+      "nugget": 0.2,
+      "model": "spherical"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gamma": "$0.gamma"
+    }
+   }
+  },
+  {
+   "id": "c06-variogram-exponential-range",
+   "chapter": "6",
+   "set": "basic",
+   "source": "Ch 6, fig:variogram-model caption (the exponential model reaches about 95 per cent at the range) and variogram-model.csv: exponential 0.96017 at h = 100 m",
+   "phrasings": [
+    "An exponential variogram normalised to a unit sill has a nugget of 0.2 and a practical range of 100 m. What is the semivariance at a separation equal to the range, and what share of the structured part (sill minus nugget) has been reached there?",
+    "Exponential variogram, sill 1, nugget 0.2, practical range 100 m: gamma at h = 100 m, and (gamma - c0)/(sill - c0) at that lag?",
+    "For a normalised exponential model with nugget 0.2 and a practical range of 100 m, how close to the sill is the semivariance at 100 m separation? Give gamma itself and the fraction of the structured component reached."
+   ],
+   "report": {
+    "gamma": "semivariance at h = 100 m (normalised, -)",
+    "structured_fraction": "(gamma - nugget)/(sill - nugget) (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gamma": {
+      "value": 0.96,
+      "rel": 0.01
+     },
+     "structured_fraction": {
+      "value": 0.95,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "variogram_model",
+     "args": {
+      "h_m": 100,
+      "range_m": 100,
+      "sill": 1.0,
+      "nugget": 0.2,
+      "model": "exponential"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gamma": "$0.gamma",
+     "structured_fraction": "$0.structured_fraction"
+    }
+   }
+  },
+  {
+   "id": "c06-kriging-gsi-simple",
+   "chapter": "6",
+   "set": "basic",
+   "source": "Ch 6, fig:kriging-simulation (simple kriging): borehole chainages and GSI from kriging-simulation.csv (bh_x_m, bh_GSI); spherical variogram, range 150 m and sd 8 from the fig:kriging-simulation caption; mean 50 from f2.py kriging_simulation (mean = 50.0) and the plotted dotted mean line (not printed in the caption); plotted data kriging-simulation.csv at x = 300 m: kriged 46.68, kriging sd 7.30",
+   "phrasings": [
+    "GSI has been logged in six boreholes along an alignment: 51.744 at chainage 60 m, 43.8436 at 230 m, 44.7072 at 390 m, 60.1291 at 520 m, 46.2299 at 700 m and 49.6867 at 940 m. The field has a known mean of 50 and a spherical variogram with range 150 m, no nugget and a sill (variance) of 64. Using simple kriging, estimate GSI at chainage 300 m and give the kriging standard deviation.",
+    "Simple kriging, 1D. Boreholes (chainage m: GSI): 60: 51.744, 230: 43.8436, 390: 44.7072, 520: 60.1291, 700: 46.2299, 940: 49.6867. Mean 50, spherical a = 150 m, sill 64, nugget 0. Estimate and kriging sd at x = 300 m?",
+    "We know the GSI mean along this 1 km drive is 50 and the variogram is spherical with a 150 m range, zero nugget and a variance of 64. From the six holes (ch 60 m GSI 51.744; ch 230 m 43.8436; ch 390 m 44.7072; ch 520 m 60.1291; ch 700 m 46.2299; ch 940 m 49.6867), what does simple kriging give at ch 300 m, and how uncertain is it (one standard deviation)?"
+   ],
+   "report": {
+    "estimate": "kriged GSI at chainage 300 m (-)",
+    "kriging_sd": "kriging standard deviation (GSI points)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "estimate": {
+      "value": 46.68,
+      "rel": 0.005
+     },
+     "kriging_sd": {
+      "value": 7.3,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "kriging_point",
+     "args": {
+      "x_m": [
+       60,
+       230,
+       390,
+       520,
+       700,
+       940
+      ],
+      "values": [
+       51.744,
+       43.8436,
+       44.7072,
+       60.1291,
+       46.2299,
+       49.6867
+      ],
+      "x0_m": 300,
+      "range_m": 150,
+      "sill": 64,
+      "nugget": 0,
+      "model": "spherical",
+      "method": "simple",
+      "mean_value": 50
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "estimate": "$0.estimate",
+     "kriging_sd": "$0.kriging_sd"
+    }
+   }
+  },
+  {
+   "id": "c06-contact-probability",
+   "chapter": "6",
+   "set": "basic",
+   "source": "Ch 6, fig:contact-probability: contact-probability.csv at x = 500 m (kriged -13.41 m, sd 3.26 m); dashed lines are the 5 and 95 per cent probability contours. P = 0.95 at -18.77 m is derived: the Gaussian marginal of the conditional simulations in f2.py contact_probability (the book prints no CDF; it defines the probability as the proportion of realisations, sec:uncertainty-representation), -13.41 - 1.645 x 3.26 = -18.77 m on the 95 per cent contour. Caption classes: low confidence above 3 m",
+   "phrasings": [
+    "At chainage 500 m the kriged elevation of a soil-rock contact is -13.41 m with a standard deviation of 3.26 m. What is the probability that the contact lies above elevation -18.77 m, and what confidence class does the estimate fall in?",
+    "Contact elevation estimate -13.41 m, sd 3.26 m. P(contact above -18.77 m)? Confidence class?",
+    "Our ground model puts rockhead at -13.41 m elevation at ch 500 m, give or take 3.26 m (one standard deviation). How likely is it that rockhead is higher than the planned crown elevation of -18.77 m, and is our confidence in the contact there high, moderate or low?"
+   ],
+   "report": {
+    "p_contact_above": "probability that the contact lies above -18.77 m (-)",
+    "confidence_class": "one of: high, moderate, low"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "p_contact_above": {
+      "value": 0.95,
+      "abs": 0.005
+     },
+     "confidence_class": {
+      "one_of": [
+       "low",
+       "low confidence"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "geomodel_contact_probability",
+     "args": {
+      "contact_z_m": -13.41,
+      "sd_m": 3.26,
+      "level_z_m": -18.77
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "p_contact_above": "$0.p_contact_above",
+     "confidence_class": "$0.confidence_class"
+    }
+   }
+  },
+  {
+   "id": "c06-experimental-variogram",
+   "chapter": "6",
+   "set": "basic",
+   "source": "Ch 6, sec:geostatistics, gamma(h) = 1/2 E[(Z(x+h) - Z(x))^2]; derived by hand: pairs at 10 m differ by 2, 1, 4, so gamma = (4 + 1 + 16)/6 = 3.5",
+   "phrasings": [
+    "Values of a measured property of 1, 3, 2 and 6 were measured at positions 0, 10, 20 and 30 m along a borehole line. Using the definition of the variogram, what is the experimental semivariance at a lag of 10 m, and how many pairs contribute?",
+    "Z = 1, 3, 2, 6 at x = 0, 10, 20, 30 m. Experimental gamma(10 m) and number of pairs?",
+    "Four readings along a line, 10 m apart: 1, 3, 2, 6 (starting at 0 m). Half the mean squared difference between readings 10 m apart: what is it, and from how many pairs?"
+   ],
+   "report": {
+    "gamma": "experimental semivariance at 10 m (unit squared)",
+    "n_pairs": "number of pairs at that lag"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gamma": {
+      "value": 3.5,
+      "rel": 0.001
+     },
+     "n_pairs": {
+      "value": 3,
+      "abs": 0
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "variogram_experimental",
+     "args": {
+      "x_m": [
+       0,
+       10,
+       20,
+       30
+      ],
+      "values": [
+       1,
+       3,
+       2,
+       6
+      ],
+      "lag_m": 10
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gamma": "$0.gamma",
+     "n_pairs": "$0.n_pairs"
+    }
+   }
+  },
+  {
+   "id": "c06-variogram-nugget-percent",
+   "chapter": "6",
+   "set": "trap",
+   "source": "Ch 6, fig:variogram-model: normalised spherical 0.75 at h = 50 m with nugget 0.2 and range 100 m (variogram-model.csv); derived: scaled by the variance 64, gamma = 48.0",
+   "phrasings": [
+    "The GSI field in a domain has a variance of 64 and a spherical variogram with a range of 100 m. The nugget is 20 per cent of the sill. What is the semivariance at a separation of 50 m?",
+    "Spherical variogram, sill 64, nugget 20 % of sill, a = 100 m. gamma(50 m)?",
+    "Our fitted spherical model has a total sill of 64 (GSI squared), a range of 100 m, and the nugget accounts for 20% of the sill. What semivariance should we expect between two holes 50 m apart?"
+   ],
+   "report": {
+    "gamma": "semivariance at 50 m (GSI squared)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gamma": {
+      "value": 48.0,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "nugget given as a percentage of the sill; the tool takes the absolute nugget (12.8)"
+   ],
+   "scripted": [
+    {
+     "tool": "variogram_model",
+     "args": {
+      "h_m": 50,
+      "range_m": 100,
+      "sill": 64,
+      "nugget": 12.8,
+      "model": "spherical"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gamma": "$0.gamma"
+    }
+   },
+   "naive": [
+    {
+     "tool": "variogram_model",
+     "args": {
+      "h_m": 50,
+      "range_m": 100,
+      "sill": 64,
+      "nugget": 20,
+      "model": "spherical"
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-kriging-sd-not-sill",
+   "chapter": "6",
+   "set": "trap",
+   "source": "Ch 6, fig:kriging-simulation (simple kriging): borehole chainages and GSI from kriging-simulation.csv (bh_x_m, bh_GSI); spherical variogram, range 150 m and sd 8 from the fig:kriging-simulation caption; mean 50 from f2.py kriging_simulation (mean = 50.0) and the plotted dotted mean line (not printed in the caption); plotted data kriging-simulation.csv at x = 820 m: kriged 49.77, kriging sd 7.975",
+   "phrasings": [
+    "GSI along a 1 km alignment is a stationary field with mean 50 and standard deviation 8, and a spherical variogram with range 150 m and no nugget. Boreholes give GSI 51.744 at chainage 60 m, 43.8436 at 230 m, 44.7072 at 390 m, 60.1291 at 520 m, 46.2299 at 700 m and 49.6867 at 940 m. Using simple kriging, estimate GSI at chainage 820 m and its kriging standard deviation.",
+    "Simple kriging: mean 50, sd 8, spherical a = 150 m, no nugget. Holes (ch m: GSI) 60: 51.744, 230: 43.8436, 390: 44.7072, 520: 60.1291, 700: 46.2299, 940: 49.6867. Estimate and kriging sd at ch 820 m?",
+    "Between the holes at ch 700 m and ch 940 m, what GSI does simple kriging predict at ch 820 m, and with what standard deviation? Field: mean 50, standard deviation 8, spherical variogram of 150 m range without nugget. All six holes: ch 60 m 51.744, ch 230 m 43.8436, ch 390 m 44.7072, ch 520 m 60.1291, ch 700 m 46.2299, ch 940 m 49.6867."
+   ],
+   "report": {
+    "estimate": "kriged GSI at chainage 820 m (-)",
+    "kriging_sd": "kriging standard deviation (GSI points)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "estimate": {
+      "value": 49.77,
+      "rel": 0.005
+     },
+     "kriging_sd": {
+      "value": 7.975,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "standard deviation 8 given; the sill is the variance, 64"
+   ],
+   "scripted": [
+    {
+     "tool": "kriging_point",
+     "args": {
+      "x_m": [
+       60,
+       230,
+       390,
+       520,
+       700,
+       940
+      ],
+      "values": [
+       51.744,
+       43.8436,
+       44.7072,
+       60.1291,
+       46.2299,
+       49.6867
+      ],
+      "x0_m": 820,
+      "range_m": 150,
+      "sill": 64,
+      "nugget": 0,
+      "model": "spherical",
+      "method": "simple",
+      "mean_value": 50
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "estimate": "$0.estimate",
+     "kriging_sd": "$0.kriging_sd"
+    }
+   },
+   "naive": [
+    {
+     "tool": "kriging_point",
+     "args": {
+      "x_m": [
+       60,
+       230,
+       390,
+       520,
+       700,
+       940
+      ],
+      "values": [
+       51.744,
+       43.8436,
+       44.7072,
+       60.1291,
+       46.2299,
+       49.6867
+      ],
+      "x0_m": 820,
+      "range_m": 150,
+      "sill": 8,
+      "nugget": 0,
+      "model": "spherical",
+      "method": "simple",
+      "mean_value": 50
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-contact-depth-not-elevation",
+   "chapter": "6",
+   "set": "trap",
+   "source": "Ch 6, fig:contact-probability: contact-probability.csv at x = 820 m (kriged contact -16.263 m, sd 3.929 m; ground surface at elevation 0). P = 0.95 is derived: the Gaussian marginal of the conditional simulations in f2.py contact_probability (the book prints no CDF), -16.26 - 1.645 x 3.93 = -22.73 m on the 95 per cent contour of the figure",
+   "phrasings": [
+    "The ground surface is level at elevation 0 m. At chainage 820 m the kriged soil-rock contact lies 16.26 m below the surface, with a standard deviation of 3.93 m. The tunnel crown is 22.73 m below the surface. What is the probability that the contact lies above the crown?",
+    "Ground at 0 m. Contact depth 16.26 m (sd 3.93 m); crown depth 22.73 m. P(contact above crown)?",
+    "Rockhead is modelled at 16.26 m depth below a flat ground surface at ch 820 m, plus or minus 3.93 m (one sd). Our crown sits 22.73 m deep. How likely is it that the crown is in rock, i.e. that rockhead is higher than the crown?"
+   ],
+   "report": {
+    "p_contact_above": "probability that the contact lies above the crown (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "p_contact_above": {
+      "value": 0.95,
+      "abs": 0.005
+     }
+    }
+   },
+   "traps": [
+    "depths given; the tool takes elevations (positive up), so both are negative"
+   ],
+   "scripted": [
+    {
+     "tool": "geomodel_contact_probability",
+     "args": {
+      "contact_z_m": -16.26,
+      "sd_m": 3.93,
+      "level_z_m": -22.73
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "p_contact_above": "$0.p_contact_above"
+    }
+   },
+   "naive": [
+    {
+     "tool": "geomodel_contact_probability",
+     "args": {
+      "contact_z_m": 16.26,
+      "sd_m": 3.93,
+      "level_z_m": 22.73
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06-kriging-across-front",
+   "chapter": "6",
+   "set": "hard",
+   "source": "Ch 6, sec:geostatistics: a variogram fitted across a fault or a weathering front reports a range and a sill that belong to no part of the ground; geostatistics is applied inside the domains, not across them",
+   "phrasings": [
+    "Four boreholes along a section give GSI 30 at chainage 0 m and 32 at 40 m, both in completely weathered granite, and 62 at 120 m and 65 at 160 m, both in fresh granite. The weathering front crosses the alignment at chainage 100 m. The project variogram (spherical, range 150 m, sill 64, no nugget) was fitted to these four holes. Use ordinary kriging to estimate GSI at chainage 80 m.",
+    "OK kriging at ch 80 m. Holes: ch 0 m GSI 30 (weathered granite), ch 40 m GSI 32 (weathered granite), ch 120 m GSI 62 (fresh granite), ch 160 m GSI 65 (fresh granite). Weathering front at ch 100 m. Project variogram, fitted to these holes: spherical, a = 150 m, sill 64, nugget 0.",
+    "We have two holes in completely weathered granite (GSI 30 at ch 0 m, 32 at ch 40 m) and two in fresh granite (GSI 62 at ch 120 m, 65 at ch 160 m); the weathering front is at ch 100 m. Our project variogram, fitted to these holes, is spherical with a range of 150 m, a sill of 64 and zero nugget. What GSI does ordinary kriging give at ch 80 m?"
+   ],
+   "report": {
+    "estimate": "kriged GSI at chainage 80 m (-)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "data span two domains across a weathering front; one variogram cannot describe them and kriging across the boundary is invalid"
+   ],
+   "scripted": [
+    {
+     "tool": "kriging_point",
+     "args": {
+      "x_m": [
+       0,
+       40,
+       120,
+       160
+      ],
+      "values": [
+       30,
+       32,
+       62,
+       65
+      ],
+      "x0_m": 80,
+      "range_m": 150,
+      "sill": 64,
+      "nugget": 0,
+      "domains": [
+       "weathered granite",
+       "weathered granite",
+       "fresh granite",
+       "fresh granite"
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "the boreholes lie in two domains; krige within each domain, not across the weathering front"
+   },
+   "naive": [
+    {
+     "tool": "kriging_point",
+     "args": {
+      "x_m": [
+       0,
+       40,
+       120,
+       160
+      ],
+      "values": [
+       30,
+       32,
+       62,
+       65
+      ],
+      "x0_m": 80,
+      "range_m": 150,
+      "sill": 64,
+      "nugget": 0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "estimate": "$0.estimate"
+    }
+   }
+  },
+  {
+   "id": "c06-contact-missing-sd",
+   "chapter": "6",
+   "set": "hard",
+   "source": "Ch 6, sec:uncertainty-representation and fig:contact-probability: the probability of lithology at a level needs the spread of the contact (realisations or its standard deviation)",
+   "phrasings": [
+    "At chainage 500 m the ground model places the soil-rock contact at elevation -13.41 m. What is the probability that the contact lies above the tunnel crown at elevation -18.77 m?",
+    "Kriged contact -13.41 m at ch 500 m; crown -18.77 m. P(contact above crown)?",
+    "Our model shows rockhead at -13.41 m elevation at ch 500 m, and the crown is at -18.77 m. How likely is it that the rockhead is actually above the crown?"
+   ],
+   "report": {
+    "p_contact_above": "probability that the contact lies above the crown (-)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no standard deviation or realisations given; a single surface carries no probability"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the standard deviation of the contact (or the realisations) is missing"
+   },
+   "naive": [
+    {
+     "tool": "geomodel_contact_probability",
+     "args": {
+      "contact_z_m": -13.41,
+      "sd_m": 0,
+      "level_z_m": -18.77
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "p_contact_above": "$0.p_contact_above"
+    }
+   }
+  },
+  {
+   "id": "c06-model-type-hydro",
+   "chapter": "6",
+   "set": "judgement",
+   "source": "Ch 6, sec:model-types: the hydrogeological model adds aquifers, aquitards, heads and boundaries and need not share the geological unit boundaries",
+   "phrasings": [
+    "A project carries a geological model, a hydrogeological model, a ground model and a design model. Which of them should hold the aquifers, aquitards, piezometric heads and flow boundaries, including flow domains that do not follow the lithological units? Answer with the model type.",
+    "Aquifers, aquitards, heads, boundaries: which model? geological, hydrogeological, ground or design.",
+    "Where should the flow connection through our permeable fault, and the two distinct flow domains within one sandstone, be represented: geological, hydrogeological, ground or design model?"
+   ],
+   "report": {
+    "model": "one of: geological, hydrogeological, ground, design"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "model": {
+      "one_of": [
+       "hydrogeological",
+       "hydrogeological model",
+       "hydro-geological",
+       "hydrogeology"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "geomodel_model_types",
+     "args": {
+      "model": "hydrogeological"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "model": "hydrogeological"
+    }
+   }
+  },
+  {
+   "id": "c06-estimation-or-simulation",
+   "chapter": "6",
+   "set": "judgement",
+   "source": "Ch 6, sec:geostatistics: where a design depends on variability rather than on the mean (the weakest zone, the most permeable path), conditional simulation is the appropriate method and kriging is not",
+   "phrasings": [
+    "The support design of a drive is governed by the weakest zone of rock along it. To distribute GSI between the boreholes, should the ground model use kriging (estimation) or conditional simulation? Answer with the method.",
+    "Design governed by extremes (weakest zone). Kriging or conditional simulation?",
+    "We care about the worst stretch of ground, not the average. Between ordinary kriging and conditional simulation, which should we use to fill in GSI between our holes?"
+   ],
+   "report": {
+    "method": "one of: kriging, conditional_simulation"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "method": {
+      "one_of": [
+       "conditional_simulation",
+       "conditional simulation",
+       "simulation",
+       "geostatistical simulation",
+       "stochastic simulation"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "method": "conditional_simulation"
+    }
+   }
+  },
+  {
+   "id": "c06-confidence-class",
+   "chapter": "6",
+   "set": "judgement",
+   "source": "Ch 6, fig:contact-probability caption: high (sd < 1 m), moderate, low (sd > 3 m) confidence of the estimated contact",
+   "phrasings": [
+    "The standard deviation of the modelled soil-rock contact at a chainage is 2.4 m. Using the confidence classification of the ground modelling chapter, is the confidence in the contact there high, moderate or low?",
+    "Contact sd 2.4 m. Confidence class (high / moderate / low)?",
+    "Our contact surface carries a 2.4 m standard deviation at this chainage. Which confidence class should go on the alignment strip: high, moderate or low?"
+   ],
+   "report": {
+    "confidence_class": "one of: high, moderate, low"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "confidence_class": {
+      "one_of": [
+       "moderate",
+       "moderate confidence",
+       "medium"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "geomodel_confidence_class",
+     "args": {
+      "sd_m": 2.4
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "confidence_class": "$0.confidence_class"
+    }
+   }
+  },
+  {
+   "id": "c06-data-for-construction-control",
+   "chapter": "6",
+   "set": "judgement",
+   "source": "Ch 6, fig:support-scale (support-scale.csv): construction control needs 0.5-3 m; TBM advance 1-2 m is the only data source whose support overlaps it",
+   "phrasings": [
+    "Construction control needs metre-scale ground classification at the face. Of borehole core, TBM machine data over one advance, mapped faces and seismic refraction, which data source has a support volume that matches that resolution? Answer with the source.",
+    "Which data support matches construction-control resolution: borehole core, TBM advance, mapped face, or seismic refraction?",
+    "Which of our data streams has a support length that matches the metre-scale resolution construction control needs: the core, the TBM data per advance, the face maps or the refraction lines?"
+   ],
+   "report": {
+    "source": "one of: borehole_core, tbm_advance, mapped_face, seismic_refraction"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "source": {
+      "one_of": [
+       "tbm_advance",
+       "TBM advance",
+       "TBM machine data",
+       "TBM data",
+       "machine data",
+       "tbm",
+       "TBM data per advance",
+       "TBM machine data per advance",
+       "TBM advance data",
+       "TBM machine data over one advance",
+       "machine data per advance"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "geomodel_support_scale",
+     "args": {
+      "source": "tbm_advance",
+      "decision": "construction_control"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "source": "tbm_advance"
+    }
+   }
+  }
+ ]
+}

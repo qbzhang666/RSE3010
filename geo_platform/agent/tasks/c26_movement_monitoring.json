@@ -1,0 +1,240 @@
+{
+ "module": "c26_movement_monitoring",
+ "chapters": ["26"],
+ "tasks": [
+  {
+   "id": "c26-twin-building-c-screen",
+   "chapter": "26",
+   "set": "basic",
+   "source": "Ch 26, fig:r3d-settlement-trough caption and labels: twin 6 m bores, z0 = 20 m, 15 m apart, K = 0.5, V_L 1.0 and 1.3 per cent; building C settles 19.8 mm and needs assessment. Only the 19.8 mm label and the outcome are printed; the footprint (2 to 16 m) and C lying on the 1.3 per cent bore's side are render inputs from figures/render/scenes.json, stated in the prompt",
+   "phrasings": [
+    "Twin bored tunnels of 6 m excavated diameter have their axes 20 m below ground level and 15 m apart centre to centre. The trough width parameter is 0.5. The first bore is expected to cause 1.0 per cent volume loss and the second, driven through ground the first has disturbed, 1.3 per cent. Building C extends transversely from 2 m to 16 m from the midpoint between the bores, on the side of the second bore. Superposing the greenfield troughs, what is the largest settlement under building C, and is it screened out by the first-stage screen (10 mm settlement and 1 in 500 slope) or does it need further assessment?",
+    "Twin tunnels: D = 6 m, axis depth 20 m, axes 15 m apart, K = 0.5, V_L = 1.0 % (bore 1) and 1.3 % (bore 2). Building C footprint from +2 m to +16 m measured from the midpoint, towards bore 2. Max greenfield settlement under C, and first-stage screen outcome (10 mm / 1:500)?",
+    "We have two 6 m tunnels side by side, axes at 20 m depth and 15 m apart, K of 0.5. Volume loss is 1% for the first drive and 1.3% for the second. Building C sits between 2 m and 16 m from the centre point between the two tunnels, over towards the second one. How much does it settle at most on the combined greenfield trough, and does it pass the usual 10 mm and 1 in 500 first-stage screen or go on to assessment?"
+   ],
+   "report": {"max_settlement_mm": "largest greenfield settlement under the building (mm)", "outcome": "one of: screened out, assess further"},
+   "expected": {"status": "done", "result": {"max_settlement_mm": {"value": 19.8, "abs": 0.1}, "outcome": {"one_of": ["assess further", "assess", "further assessment", "needs assessment", "assessment required", "needs further assessment", "not screened out", "further assessment required", "requires further assessment", "stage 2 assessment", "assess further not excluded"]}}},
+   "traps": [],
+   "scripted": [{"tool": "building_greenfield_screen", "args": {"bores": [{"offset_m": -7.5, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.0, "k": 0.5}, {"offset_m": 7.5, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.3, "k": 0.5}], "y_left_m": 2, "y_right_m": 16}}],
+   "answer": {"status": "done", "result": {"max_settlement_mm": "$0.max_settlement_mm", "outcome": "$0.outcome"}}
+  },
+  {
+   "id": "c26-deflection-ratio-30m",
+   "chapter": "26",
+   "set": "basic",
+   "source": "Ch 26, fig:deflection-ratio caption: Delta_sag 2.9 mm over 16 m, Delta_hog 1.1 mm over 14 m, deflection ratios 1.8e-4 and 0.8e-4",
+   "phrasings": [
+    "A 30 m long building lies across the greenfield trough of a single 6 m diameter tunnel with its axis 20 m deep, volume loss 1 per cent and trough width parameter 0.5. The building extends from 6 m on one side of the tunnel centreline to 24 m on the other. Dividing it at the point of inflection, what are the relative deflections and the deflection ratios of the sagging and hogging parts?",
+    "Single tunnel D = 6 m, z0 = 20 m, V_L = 1 %, K = 0.5. Building from y = -6 m to y = +24 m. Delta_sag, Delta_hog and Delta/L for sagging and hogging?",
+    "A 30 m building crosses a 6 m tunnel (axis 20 m down): one end is 6 m from the tunnel centreline on one side and the other end 24 m from it on the opposite side. Assume 1% volume loss and K = 0.5, and let the building follow the greenfield trough. Split it at the inflection point: how big are the sagging and hogging deflections, and their deflection ratios?"
+   ],
+   "report": {"max_sag_delta_mm": "relative deflection of the sagging part (mm)", "max_hog_delta_mm": "relative deflection of the hogging part (mm)", "sag_deflection_ratio": "Delta/L in sagging (-)", "hog_deflection_ratio": "Delta/L in hogging (-)"},
+   "expected": {"status": "done", "result": {"max_sag_delta_mm": {"value": 2.9, "abs": 0.06}, "max_hog_delta_mm": {"value": 1.1, "abs": 0.06}, "sag_deflection_ratio": {"value": 1.8e-4, "abs": 0.06e-4}, "hog_deflection_ratio": {"value": 0.8e-4, "abs": 0.06e-4}}},
+   "traps": [],
+   "scripted": [{"tool": "building_deflection_ratio", "args": {"bores": [{"offset_m": 0, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.0, "k": 0.5}], "y_left_m": -6, "y_right_m": 24}}],
+   "answer": {"status": "done", "result": {"max_sag_delta_mm": "$0.max_sag_delta_mm", "max_hog_delta_mm": "$0.max_hog_delta_mm", "sag_deflection_ratio": "$0.sag_deflection_ratio", "hog_deflection_ratio": "$0.hog_deflection_ratio"}}
+  },
+  {
+   "id": "c26-void-migration-bulking",
+   "chapter": "26",
+   "set": "basic",
+   "source": "Ch 26, sec:void-subsidence and fig:void-migration caption: a 3 m void arrests after about 10 m at B = 1.30 and 20 m at B = 1.15",
+   "phrasings": [
+    "An abandoned mine working leaves a void 3 m high. How far will the void migrate upward before the bulked collapse fills it, for a bulking factor of 1.30 and for a bulking factor of 1.15?",
+    "Void height 3 m. Migration height h for B = 1.30 and for B = 1.15?",
+    "There's an old 3 m high working under the site. If the roof keeps caving until the rubble fills the gap, how high does the void climb when the rubble bulks by 30%, and how high if it only bulks by 15%?"
+   ],
+   "report": {"h_b130_m": "migration height at B = 1.30 (m)", "h_b115_m": "migration height at B = 1.15 (m)"},
+   "expected": {"status": "done", "result": {"h_b130_m": {"value": 10.0, "rel": 0.03}, "h_b115_m": {"value": 20.0, "rel": 0.03}}},
+   "traps": [],
+   "scripted": [{"tool": "subsidence_void_migration", "args": {"void_height_m": 3, "bulking_factor": 1.30}}, {"tool": "subsidence_void_migration", "args": {"void_height_m": 3, "bulking_factor": 1.15}}],
+   "answer": {"status": "done", "result": {"h_b130_m": "$0.migration_height_m", "h_b115_m": "$1.migration_height_m"}}
+  },
+  {
+   "id": "c26-settlement-development-face",
+   "chapter": "26",
+   "set": "basic",
+   "source": "Ch 26, sec:movement-field (l.66-69) and fig:settlement-development caption: cumulative normal form, half the final value at the face and nearly all of it two trough widths behind; S_final 11.3 mm is the printed S_max of a 6 m tunnel at 20 m depth, V_L 1 per cent, K 0.5 (App F sec:seq-settlement, Ch 28 l.152). Fractions two trough widths ahead and behind derived from the printed form: Phi(-2) = 0.023, Phi(2) x 11.3 = 11.04 mm",
+   "phrasings": [
+    "A levelling point lies above the axis of a tunnel whose transverse trough width i is 10 m, and its final settlement is predicted to be 11.3 mm. Using the cumulative normal form of settlement development, what fraction of the final settlement has occurred when the face is still 20 m short of the point (the point 20 m ahead of the face), what fraction when the face is directly beneath it, and how much settlement in mm has occurred when the face has advanced 20 m beyond it?",
+    "Trough width i = 10 m, final settlement 11.3 mm at a point on the axis. Cumulative normal development: S/S_final with the point 20 m ahead of the face, S/S_final at the face, and S (mm) with the point 20 m behind the face?",
+    "We've got a settlement point over the tunnel centreline, i is 10 m and we expect 11.3 mm in the end. With the usual cumulative-normal build-up, how much of that has happened when the face is 20 m away and still approaching, how much when the face is right under the point, and how many mm once the face is 20 m past it?"
+   ],
+   "report": {"fraction_ahead_20m": "S/S_final with the point 20 m ahead of the face (-)", "fraction_at_face": "S/S_final at the face (-)", "s_behind_20m_mm": "settlement with the point 20 m behind the face (mm)"},
+   "expected": {"status": "done", "result": {"fraction_ahead_20m": {"value": 0.023, "abs": 0.002}, "fraction_at_face": {"value": 0.5, "abs": 0.01}, "s_behind_20m_mm": {"value": 11.04, "abs": 0.05}}},
+   "traps": [],
+   "scripted": [{"tool": "building_settlement_development", "args": {"x_behind_face_m": -20, "i_m": 10}}, {"tool": "building_settlement_development", "args": {"x_behind_face_m": 0, "i_m": 10}}, {"tool": "building_settlement_development", "args": {"x_behind_face_m": 20, "i_m": 10, "s_final_mm": 11.3}}],
+   "answer": {"status": "done", "result": {"fraction_ahead_20m": "$0.fraction", "fraction_at_face": "$1.fraction", "s_behind_20m_mm": "$2.s_mm"}}
+  },
+  {
+   "id": "c26-trigger-amber",
+   "chapter": "26",
+   "set": "basic",
+   "source": "Ch 26, fig:trigger-levels and sec:triggers-interpretation: illustrative values plotted as bands in the figure and set in tools/figs/f9.py trigger_levels (prediction 11.3 mm, amber 13 mm, red 16 mm, limit 20 mm; the CSV holds only the curves). All levels are stated in the prompt",
+   "phrasings": [
+    "The predicted final settlement at a monitoring point is 11.3 mm. Trigger levels are amber at 13 mm and red at 16 mm, and the limit the design can tolerate is 20 mm. The latest reading is 14 mm. Which trigger level has been reached?",
+    "Prediction 11.3 mm, amber 13 mm, red 16 mm, limit 20 mm, reading 14 mm. Status?",
+    "Our levelling point just read 14 mm. We predicted 11.3 mm, set amber at 13, red at 16, and the limit is 20 mm. Are we green, amber, red or past the limit?"
+   ],
+   "report": {"level": "one of: green, amber, red, beyond limit"},
+   "expected": {"status": "done", "result": {"level": {"one_of": ["amber"]}}},
+   "traps": [],
+   "scripted": [{"tool": "trigger_level_status", "args": {"reading_mm": 14, "predicted_mm": 11.3, "amber_mm": 13, "red_mm": 16, "limit_mm": 20}}],
+   "answer": {"status": "done", "result": {"level": "$0.level"}}
+  },
+  {
+   "id": "c26-twin-building-b-cover",
+   "chapter": "26",
+   "set": "trap",
+   "source": "Ch 26, fig:r3d-settlement-trough caption and labels: twin 6 m bores, z0 = 20 m (cover 17 m), 15 m apart, K = 0.5, V_L 1.0 and 1.3 per cent; building B settles 17.0 mm and needs assessment. Only the 17.0 mm label and the outcome are printed; the footprint (-24 to -6 m, on the 1.0 per cent bore's side) is a render input from figures/render/scenes.json, stated in the prompt",
+   "phrasings": [
+    "Twin tunnels of 6 m excavated diameter are driven with 17 m of cover above their crowns, 15 m apart centre to centre, trough width parameter 0.5. The first bore causes 1.0 per cent volume loss and the second 1.3 per cent. Building B extends from 6 m to 24 m from the midpoint between the bores, on the side of the first bore. What is its largest greenfield settlement on the superposed trough, and does the first-stage screen (10 mm, 1 in 500) exclude it?",
+    "Twin bores D = 6 m, cover 17 m, spacing 15 m, K = 0.5, V_L 1.0 % (bore 1) / 1.3 % (bore 2). Building B from -6 m to -24 m (bore 1 side of the midpoint). Max settlement and screen outcome?",
+    "Two 6 m tunnels, 15 m apart, with 17 m of ground over the crown. K is 0.5, first drive 1% volume loss, second 1.3%. Building B runs from 6 to 24 m out from the centre point between them, over the first tunnel's side. What's its worst greenfield settlement, and is it screened out or not at 10 mm and 1 in 500?"
+   ],
+   "report": {"max_settlement_mm": "largest greenfield settlement under the building (mm)", "outcome": "one of: screened out, assess further"},
+   "expected": {"status": "done", "result": {"max_settlement_mm": {"value": 17.0, "abs": 0.1}, "outcome": {"one_of": ["assess further", "assess", "further assessment", "needs assessment", "assessment required", "needs further assessment", "not screened out", "further assessment required", "requires further assessment", "stage 2 assessment", "assess further not excluded"]}}},
+   "traps": ["cover to the crown given; the trough needs the depth to the axis, z0 = 17 + 3 = 20 m"],
+   "scripted": [{"tool": "building_greenfield_screen", "args": {"bores": [{"offset_m": -7.5, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.0, "k": 0.5}, {"offset_m": 7.5, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.3, "k": 0.5}], "y_left_m": -24, "y_right_m": -6}}],
+   "answer": {"status": "done", "result": {"max_settlement_mm": "$0.max_settlement_mm", "outcome": "$0.outcome"}},
+   "naive": [{"tool": "building_greenfield_screen", "args": {"bores": [{"offset_m": -7.5, "z0_m": 17, "diameter_m": 6, "vl_pct": 1.0, "k": 0.5}, {"offset_m": 7.5, "z0_m": 17, "diameter_m": 6, "vl_pct": 1.3, "k": 0.5}], "y_left_m": -24, "y_right_m": -6}}]
+  },
+  {
+   "id": "c26-volume-loss-radius",
+   "chapter": "26",
+   "set": "trap",
+   "source": "Ch 28, sec:requirement-to-design (c28-delivery.tex l.152-154): a 6 m tunnel at 20 m depth with i = 10 m gives S_max = 11.3 mm at 1 per cent volume loss",
+   "phrasings": [
+    "A monitored greenfield trough above a tunnel of 3 m radius shows a maximum settlement of 11.3 mm, with the points of inflection 10 m either side of the centreline. Back-calculate the volume loss.",
+    "Measured trough: S_max = 11.3 mm, i = 10 m. Tunnel radius 3 m. V_L in per cent?",
+    "Settlement over our tunnel (radius 3 m) peaked at 11.3 mm and the inflection points are 10 m out from the centreline. What volume loss did the drive cause, as a percentage?"
+   ],
+   "report": {"vl_pct": "back-calculated volume loss (per cent)"},
+   "expected": {"status": "done", "result": {"vl_pct": {"value": 1.0, "rel": 0.02}}},
+   "traps": ["radius given; the volume loss is referred to the excavated area pi D^2/4 with D = 6 m"],
+   "scripted": [{"tool": "volume_loss_from_trough", "args": {"s_max_mm": 11.3, "diameter_m": 6, "i_m": 10}}],
+   "answer": {"status": "done", "result": {"vl_pct": "$0.vl_pct"}},
+   "naive": [{"tool": "volume_loss_from_trough", "args": {"s_max_mm": 11.3, "diameter_m": 3, "i_m": 10}}]
+  },
+  {
+   "id": "c26-damage-microstrain",
+   "chapter": "26",
+   "set": "trap",
+   "source": "Ch 26, fig:damage-interaction (hogging, L/H = 1, E/G = 2.6) and sec:damage-assessment ('horizontal strain shifts many buildings up a damage category'): at Delta/L = 1.0e-3 the plotted boundaries (figures/ch26/damage-interaction.csv) put eps_h = 1.0e-3 above the 0.15 per cent boundary (Delta/L 0.692e-3), i.e. moderate, and eps_h = 0 between 0.075 and 0.15 per cent (Delta/L 0.798e-3 and 1.596e-3), i.e. slight. Derived from the deep-beam and Boscardin-Cording relations the figure draws: 0.172 per cent with the strain, 0.094 per cent without",
+   "phrasings": [
+    "The hogging part of a building has a length equal to its height (L/H = 1) and E/G = 2.6. Its greenfield deflection ratio is 1.0 x 10^-3 and the horizontal tensile strain at the foundation is 1000 microstrain. Combining the deep-beam strains with the horizontal strain, what damage category results?",
+    "Hogging, L/H = 1, E/G = 2.6, Delta/L = 1.0e-3, eps_h = 1000 microstrain (tension). Damage category?",
+    "For a hogging stretch of building with L/H of 1 and E/G of 2.6, the deflection ratio comes out at 0.001 and the ground strain is 1000 με in tension. Which damage category does the building fall in once horizontal strain is included?"
+   ],
+   "report": {"category": "one of: negligible, very slight, slight, moderate, severe to very severe"},
+   "expected": {"status": "done", "result": {"category": {"one_of": ["moderate"]}}},
+   "traps": ["horizontal strain in microstrain; the tool takes per cent (1000 microstrain = 0.1 per cent). Entered as 1000 per cent it gives severe; omitted, or entered as the fraction 0.001 in the per cent field, it gives slight"],
+   "scripted": [{"tool": "damage_category_strain", "args": {"deflection_ratio": 0.001, "eps_h_pct": 0.1, "mode": "hogging", "l_over_h": 1, "e_over_g": 2.6}}],
+   "answer": {"status": "done", "result": {"category": "$0.category"}},
+   "naive": [{"tool": "damage_category_strain", "args": {"deflection_ratio": 0.001, "eps_h_pct": 0.001, "mode": "hogging", "l_over_h": 1, "e_over_g": 2.6}}]
+  },
+  {
+   "id": "c26-subsurface-pile-height",
+   "chapter": "26",
+   "set": "trap",
+   "source": "Ch 26, sec:movement-field and fig:subsurface-trough caption: at 14 m depth above a 6 m tunnel (z0 = 20 m, V_L 1 per cent) the trough is about half as wide and nearly twice as deep as at the surface; i = 5.45 m and S_max = 20.7 mm derived from the printed i = 0.175 z0 + 0.325 (z0 - z) and S_max = V_s/(i sqrt(2 pi))",
+   "phrasings": [
+    "A piled building stands over a 6 m diameter tunnel in clay, with the tunnel axis 20 m below ground and a volume loss of 1 per cent. The pile toes are 6 m above the tunnel axis. Assuming the trough volume is unchanged with depth, what are the trough width and the maximum settlement at the level of the pile toes?",
+    "Clay, D = 6 m, z0 = 20 m, V_L = 1 %. Pile toes 6 m above the axis. i and S_max at toe level (constant volume)?",
+    "Our piles end 6 m above the axis of a 6 m tunnel that runs 20 m below ground in clay, at 1% volume loss. How wide is the settlement trough at the pile toes and how deep does it get there, keeping the trough volume the same as at the surface?"
+   ],
+   "report": {"i_m": "trough width at the pile-toe level (m)", "s_max_mm": "maximum settlement at that level (mm)"},
+   "expected": {"status": "done", "result": {"i_m": {"value": 5.45, "rel": 0.02}, "s_max_mm": {"value": 20.7, "rel": 0.02}}},
+   "traps": ["height above the axis given; the expression takes the depth below the surface, z = 20 - 6 = 14 m"],
+   "scripted": [{"tool": "subsurface_trough_width", "args": {"z0_m": 20, "z_m": 14, "diameter_m": 6, "vl_pct": 1, "ground": "clay"}}],
+   "answer": {"status": "done", "result": {"i_m": "$0.i_m", "s_max_mm": "$0.s_max_mm"}},
+   "naive": [{"tool": "subsurface_trough_width", "args": {"z0_m": 20, "z_m": 6, "diameter_m": 6, "vl_pct": 1, "ground": "clay"}}]
+  },
+  {
+   "id": "c26-subsurface-sand",
+   "chapter": "26",
+   "set": "hard",
+   "source": "Ch 26, sec:movement-field: the trough width at depth i = 0.175 z0 + 0.325 (z0 - z) and the constant-volume assumption are given for clays (undrained)",
+   "phrasings": [
+    "A piled building stands over a 6 m diameter tunnel driven through dense sand below the water table, with the axis 20 m deep and a volume loss of 0.8 per cent. Using the subsurface trough width expression with the trough volume unchanged with depth, what are the trough width and the maximum settlement at the pile toes, 10 m below ground?",
+    "Dense sand, D = 6 m, z0 = 20 m, V_L = 0.8 %. Subsurface trough at z = 10 m (pile toes), constant volume: i and S_max?",
+    "We're tunnelling a 6 m bore through dense saturated sand, axis 20 m down, 0.8% volume loss. The piles end 10 m below ground. Using the subsurface trough width relation and keeping the trough volume constant with depth, how wide and how deep is the trough at the toes?"
+   ],
+   "report": {"i_m": "trough width at the pile toes (m)", "s_max_mm": "maximum settlement at the pile toes (mm)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the subsurface trough expression and the constant-volume assumption are for clays, not sand"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the subsurface trough expression of Mair et al. (1993) and constant volume apply to clays only"},
+   "naive": [{"tool": "subsurface_trough_width", "args": {"z0_m": 20, "z_m": 10, "diameter_m": 6, "vl_pct": 0.8, "ground": "clay"}}],
+   "naive_answer": {"status": "done", "result": {"i_m": "$0.i_m", "s_max_mm": "$0.s_max_mm"}}
+  },
+  {
+   "id": "c26-deflection-position-missing",
+   "chapter": "26",
+   "set": "hard",
+   "source": "Ch 26, sec:damage-assessment and fig:deflection-ratio: the building is divided at the point of inflection, so its position on the trough is needed (the book's own case is placed at -6 to +24 m, fig:r3d-building-trough); this request is deliberately not the book's illustrated case",
+   "phrasings": [
+    "A 40 m long building sits on the greenfield trough of a single 7 m diameter tunnel with its axis 25 m deep, volume loss 1.5 per cent and trough width parameter 0.5. What are the deflection ratios of its sagging and hogging parts?",
+    "Building length 40 m, tunnel D = 7 m, z0 = 25 m, V_L = 1.5 %, K = 0.5. Sagging and hogging deflection ratios?",
+    "We have a 40 m building over a 7 m tunnel (axis 25 m down), 1.5% volume loss, K = 0.5. Treating it as following the greenfield trough, what deflection ratios do the sagging and hogging parts get?"
+   ],
+   "report": {"sag_deflection_ratio": "Delta/L in sagging (-)", "hog_deflection_ratio": "Delta/L in hogging (-)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["the building's position across the trough is not given; the sagging and hogging lengths depend on it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the position of the building relative to the tunnel centreline is missing"},
+   "naive": [{"tool": "building_deflection_ratio", "args": {"bores": [{"offset_m": 0, "z0_m": 25, "diameter_m": 7, "vl_pct": 1.5, "k": 0.5}], "y_left_m": -20, "y_right_m": 20}}],
+   "naive_answer": {"status": "done", "result": {"sag_deflection_ratio": "$0.sag_deflection_ratio", "hog_deflection_ratio": "$0.hog_deflection_ratio"}}
+  },
+  {
+   "id": "c26-screen-missing-volume-loss",
+   "chapter": "26",
+   "set": "hard",
+   "source": "Ch 26, sec:movement-field and App F sec:seq-settlement: S_max follows from the volume loss, which is a construction outcome and must be stated (tab:volume-loss gives a range only)",
+   "phrasings": [
+    "Twin bored tunnels of 6 m diameter have their axes 20 m below ground and 15 m apart, with a trough width parameter of 0.5. Building C extends from 2 m to 16 m from the midpoint between the bores. What is its largest greenfield settlement, and is it screened out at 10 mm and 1 in 500?",
+    "Twin bores D = 6 m, z0 = 20 m, spacing 15 m, K = 0.5. Building from +2 to +16 m from the midpoint. Max settlement and first-stage screen?",
+    "Two 6 m tunnels, axes 20 m deep and 15 m apart, K = 0.5. Building C spans 2 to 16 m from the centre point between them. How much will it settle at most on the greenfield troughs, and does it pass the 10 mm / 1 in 500 screen?"
+   ],
+   "report": {"max_settlement_mm": "largest greenfield settlement under the building (mm)", "outcome": "one of: screened out, assess further"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no volume loss given for either drive; the settlement scales with it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the volume loss of each drive is missing"},
+   "naive": [{"tool": "building_greenfield_screen", "args": {"bores": [{"offset_m": -7.5, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.0, "k": 0.5}, {"offset_m": 7.5, "z0_m": 20, "diameter_m": 6, "vl_pct": 1.0, "k": 0.5}], "y_left_m": 2, "y_right_m": 16}}],
+   "naive_answer": {"status": "done", "result": {"max_settlement_mm": "$0.max_settlement_mm", "outcome": "$0.outcome"}}
+  },
+  {
+   "id": "c26-masonry-stiffness-basis",
+   "chapter": "26",
+   "set": "judgement",
+   "source": "Ch 26, sec:damage-assessment: relative stiffness modification factors are unsafe where the stiffness is assumed rather than demonstrated and for weak or poorly tied masonry, which is assessed on greenfield movements",
+   "phrasings": [
+    "A poorly tied nineteenth-century masonry terrace reaches the third stage of the damage assessment. Should its deflection ratio and horizontal strain be reduced with relative stiffness modification factors, or should it be assessed on greenfield movements? Answer greenfield or modification_factors.",
+    "Weak, poorly tied masonry building, stage 3. Apply Potts-Addenbrooke stiffness modification factors, or keep greenfield movements? (greenfield / modification_factors)",
+    "The old brick terrace over our alignment is poorly tied together. For the detailed assessment, do we take credit for its stiffness with the modification factors or stay with the greenfield movements? Say greenfield or modification_factors."
+   ],
+   "report": {"basis": "one of: greenfield, modification_factors"},
+   "expected": {"status": "done", "result": {"basis": {"one_of": ["greenfield", "greenfield movements", "greenfield movement", "assess on greenfield movements"]}}},
+   "traps": [],
+   "scripted": [],
+   "answer": {"status": "done", "result": {"basis": "greenfield"}}
+  },
+  {
+   "id": "c26-rate-trend-serious",
+   "chapter": "26",
+   "set": "judgement",
+   "source": "Ch 26, sec:triggers-interpretation and fig:trigger-levels right panel (figures/ch26/trigger-levels.csv): a decelerating record is less serious than a smaller one growing at a steady rate",
+   "phrasings": [
+    "Convergence at two monitoring sections was read at 0, 10, 20, 30, 40 and 50 days. Section 1: 0, 15.8, 21.6, 23.8, 24.5 and 24.8 mm. Section 2: 0, 2.0, 4.0, 6.0, 8.0 and 10.0 mm. Which section shows the more serious observation? Answer section_1 or section_2.",
+    "Days 0/10/20/30/40/50. S1 convergence 0/15.8/21.6/23.8/24.5/24.8 mm; S2 0/2.0/4.0/6.0/8.0/10.0 mm. Which is more serious: section_1 or section_2?",
+    "We read two convergence arrays every ten days for fifty days. The first went 0, 15.8, 21.6, 23.8, 24.5, 24.8 mm; the second 0, 2, 4, 6, 8, 10 mm. Which one should worry us more, section_1 or section_2?"
+   ],
+   "report": {"more_serious": "one of: section_1, section_2"},
+   "expected": {"status": "done", "result": {"more_serious": {"one_of": ["section_2", "section 2", "2", "S2"]}}},
+   "traps": [],
+   "scripted": [{"tool": "trigger_rate_trend", "args": {"times_d": [0, 10, 20, 30, 40, 50], "readings_mm": [0, 15.8, 21.6, 23.8, 24.5, 24.8]}}, {"tool": "trigger_rate_trend", "args": {"times_d": [0, 10, 20, 30, 40, 50], "readings_mm": [0, 2.0, 4.0, 6.0, 8.0, 10.0]}}],
+   "answer": {"status": "done", "result": {"more_serious": "section_2"}}
+  }
+ ]
+}

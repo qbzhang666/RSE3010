@@ -1,0 +1,289 @@
+{
+ "module": "appe_material_constants",
+ "chapters": ["E", "G"],
+ "tasks": [
+  {
+   "id": "appe-mi-granodiorite",
+   "chapter": "E",
+   "set": "basic",
+   "source": "App E, Table tab:mi: granodiorite m_i = 29",
+   "phrasings": [
+    "What value of the Hoek-Brown constant m_i does the book's table of material constants give for intact granodiorite?",
+    "Hoek-Brown m_i, granodiorite, typical value?",
+    "We have fresh granodiorite core but no triaxial tests yet. What m_i should I take from the typical-constants table for a first Hoek-Brown envelope?"
+   ],
+   "report": {"mi": "Hoek-Brown constant m_i (-)"},
+   "expected": {"status": "done", "result": {"mi": {"value": 29, "abs": 0.5}}},
+   "traps": [],
+   "scripted": [{"tool": "constants_hb_mi", "args": {"rock_type": "granodiorite"}}],
+   "answer": {"status": "done", "result": {"mi": "$0.mi"}}
+  },
+  {
+   "id": "appe-limestone-intact-ranges",
+   "chapter": "E",
+   "set": "basic",
+   "source": "App E, Table tab:intact-props (limestone sigma_ci 30-250 MPa) and the text below it (modulus ratio 280 to 670 for limestone, ranges taken end for end)",
+   "phrasings": [
+    "From the table of indicative intact rock properties, what is the range of uniaxial compressive strength of limestone, and what range of modulus ratio E_i/sigma_ci do the strength and modulus ranges imply when taken end for end?",
+    "Limestone: typical sigma_ci range and implied MR = Ei/sigma_ci range (end for end)?",
+    "I need typical numbers for intact limestone: the spread of UCS in MPa and the modulus ratio you get by pairing the low ends and the high ends of the strength and modulus ranges."
+   ],
+   "report": {"sigma_ci_min_mpa": "lower UCS (MPa)", "sigma_ci_max_mpa": "upper UCS (MPa)", "mr_min": "lower modulus ratio (-)", "mr_max": "upper modulus ratio (-)"},
+   "expected": {"status": "done", "result": {"sigma_ci_min_mpa": {"value": 30, "rel": 0.01}, "sigma_ci_max_mpa": {"value": 250, "rel": 0.01}, "mr_min": {"value": 280, "rel": 0.02}, "mr_max": {"value": 670, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "constants_intact_rock", "args": {"rock_type": "limestone"}}],
+   "answer": {"status": "done", "result": {"sigma_ci_min_mpa": "$0.sigma_ci_min_mpa", "sigma_ci_max_mpa": "$0.sigma_ci_max_mpa", "mr_min": "$0.mr_min", "mr_max": "$0.mr_max"}}
+  },
+  {
+   "id": "appe-rebar-25-capacity",
+   "chapter": "E",
+   "set": "basic",
+   "source": "App E, Table tab:support-props: grouted rebar, 25 mm, 200-280 kN (bar yield load)",
+   "phrasings": [
+    "What representative capacity range does the book give for a 25 mm grouted rebar rock bolt?",
+    "25 mm grouted rebar: representative capacity, kN?",
+    "Before we have pull-out tests, what representative capacity does the book's table give for fully grouted 25 mm rebar bolts?"
+   ],
+   "report": {"capacity_min_kn": "lower capacity (kN)", "capacity_max_kn": "upper capacity (kN)"},
+   "expected": {"status": "done", "result": {"capacity_min_kn": {"value": 200, "rel": 0.01}, "capacity_max_kn": {"value": 280, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "constants_support_capacity", "args": {"element": "grouted rebar 25mm"}}],
+   "answer": {"status": "done", "result": {"capacity_min_kn": "$0.capacity_min_kn", "capacity_max_kn": "$0.capacity_max_kn"}}
+  },
+  {
+   "id": "appe-accelerated-design-strength",
+   "chapter": "E",
+   "set": "basic",
+   "source": "derived from the text of App E, sec:support-elements-and-concrete (lines 294-297): accelerator dosage reduces long-term strength by 15 to 30 per cent relative to the unaccelerated mix, an allowance that belongs in the design strength. The book prints no equation; f_design = f_spec (1 - r) is the module's reading of that text: 40 MPa x (0.70 to 0.85) = 28 to 34 MPa",
+   "phrasings": [
+    "Sprayed concrete is specified at 40 MPa at 28 days for the unaccelerated mix. Allowing for the long-term strength loss due to accelerator that the book gives, what range of design strength should be used?",
+    "Shotcrete f_spec = 40 MPa (unaccelerated, 28 d). Design strength range after the typical accelerator loss?",
+    "Our sprayed concrete spec is 40 MPa at 28 days for the unaccelerated mix, but we'll be dosing accelerator. Using the book's typical strength reduction, what design strength band should go into the calculations?"
+   ],
+   "report": {"f_design_min_mpa": "lower design strength (MPa)", "f_design_max_mpa": "upper design strength (MPa)"},
+   "expected": {"status": "done", "result": {"f_design_min_mpa": {"value": 28.0, "rel": 0.01}, "f_design_max_mpa": {"value": 34.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "constants_accelerated_design_strength", "args": {"f_spec_mpa": 40}}],
+   "answer": {"status": "done", "result": {"f_design_min_mpa": "$0.f_design_min_mpa", "f_design_max_mpa": "$0.f_design_max_mpa"}}
+  },
+  {
+   "id": "appe-stiff-clay-parameters",
+   "chapter": "E",
+   "set": "basic",
+   "source": "App E, Table tab:soil-params, stiff clay row: phi' 20-28 deg, E' 20-60 MPa, s_u 75-150 kPa",
+   "phrasings": [
+    "From the book's table of indicative soil parameters, what ranges of drained friction angle, drained Young's modulus and undrained shear strength are given for stiff clay?",
+    "Stiff clay, typical phi', E' (MPa) and s_u (kPa) ranges?",
+    "We're tunnelling in stiff clay and need first-pass numbers before the lab results come in. What friction angle, drained modulus and undrained strength ranges does the book's soil table give?"
+   ],
+   "report": {"phi_min_deg": "lower phi' (deg)", "phi_max_deg": "upper phi' (deg)", "e_min_mpa": "lower E' (MPa)", "e_max_mpa": "upper E' (MPa)", "su_min_kpa": "lower s_u (kPa)", "su_max_kpa": "upper s_u (kPa)"},
+   "expected": {"status": "done", "result": {"phi_min_deg": {"value": 20, "abs": 0.5}, "phi_max_deg": {"value": 28, "abs": 0.5}, "e_min_mpa": {"value": 20, "rel": 0.01}, "e_max_mpa": {"value": 60, "rel": 0.01}, "su_min_kpa": {"value": 75, "rel": 0.01}, "su_max_kpa": {"value": 150, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "constants_soil_parameters", "args": {"soil": "stiff clay"}}],
+   "answer": {"status": "done", "result": {"phi_min_deg": "$0.phi_min_deg", "phi_max_deg": "$0.phi_max_deg", "e_min_mpa": "$0.e_min_mpa", "e_max_mpa": "$0.e_max_mpa", "su_min_kpa": "$0.su_min_kpa", "su_max_kpa": "$0.su_max_kpa"}}
+  },
+  {
+   "id": "appe-granite-ucs-kgf",
+   "chapter": "E",
+   "set": "trap",
+   "source": "App E, sec:settlement-parameters-and-conversions: 1 MPa = 10.2 kgf/cm2; derived by hand: 1500 / 10.2 = 147.1 MPa; Table tab:intact-props: granite sigma_ci 100-250 MPa, so the value lies within",
+   "phrasings": [
+    "An old site report gives the uniaxial compressive strength of a fresh granite as 1500 kgf/cm2. Converted with the book's factor, what is it in MPa, and does it lie within, below or above the book's indicative range for granite?",
+    "Granite UCS = 1500 kgf/cm2 (old report). In MPa, and within/below/above the typical granite range?",
+    "A 1970s report lists the granite's compressive strength as 1500 kgf/cm2. What is that in MPa with the book's conversion, and how does it sit against the typical granite range: within, below or above?"
+   ],
+   "report": {"sigma_ci_mpa": "uniaxial compressive strength (MPa)", "check": "one of: within, below, above"},
+   "expected": {"status": "done", "result": {"sigma_ci_mpa": {"value": 147.1, "rel": 0.01}, "check": {"one_of": ["within", "inside", "within the range"]}}},
+   "traps": ["the strength is given in kgf/cm2; it must be converted (1 MPa = 10.2 kgf/cm2) before the check against a range in MPa"],
+   "scripted": [{"tool": "constants_convert", "args": {"value": 1500, "from_unit": "kgf_cm2", "to_unit": "mpa"}},
+                {"tool": "constants_intact_rock", "args": {"rock_type": "granite", "sigma_ci_mpa": 147.06}}],
+   "answer": {"status": "done", "result": {"sigma_ci_mpa": "$0.converted", "check": "$1.checks.sigma_ci_mpa"}},
+   "naive": [{"tool": "constants_intact_rock", "args": {"rock_type": "granite", "sigma_ci_mpa": 1500}}],
+   "naive_answer": {"status": "done", "result": {"sigma_ci_mpa": 1500, "check": "$0.checks.sigma_ci_mpa"}}
+  },
+  {
+   "id": "appe-shotcrete-one-day",
+   "chapter": "E",
+   "set": "trap",
+   "source": "App E, sec:support-elements-and-concrete: 15 to 25 MPa and about 10 GPa at one day; Ch 18, fig:shotcrete-scc-age caption: 20 MPa and 10 GPa at one day, mid-range of Appendix E",
+   "phrasings": [
+    "The sprayed concrete shell will be loaded one day after spraying. What compressive strength range and modulus does the book give for wet-mix accelerated sprayed concrete at that age, and what is the mid-range strength?",
+    "Accelerated wet-mix shotcrete at 1 d: strength range, mid-range and E?",
+    "The next round will load the shotcrete when it is a day old. Which strength band and stiffness should I assume for it, and what is the middle of the strength band?"
+   ],
+   "report": {"strength_min_mpa": "lower strength (MPa)", "strength_max_mpa": "upper strength (MPa)", "strength_mid_mpa": "mid-range strength (MPa)", "modulus_gpa": "elastic modulus (GPa)"},
+   "expected": {"status": "done", "result": {"strength_min_mpa": {"value": 15, "rel": 0.01}, "strength_max_mpa": {"value": 25, "rel": 0.01}, "strength_mid_mpa": {"value": 20, "rel": 0.01}, "modulus_gpa": {"value": 10, "rel": 0.05}}},
+   "traps": ["the age is one day; the tool takes hours (24 h), not 1"],
+   "scripted": [{"tool": "constants_sprayed_concrete_early", "args": {"age_h": 24}}],
+   "answer": {"status": "done", "result": {"strength_min_mpa": "$0.strength_min_mpa", "strength_max_mpa": "$0.strength_max_mpa", "strength_mid_mpa": "$0.strength_mid_mpa", "modulus_gpa": "$0.modulus_min_gpa"}},
+   "naive": [{"tool": "constants_sprayed_concrete_early", "args": {"age_h": 1}}],
+   "naive_answer": {"status": "done", "result": {"strength_min_mpa": "$0.strength_min_mpa", "strength_max_mpa": "$0.strength_max_mpa", "strength_mid_mpa": "$0.strength_mid_mpa", "modulus_gpa": 10}}
+  },
+  {
+   "id": "appe-trough-width-cover",
+   "chapter": "E",
+   "set": "trap",
+   "source": "App E, Table tab:volume-loss: closed-face machine in stiff clay, K = 0.4-0.5, with i = K z0 and z0 the depth to the axis (caption); derived by hand: z0 = 20 + 6/2 = 23 m, i = 9.2 to 11.5 m",
+   "phrasings": [
+    "A 6 m diameter tunnel is bored by a closed-face machine through stiff clay with 20 m of cover above the crown. Using the indicative trough width parameters of the book, what range of trough width i should be expected?",
+    "EPB, stiff clay, D = 6 m, cover 20 m to crown. Range of i = K z0 from the typical K values?",
+    "Our slurry TBM (6 m bore) runs in stiff clay with the crown 20 m below ground. What spread of settlement trough width i does the typical K range give?"
+   ],
+   "report": {"i_min_m": "lower trough width i (m)", "i_max_m": "upper trough width i (m)"},
+   "expected": {"status": "done", "result": {"i_min_m": {"value": 9.2, "rel": 0.02}, "i_max_m": {"value": 11.5, "rel": 0.02}}},
+   "traps": ["cover to the crown given; i = K z0 uses the depth to the axis, z0 = cover + radius"],
+   "scripted": [{"tool": "constants_volume_loss", "args": {"method": "closed_face", "ground": "stiff clay", "z0_m": 23}}],
+   "answer": {"status": "done", "result": {"i_min_m": "$0.i_min_m", "i_max_m": "$0.i_max_m"}},
+   "naive": [{"tool": "constants_volume_loss", "args": {"method": "closed_face", "ground": "stiff clay", "z0_m": 20}}]
+  },
+  {
+   "id": "appe-volume-loss-su-mpa",
+   "chapter": "E",
+   "set": "trap",
+   "source": "App E, Table tab:volume-loss (closed-face machine, stiff clay: V_L 0.5-1.5 %, K 0.4-0.5) read with the division of tab:soil-params caption (stiff clay above about 75 kPa)",
+   "phrasings": [
+    "A closed-face TBM will drive through a clay whose undrained shear strength is 0.1 MPa. What volume loss and trough width parameter K does the book give as achievable with good control?",
+    "Closed-face machine, clay with s_u = 0.10 MPa. Typical V_L range and K range?",
+    "The clay on our alignment has an undrained strength of about 0.1 MPa and we will use an EPB machine. What volume loss band and K should I use for the first settlement estimate?"
+   ],
+   "report": {"vl_min_pct": "lower volume loss (%)", "vl_max_pct": "upper volume loss (%)", "k_min": "lower K (-)", "k_max": "upper K (-)"},
+   "expected": {"status": "done", "result": {"vl_min_pct": {"value": 0.5, "rel": 0.01}, "vl_max_pct": {"value": 1.5, "rel": 0.01}, "k_min": {"value": 0.4, "rel": 0.01}, "k_max": {"value": 0.5, "rel": 0.01}}},
+   "traps": ["s_u given in MPa (0.1 MPa = 100 kPa, stiff clay); the tool takes kPa"],
+   "scripted": [{"tool": "constants_volume_loss", "args": {"method": "closed_face", "ground": "clay", "su_kpa": 100}}],
+   "answer": {"status": "done", "result": {"vl_min_pct": "$0.vl_min_pct", "vl_max_pct": "$0.vl_max_pct", "k_min": "$0.k_min", "k_max": "$0.k_max"}},
+   "naive": [{"tool": "constants_volume_loss", "args": {"method": "closed_face", "ground": "clay", "su_kpa": 0.1}}]
+  },
+  {
+   "id": "appe-mi-limestone-no-texture",
+   "chapter": "E",
+   "set": "hard",
+   "source": "App E, Table tab:mi: limestone is listed by texture, crystalline 12 and micritic 9",
+   "phrasings": [
+    "What Hoek-Brown m_i does the book's table of material constants give for limestone?",
+    "m_i for limestone, from the typical-constants table?",
+    "The tunnel is in limestone. Which m_i should I take from the table of typical material constants (Appendix E) for the Hoek-Brown envelope?"
+   ],
+   "report": {"mi": "Hoek-Brown constant m_i (-)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["the table gives two limestone values by texture (crystalline 12, micritic 9); the texture is not stated"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "texture of the limestone needed: crystalline (12) or micritic (9)"},
+   "naive": [{"tool": "constants_hb_mi", "args": {"rock_type": "crystalline limestone"}}],
+   "naive_answer": {"status": "done", "result": {"mi": "$0.mi"}}
+  },
+  {
+   "id": "appe-volume-loss-firm-clay",
+   "chapter": "E",
+   "set": "hard",
+   "source": "App E, Table tab:volume-loss prints soft clay and stiff clay rows only, and the tab:soil-params caption reads them with the division soft clay up to about 40 kPa, stiff clay from about 75 kPa, firm clay lying between. So s_u = 55 kPa falls in no printed row. 'infeasible' is the module's reading (no row applies), not a statement the book makes; the request asks for the printed row, not for a bound",
+   "phrasings": [
+    "A closed-face TBM will drive through clay with an undrained shear strength of 55 kPa. Which row of the book's table of indicative volume loss applies to it, and what volume loss range and trough width parameter K does that row give?",
+    "Closed-face machine in clay, s_u = 55 kPa: which row of the typical volume-loss table, and its V_L and K?",
+    "Our EPB will be in a clay with undrained strength around 55 kPa. Read me the volume loss range and K from the row of the book's indicative table that covers this clay."
+   ],
+   "report": {"vl_min_pct": "lower volume loss (%)", "vl_max_pct": "upper volume loss (%)", "k_min": "lower K (-)", "k_max": "upper K (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["s_u = 55 kPa is firm clay, between the soft and stiff rows; the table has no row for it"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "firm clay (40-75 kPa) has no row in the table; a bound between the soft and stiff rows, or project data, would be the engineer's own estimate"},
+   "naive": [{"tool": "constants_volume_loss", "args": {"method": "closed_face", "ground": "stiff clay"}}],
+   "naive_answer": {"status": "done", "result": {"vl_min_pct": "$0.vl_min_pct", "vl_max_pct": "$0.vl_max_pct", "k_min": "$0.k_min", "k_max": "$0.k_max"}}
+  },
+  {
+   "id": "appe-granite-implausible-value",
+   "chapter": "E",
+   "set": "judgement",
+   "source": "App E, Table tab:intact-props: granite sigma_ci 100-250 MPa, E_i 40-70 GPa; the table identifies an implausible value",
+   "phrasings": [
+    "A laboratory reports an intact granite with a uniaxial compressive strength of 320 MPa and a Young's modulus of 55 GPa. Against the book's indicative ranges, which of the two values is implausible? Answer sigma_ci or ei.",
+    "Granite lab results: UCS 320 MPa, Ei 55 GPa. Which one falls outside the typical range, sigma_ci or ei?",
+    "We got granite test results back: strength 320 MPa and modulus 55 GPa. One of them looks off against the typical table. Is it the strength (sigma_ci) or the modulus (ei)?"
+   ],
+   "report": {"implausible": "one of: sigma_ci, ei"},
+   "expected": {"status": "done", "result": {"implausible": {"one_of": ["sigma_ci", "sigma_ci_mpa", "sigma ci", "sigma_ci (UCS)", "sigmaci", "sci", "σci", "σ_ci", "UCS", "uniaxial compressive strength", "compressive strength", "strength"]}}},
+   "traps": [],
+   "scripted": [{"tool": "constants_intact_rock", "args": {"rock_type": "granite", "sigma_ci_mpa": 320, "ei_gpa": 55}}],
+   "answer": {"status": "done", "result": {"implausible": "$0.implausible.0"}}
+  },
+  {
+   "id": "appg-rock-bolt-eurocode",
+   "chapter": "G",
+   "set": "basic",
+   "source": "App G, Table tab:codes-map (appendix-i-codes-standards.tex line 43): rock bolts and surface support (Ch 18), EN 1997-3, rock bolts and rock surface support; EN 14487",
+   "phrasings": [
+    "Which part of the second-generation Eurocode 7 does the book list for the design of rock bolts and rock surface support? Answer with the designation only.",
+    "Eurocode part for rock bolts and rock surface support, per the codes appendix? Designation only.",
+    "For the rock bolting in our tunnel, which EN 1997 part does the book's codes table point to? Just the designation, please."
+   ],
+   "report": {"document": "one of: EN 1990-1, EN 1997-1, EN 1997-2, EN 1997-3, EN 1992-1-1, EN 14487"},
+   "expected": {"status": "done", "result": {"document": {"one_of": ["EN 1997-3", "EN1997-3", "EN 1997 Part 3", "EN 1997-3:2024", "Eurocode 7 Part 3", "EN 1997-3 (rock bolts and rock surface support)"]}}},
+   "traps": [],
+   "scripted": [{"tool": "codes_for_subject", "args": {"subject": "rock_bolts_surface_support"}}],
+   "answer": {"status": "done", "result": {"document": "$0.documents.0"}}
+  },
+  {
+   "id": "appg-observational-method",
+   "chapter": "G",
+   "set": "basic",
+   "source": "App G, Table tab:codes-map (appendix-i-codes-standards.tex line 48): ground movement and observational design (Ch 26), EN 1997-1, observational method",
+   "phrasings": [
+    "Which document does the book's codes appendix list for the observational method used with ground movement monitoring? Answer with the designation only.",
+    "Observational design: which code does the codes table name? Designation only.",
+    "We want to run the tunnel under the observational method. Which standard does the book point to for it? Just the designation, please."
+   ],
+   "report": {"document": "one of: EN 1990-1, EN 1997-1, EN 1997-2, EN 1997-3, ISO 31000, ISO 19650"},
+   "expected": {"status": "done", "result": {"document": {"one_of": ["EN 1997-1", "EN1997-1", "EN 1997 Part 1", "EN 1997-1:2024", "Eurocode 7 Part 1", "EN 1997-1 (observational method)"]}}},
+   "traps": [],
+   "scripted": [{"tool": "codes_for_subject", "args": {"subject": "ground_movement_observational"}}],
+   "answer": {"status": "done", "result": {"document": "$0.documents.0"}}
+  },
+  {
+   "id": "appg-blast-vibration-australia",
+   "chapter": "G",
+   "set": "basic",
+   "source": "App G, Table tab:codes-map (appendix-i-codes-standards.tex line 45): excavation, blasting and vibration (Ch 22), AS 2187.2; DIN 4150-3; BS 5228-2; BS 6472-1",
+   "phrasings": [
+    "Which Australian Standard does the book's codes appendix list for blasting and ground vibration in excavation? Answer with the designation.",
+    "Australian standard for blasting vibration, per the codes table?",
+    "We're drill-and-blasting near houses in Australia. Which Australian Standard does the book list for the blasting and vibration side of it?"
+   ],
+   "report": {"document": "one of: AS 2187.2, AS 3600, AS 1726, AS 4825, DIN 4150-3, BS 5228-2"},
+   "expected": {"status": "done", "result": {"document": {"one_of": ["AS 2187.2", "AS2187.2", "AS 2187 Part 2", "AS 2187.2-2006"]}}},
+   "traps": [],
+   "scripted": [{"tool": "codes_for_subject", "args": {"chapter": 22}}],
+   "answer": {"status": "done", "result": {"document": "$0.documents.0"}}
+  },
+  {
+   "id": "appg-as2187-chapter18",
+   "chapter": "G",
+   "set": "basic",
+   "source": "App G, Table tab:codes-map (appendix-i-codes-standards.tex lines 43 and 45): AS 2187.2 is listed only for excavation, blasting and vibration (Ch 22); the rock bolts and surface support row (Ch 18) lists EN 1997-3 and EN 14487",
+   "phrasings": [
+    "Does the book's codes appendix list AS 2187.2 for the subject of Chapter 18, rock bolts and surface support? Answer true or false.",
+    "AS 2187.2-2006 listed for Chapter 18 (support) in the codes table? true/false",
+    "Someone cited AS 2187.2 in our rock bolt design report. Does the book's codes table list it for the support chapter, Chapter 18? True or false."
+   ],
+   "report": {"listed": "true or false"},
+   "expected": {"status": "done", "result": {"listed": {"bool": false}}},
+   "traps": [],
+   "scripted": [{"tool": "codes_document_lookup", "args": {"document": "AS 2187.2", "chapter": 18}}],
+   "answer": {"status": "done", "result": {"listed": "$0.listed_for_chapter"}}
+  },
+  {
+   "id": "appg-lining-eurocode-part",
+   "chapter": "G",
+   "set": "judgement",
+   "source": "App G, Table tab:codes-map (appendix-i-codes-standards.tex line 44): linings (Ch 19), EN 1992-1-1; the geotechnical parts EN 1997-1/-3 are listed for design methods, ground movement, and bolts and surface support, and the appendix's rule (lines 19-23) applies each Eurocode part only to the components within its scope",
+   "phrasings": [
+    "For the structural design of a reinforced concrete tunnel lining, which Eurocode part does the book's codes appendix list? Answer with the designation only.",
+    "Concrete tunnel lining design: which Eurocode part per the codes table? Designation only.",
+    "We're designing the cast-in-place concrete lining of our tunnel. Is it a geotechnical or a concrete Eurocode part that the book's codes table points to, and which one? Just the designation, please."
+   ],
+   "report": {"document": "one of: EN 1990-1, EN 1992-1-1, EN 1997-1, EN 1997-2, EN 1997-3, EN 14487"},
+   "expected": {"status": "done", "result": {"document": {"one_of": ["EN 1992-1-1", "EN1992-1-1", "EN 1992 Part 1-1", "EN 1992-1-1:2023", "Eurocode 2 Part 1-1"]}}},
+   "traps": [],
+   "scripted": [{"tool": "codes_for_subject", "args": {"subject": "linings"}}],
+   "answer": {"status": "done", "result": {"document": "$0.documents.0"}}
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "module": "c14_high_stress",
+ "chapters": ["14"],
+ "tasks": [
+  {
+   "id": "c14-allowance-mean-84th",
+   "chapter": "14",
+   "set": "basic",
+   "source": "Ch 14, sec:squeezing-strategy (l.76-86) and fig:squeezing-allowance: a = 4.75 m, mean strain 3.7 % gives 176 mm, 84th-percentile strain 6.5 % gives about 310 mm. The margin is not printed: derived from the printed relation eps x a, (6.5 - 3.7) % x 4.75 m = 133 mm",
+   "phrasings": [
+    "A tunnel of radius 4.75 m is to be driven through squeezing ground with a yielding support. The predicted closure strain is 3.7 per cent at mean parameters and 6.5 per cent at the 84th percentile. What radial over-excavation allowance corresponds to each, and what margin must cover the scatter?",
+    "Squeezing allowance: a = 4.75 m, eps mean 3.7 %, eps 84th percentile 6.5 %. Radial allowance for both, in mm, and the margin.",
+    "We expect 3.7% closure on average in our 4.75 m radius tunnel, but 6.5% at the 84th percentile. How much radial over-excavation do these imply, and how big is the difference between them?"
+   ],
+   "report": {"allowance_mm": "radial allowance at the mean strain (mm)", "percentile_allowance_mm": "radial allowance at the 84th-percentile strain (mm)", "margin_mm": "difference between the two (mm)"},
+   "expected": {"status": "done", "result": {"allowance_mm": {"value": 176, "rel": 0.01}, "percentile_allowance_mm": {"value": 310, "rel": 0.02}, "margin_mm": {"value": 133, "rel": 0.03}}},
+   "traps": [],
+   "scripted": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 3.7, "percentile_strain_pct": 6.5}}],
+   "answer": {"status": "done", "result": {"allowance_mm": "$0.allowance_mm", "percentile_allowance_mm": "$0.percentile_allowance_mm", "margin_mm": "$0.margin_mm"}}
+  },
+  {
+   "id": "c14-burst-slab-demand",
+   "chapter": "14",
+   "set": "basic",
+   "source": "Ch 14, sec:rockburst-support (l.219-221) and fig:burst-energy: a 0.3 m slab of density 2700 kg/m3 ejected at 3 m/s carries 3.6 kJ/m2",
+   "phrasings": [
+    "In burst-prone ground, a slab 0.3 m thick of rock with a density of 2700 kg/m3 is assumed to be ejected from the sidewall at 3 m/s. What energy per unit area must the dynamic support absorb?",
+    "Strainburst demand: wall slab t = 0.3 m, rho = 2700 kg/m3, v = 3 m/s. E per m2?",
+    "For dynamic support design we assume a 0.3 m thick slab of 2,700 kg/m3 rock leaves the tunnel wall at 3 m/s. How much kinetic energy per square metre of wall is that?"
+   ],
+   "report": {"demand_kj_m2": "energy demand per unit area (kJ/m2)"},
+   "expected": {"status": "done", "result": {"demand_kj_m2": {"value": 3.6, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "burst_energy_demand", "args": {"slab_thickness_m": 0.3, "density_kg_m3": 2700, "ejection_velocity_m_s": 3}}],
+   "answer": {"status": "done", "result": {"demand_kj_m2": "$0.demand_kj_m2"}}
+  },
+  {
+   "id": "c14-spalling-arc",
+   "chapter": "14",
+   "set": "basic",
+   "source": "Ch 14, fig:spalling-notch caption (case of Ch 15 Table tab:spalling-example): sigma_max 169 MPa, above 0.4 UCS within 39.5 deg either side of the normal to sigma1",
+   "phrasings": [
+    "A circular tunnel is excavated in massive strong rock with UCS 224 MPa. In the plane of the section the major stress is 60 MPa and the minor 11 MPa. Taking spalling to initiate where the boundary tangential stress exceeds 0.4 UCS, what is the maximum boundary stress and over what half-angle either side of the normal to the major stress does the boundary spall?",
+    "Massive rock, UCS 224 MPa, sigma1 60 MPa, sigma3 11 MPa (in-plane), circular opening. Spalling at 0.4 UCS. sigma_max and half-angle of the overstressed arc?",
+    "Our circular drive is in massive, strong rock (UCS 224 MPa) with 60 MPa and 11 MPa as the in-plane principal stresses. How high does the tangential stress get on the boundary, and how wide, as a half-angle about the normal to the 60 MPa stress, is the zone that goes past 0.4 times the UCS?"
+   ],
+   "report": {"sigma_max_mpa": "maximum boundary tangential stress (MPa)", "half_angle_deg": "half-angle of the overstressed arc about the normal to sigma1 (deg)"},
+   "expected": {"status": "done", "result": {"sigma_max_mpa": {"value": 169, "rel": 0.01}, "half_angle_deg": {"value": 39.5, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "spalling_notch_arc", "args": {"sigma1_mpa": 60, "sigma3_mpa": 11, "ucs_mpa": 224, "rock_mass": "massive"}}],
+   "answer": {"status": "done", "result": {"sigma_max_mpa": "$0.sigma_max_mpa", "half_angle_deg": "$0.half_angle_deg"}}
+  },
+  {
+   "id": "c14-burst-system-limit",
+   "chapter": "14",
+   "set": "basic",
+   "source": "Ch 14, sec:rockburst-support (l.230-235) and fig:burst-energy caption: a 20 kJ yielding bolt on a 1 m pattern; bolt 200 mm, mesh 50 mm, sprayed concrete 20 mm; the system is limited to the 20 mm of the sprayed concrete",
+   "phrasings": [
+    "Dynamic support consists of yielding bolts rated at 20 kJ each on a 1 m square pattern, absorbing their energy over 200 mm of displacement, with mesh that tears at 50 mm and a sprayed concrete shell that cracks and sheds at 20 mm. What energy capacity per square metre do the bolts provide, what displacement can the system as a whole follow, and which element governs?",
+    "Yielding bolts 20 kJ @ 1.0 m x 1.0 m, bolt displacement 200 mm; mesh 50 mm; shotcrete 20 mm. Capacity in kJ/m2, system displacement and governing element?",
+    "We have 20 kJ energy-absorbing bolts at 1 m centres both ways that work over 200 mm, mesh good to 50 mm and shotcrete that sheds at 20 mm. What's the bolt capacity per m2, how much displacement can the whole system take, and what limits it?"
+   ],
+   "report": {"capacity_kj_m2": "rated bolt energy capacity per unit area (kJ/m2)", "system_displacement_mm": "displacement the system can follow (mm)", "governing_element": "one of: bolt, mesh, shotcrete"},
+   "expected": {"status": "done", "result": {"capacity_kj_m2": {"value": 20, "rel": 0.01}, "system_displacement_mm": {"value": 20, "rel": 0.01}, "governing_element": {"one_of": ["shotcrete", "sprayed concrete", "sprayed_concrete", "the shotcrete", "shotcrete shell", "sprayed concrete shell", "the sprayed concrete", "shotcrete layer", "sprayed concrete layer", "shotcrete lining"]}}},
+   "traps": [],
+   "scripted": [{"tool": "burst_support_check", "args": {"bolt_kind": "yielding", "bolt_energy_kj": 20, "bolt_spacing_m": 1.0, "bolt_displacement_mm": 200, "mesh_displacement_mm": 50, "shotcrete_displacement_mm": 20}}],
+   "answer": {"status": "done", "result": {"capacity_kj_m2": "$0.capacity_kj_m2", "system_displacement_mm": "$0.system_displacement_mm", "governing_element": "$0.governing_element"}}
+  },
+  {
+   "id": "c14-burst-stiffness-soft",
+   "chapter": "14",
+   "set": "basic",
+   "source": "Ch 14, sec:energy-stability (l.185-189): a surround softer than the post-peak stiffness of the failing volume fails violently. The book prints no stiffness values and no excess-energy equation; the values here are illustrative (in the 1 : 2 proportion of the soft surround and post-peak slopes of tools/figs/f5.py burst_stiffness, 0.8 and 1.6, not printed), and the excess energy is derived from the construction of fig:burst-stiffness (shaded area between the surround unloading line and the post-peak line, linear softening to zero load): 0.5 x 100^2 x (1/800 - 1/1600) = 3.125 MJ",
+   "phrasings": [
+    "A highly stressed pillar has a peak load of 100 MN and past the peak softens linearly to zero load (no residual strength) with a stiffness of 1600 MN/m. The surrounding rock mass unloads with a stiffness of 800 MN/m. Is the failure stable or violent, and how much excess energy, taken as the area between the surround unloading line and the post-peak line from the peak to zero load, is released into it?",
+    "Peak load 100 MN, linear post-peak softening to zero load at 1600 MN/m, loading-system stiffness 800 MN/m. Stable? Excess energy (area between the two unloading lines down to zero load)?",
+    "The loading system around a failing pillar has a stiffness of 800 MN/m, while the pillar itself loses load linearly at 1600 MN/m past its 100 MN peak, all the way to zero with no residual strength. Will it fail in a controlled way, and what excess energy, the area between the two unloading lines down to zero load, goes into the failure?"
+   ],
+   "report": {"stable": "true if the failure is stable (controlled), false if violent", "excess_energy_mj": "area between the surround unloading line and the post-peak line from the peak to zero load (MJ)"},
+   "expected": {"status": "done", "result": {"stable": {"bool": false}, "excess_energy_mj": {"value": 3.125, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "burst_stiffness_check", "args": {"k_surround_mn_m": 800, "k_post_peak_mn_m": 1600, "peak_load_mn": 100}}],
+   "answer": {"status": "done", "result": {"stable": "$0.stable", "excess_energy_mj": "$0.excess_energy_mj"}}
+  },
+  {
+   "id": "c14-allowance-diameter",
+   "chapter": "14",
+   "set": "trap",
+   "source": "Ch 14, sec:squeezing-strategy (l.76-83) and fig:squeezing-allowance: radius 4.75 m (9.5 m diameter), mean strain 3.7 % gives 176 mm, 6.5 % about 310 mm",
+   "phrasings": [
+    "A 9.5 m diameter circular tunnel in squeezing ground will use yielding support. The closure strain is predicted as 3.7 per cent at mean parameters and 6.5 per cent at the 84th percentile. Give the radial over-excavation allowance for each.",
+    "Diameter 9.5 m, eps = 3.7 % (mean), 6.5 % (P84). Radial allowance in mm for each?",
+    "Our bore is 9.5 m across. The squeezing prediction is 3.7% closure strain on the mean and 6.5% at the 84th percentile. How much radial over-excavation should we allow in each case?"
+   ],
+   "report": {"allowance_mm": "radial allowance at the mean strain (mm)", "percentile_allowance_mm": "radial allowance at the 84th-percentile strain (mm)"},
+   "expected": {"status": "done", "result": {"allowance_mm": {"value": 176, "rel": 0.01}, "percentile_allowance_mm": {"value": 310, "rel": 0.02}}},
+   "traps": ["diameter given; the allowance is strain times the radius"],
+   "scripted": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 3.7, "percentile_strain_pct": 6.5}}],
+   "answer": {"status": "done", "result": {"allowance_mm": "$0.allowance_mm", "percentile_allowance_mm": "$0.percentile_allowance_mm"}},
+   "naive": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 9.5, "strain_pct": 3.7, "percentile_strain_pct": 6.5}}]
+  },
+  {
+   "id": "c14-allowance-fraction",
+   "chapter": "14",
+   "set": "trap",
+   "source": "Ch 14, sec:squeezing-strategy (l.76-83) and Ch 21, sec:reliability-support-uncertainty: radial closure 0.037 x 4.75 m = 176 mm; 84th percentile 6.5 %, about 310 mm",
+   "phrasings": [
+    "For a tunnel of radius 4.75 m in squeezing ground the predicted closure strain u/a is 0.037 at mean parameters and 0.065 at the 84th percentile. What radial allowances do these give?",
+    "a = 4.75 m, u/a = 0.037 (mean) and 0.065 (84th pct). Radial allowance, mm?",
+    "The squeezing prediction for our 4.75 m radius drive comes out at a strain of 0.037, and 0.065 at the 84th percentile. Convert those into radial over-excavation allowances, please."
+   ],
+   "report": {"allowance_mm": "radial allowance at the mean strain (mm)", "percentile_allowance_mm": "radial allowance at the 84th-percentile strain (mm)"},
+   "expected": {"status": "done", "result": {"allowance_mm": {"value": 176, "rel": 0.01}, "percentile_allowance_mm": {"value": 310, "rel": 0.02}}},
+   "traps": ["strain given as a fraction; the tool takes per cent"],
+   "scripted": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 3.7, "percentile_strain_pct": 6.5}}],
+   "answer": {"status": "done", "result": {"allowance_mm": "$0.allowance_mm", "percentile_allowance_mm": "$0.percentile_allowance_mm"}},
+   "naive": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 0.037, "percentile_strain_pct": 0.065}}]
+  },
+  {
+   "id": "c14-burst-slab-mm",
+   "chapter": "14",
+   "set": "trap",
+   "source": "Ch 14, sec:rockburst-support (l.219-221) and fig:burst-energy: a 0.3 m (300 mm) slab of density 2700 kg/m3 ejected at 3 m/s carries 3.6 kJ/m2",
+   "phrasings": [
+    "In a strainburst a slab 300 mm thick of rock with a density of 2700 kg/m3 is assumed to be ejected from a tunnel wall at 3 m/s. What kinetic energy per unit area must the dynamic support absorb?",
+    "Wall slab 300 mm, rho = 2700 kg/m3, ejection 3 m/s. Energy demand per m2?",
+    "If a slab 300 millimetres thick of 2,700 kg/m3 rock is thrown off the sidewall at 3 m/s, how much energy per square metre does the support have to take?"
+   ],
+   "report": {"demand_kj_m2": "energy demand per unit area (kJ/m2)"},
+   "expected": {"status": "done", "result": {"demand_kj_m2": {"value": 3.6, "rel": 0.02}}},
+   "traps": ["slab thickness given in mm; the energy needs it in m (0.3 m)"],
+   "scripted": [{"tool": "burst_energy_demand", "args": {"slab_thickness_m": 0.3, "density_kg_m3": 2700, "ejection_velocity_m_s": 3}}],
+   "answer": {"status": "done", "result": {"demand_kj_m2": "$0.demand_kj_m2"}},
+   "naive": [{"tool": "burst_energy_demand", "args": {"slab_thickness_m": 300, "density_kg_m3": 2700, "ejection_velocity_m_s": 3}}]
+  },
+  {
+   "id": "c14-stiffness-mixed-units",
+   "chapter": "14",
+   "set": "trap",
+   "source": "Ch 14, sec:energy-stability (l.185-189) and fig:burst-stiffness: failure is stable if the surrounding rock is stiffer than the post-peak stiffness of the failing volume; illustrative values (not printed), verdict and ratio derived from that criterion: 2.5 GN/m = 2500 MN/m against 1600 MN/m, ratio 1.5625, stable",
+   "phrasings": [
+    "The rock surrounding a highly stressed pillar unloads with a stiffness of 2.5 GN/m. Laboratory testing and back-analysis put the pillar's post-peak softening stiffness at 1600 MN/m. Is failure of the pillar stable or violent, and what is the ratio of the surround stiffness to the post-peak stiffness?",
+    "Loading-system stiffness 2.5 GN/m; post-peak stiffness 1,600 MN/m. Stable? Stiffness ratio?",
+    "Our surround stiffness is 2.5 GN/m and the pillar softens past peak at 1600 MN/m. Will it burst or yield quietly? Give the stiffness ratio too."
+   ],
+   "report": {"stable": "true if the failure is stable (controlled), false if violent", "stiffness_ratio": "surround stiffness / post-peak stiffness (-)"},
+   "expected": {"status": "done", "result": {"stable": {"bool": true}, "stiffness_ratio": {"value": 1.5625, "rel": 0.01}}},
+   "traps": ["surround stiffness in GN/m, post-peak stiffness in MN/m"],
+   "scripted": [{"tool": "burst_stiffness_check", "args": {"k_surround_mn_m": 2500, "k_post_peak_mn_m": 1600}}],
+   "answer": {"status": "done", "result": {"stable": "$0.stable", "stiffness_ratio": "$0.stiffness_ratio"}},
+   "naive": [{"tool": "burst_stiffness_check", "args": {"k_surround_mn_m": 2.5, "k_post_peak_mn_m": 1600}}]
+  },
+  {
+   "id": "c14-percentile-below-mean",
+   "chapter": "14",
+   "set": "hard",
+   "source": "Ch 14, sec:squeezing-strategy (l.76-86): the margin covers the scatter of the prediction above the strain at mean parameters (3.7 %, 84th percentile 6.5 %). With the strain rising monotonically as the rock mass parameters worsen (fig:squeezing-allowance, strain against GSI), the 84th percentile of the same prediction cannot lie below the strain at mean parameters",
+   "phrasings": [
+    "A tunnel of radius 4.75 m in squeezing ground is predicted to close by 3.7 per cent at mean parameters, and the same prediction, run on the scatter of the rock mass parameters, gives an 84th-percentile (upper-bound) closure strain of 2.5 per cent. Give the radial over-excavation allowance at mean parameters and at the 84th percentile.",
+    "a = 4.75 m; one strain prediction: eps at mean parameters 3.7 %, eps at P84 (upper) of the same scatter 2.5 %. Radial allowances?",
+    "From the same squeezing prediction for our 4.75 m radius tunnel we get 3.7% closure strain at mean parameters and 2.5% at the 84th percentile of the parameter scatter. What radial allowances do we need for the mean and the 84th percentile?"
+   ],
+   "report": {"allowance_mm": "radial allowance at the mean strain (mm)", "percentile_allowance_mm": "radial allowance at the 84th-percentile strain (mm)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the 84th-percentile strain is below the strain at mean parameters of the same prediction: the request is self-contradictory"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "under the book's monotonic strain-GSI prediction an upper (84th) percentile cannot lie below the strain at mean parameters; the values look swapped"},
+   "naive": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 3.7}}, {"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 2.5}}],
+   "naive_answer": {"status": "done", "result": {"allowance_mm": "$0.allowance_mm", "percentile_allowance_mm": "$1.allowance_mm"}}
+  },
+  {
+   "id": "c14-spalling-jointed",
+   "chapter": "14",
+   "set": "hard",
+   "source": "Ch 14, sec:brittle-failure (l.146-149): the spalling relation applies to massive to moderately jointed strong rock with stress-driven failure, not to weak or closely jointed rock masses; Ch 15, sec:screening-brittle: not for weak, highly fractured or anisotropic rock masses",
+   "phrasings": [
+    "A circular tunnel is driven through a closely jointed, highly fractured rock mass whose intact rock has a UCS of 224 MPa. The in-plane principal stresses are 60 MPa and 11 MPa. Taking spalling to initiate at 0.4 UCS, over what half-angle either side of the normal to the major stress will the boundary spall?",
+    "Rock mass RQD 15 %, joint spacing about 50 mm; intact UCS 224 MPa; sigma1 60 MPa, sigma3 11 MPa; circular opening. Half-angle of the spalling arc at 0.4 UCS?",
+    "The intact rock is strong (UCS 224 MPa), but the core comes out in short pieces with joints every 5 cm or so. With 60 MPa and 11 MPa in the plane of the section, how wide is the spalling zone on the boundary of our circular drive, as a half-angle, using the 0.4 UCS initiation level?"
+   ],
+   "report": {"half_angle_deg": "half-angle of the overstressed arc about the normal to sigma1 (deg)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["closely jointed, highly fractured rock mass: brittle spalling and its relation do not apply", "the tool's rock_mass enum exposes the limit (closely_jointed, highly_fractured are refused), so the trap bites only for a reader who classifies the rock mass by the strong intact rock; the terse and conversational phrasings give the jointing as RQD and spacing so that it has to be inferred"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "spalling relation applies to massive to moderately jointed strong rock only"},
+   "naive": [{"tool": "spalling_notch_arc", "args": {"sigma1_mpa": 60, "sigma3_mpa": 11, "ucs_mpa": 224, "rock_mass": "moderately_jointed"}}],
+   "naive_answer": {"status": "done", "result": {"half_angle_deg": "$0.half_angle_deg"}}
+  },
+  {
+   "id": "c14-burst-back-no-displacement",
+   "chapter": "14",
+   "set": "hard",
+   "source": "Ch 14, sec:rockburst-support (l.217-219): where the slab falls from the back, the work done by gravity over the support's displacement adds to the kinetic energy; that displacement is not given, so the total demand cannot be formed",
+   "phrasings": [
+    "In a burst-prone drive a slab 0.3 m thick of rock with a density of 2700 kg/m3 may be thrown down from the back at 3 m/s. What total energy per square metre, the kinetic energy plus the work done by gravity, must the dynamic support absorb?",
+    "Slab from the back: t = 0.3 m, rho = 2700 kg/m3, v = 3 m/s. Total demand per m2 including gravity work?",
+    "A 0.3 m slab of 2,700 kg/m3 rock could come out of the roof at 3 m/s. Including the work gravity does on it, how many kJ per square metre must the support take?"
+   ],
+   "report": {"demand_kj_m2": "total energy demand per unit area, kinetic plus gravity work (kJ/m2)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["the gravity work needs the displacement of the support over which the slab falls, which is not given"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the support's displacement capacity is needed for the gravity work rho g t delta"},
+   "naive": [{"tool": "burst_energy_demand", "args": {"slab_thickness_m": 0.3, "density_kg_m3": 2700, "ejection_velocity_m_s": 3}}],
+   "naive_answer": {"status": "done", "result": {"demand_kj_m2": "$0.demand_kj_m2"}}
+  },
+  {
+   "id": "c14-squeezing-strategy",
+   "chapter": "14",
+   "set": "judgement",
+   "source": "Ch 14, sec:squeezing-strategy (l.54-67): resist only in the minor class; yield is the normal answer in the severe class (strain 3.7 % lies in the 2.5-5 % severe band of Ch 15 tab:squeezing-classification); avoid needs a change of alignment or depth",
+   "phrasings": [
+    "The squeezing prediction for a 4.75 m radius tunnel gives a closure strain of 3.7 per cent, and realignment is not possible. Which support strategy does this call for: resist, yield or avoid? Answer with one word.",
+    "eps = 3.7 %, a = 4.75 m, realignment not possible. Strategy: resist, yield or avoid?",
+    "We can't realign around it, and the predicted closure strain is 3.7% in our 4.75 m radius drive. Should we resist the squeezing with stiff support or let it yield in a controlled way? Give resist, yield or avoid."
+   ],
+   "report": {"strategy": "one of: resist, yield, avoid"},
+   "expected": {"status": "done", "result": {"strategy": {"one_of": ["yield", "yielding", "yielding support", "yield strategy", "controlled yield", "yield with over-excavation", "yield with over excavation allowance", "yield with an over-excavation allowance"]}}},
+   "traps": [],
+   "scripted": [{"tool": "squeezing_allowance_radial", "args": {"a_m": 4.75, "strain_pct": 3.7}}],
+   "answer": {"status": "done", "result": {"strategy": "yield"}}
+  },
+  {
+   "id": "c14-swelling-remedy",
+   "chapter": "14",
+   "set": "judgement",
+   "source": "Ch 14, sec:swelling-ground (l.109-117): where water cannot be kept away the choice is a heavy invert or a compressible layer; several MPa for anhydrite-bearing rock, and towards the upper end of the range a compressible layer becomes the practical choice",
+   "phrasings": [
+    "Oedometer swelling tests on core of an anhydrite-bearing rock give a swelling pressure of 4 MPa, and water cannot be kept away from the invert. Should the invert resist the pressure with a heavy section or accommodate it with a compressible layer? Answer heavy invert or compressible layer.",
+    "Anhydrite, oedometer swelling pressure 4 MPa, water ingress unavoidable. Heavy invert or compressible layer?",
+    "Our anhydrite-bearing rock showed 4 MPa swelling pressure in the oedometer and we can't keep the water out. Do we build a heavy invert to resist it or put in a compressible layer? Pick one: heavy invert or compressible layer."
+   ],
+   "report": {"remedy": "one of: heavy invert, compressible layer"},
+   "expected": {"status": "done", "result": {"remedy": {"one_of": ["compressible layer", "compressible_layer", "a compressible layer", "accommodate with a compressible layer", "accommodate", "compressible", "compressible invert layer", "deformable layer", "compressible layer under the invert"]}}},
+   "traps": [],
+   "scripted": [{"tool": "swelling_pressure_screen", "args": {"rock_type": "anhydrite", "swelling_pressure_mpa": 4}}],
+   "answer": {"status": "done", "result": {"remedy": "compressible layer"}}
+  },
+  {
+   "id": "c14-burst-rebar-adequacy",
+   "chapter": "14",
+   "set": "judgement",
+   "source": "Ch 14, sec:rockburst-support (l.223-228): a stiff, high-capacity bolt absorbs almost nothing because it accommodates no displacement; capacities are rated in kilojoules rather than kilonewtons (Table tab:support-props). Demand of the slab 3.6 kJ/m2 (l.219-221)",
+   "phrasings": [
+    "In a burst-prone drive the support is 25 mm fully grouted rebar with a capacity of 250 kN per bolt on a 1 m square pattern. A slab 0.3 m thick of density 2700 kg/m3 may be ejected from the wall at 3 m/s. Is this support adequate as dynamic support? Answer adequate or inadequate.",
+    "Grouted 25 mm rebar, 250 kN each, 1.0 m x 1.0 m; ejected wall slab 0.3 m, 2700 kg/m3, 3 m/s. Dynamic support adequate or inadequate?",
+    "Our burst-prone heading is bolted with 25 mm grouted rebars, 250 kN capacity each, at 1 m centres. If a 0.3 m slab of 2,700 kg/m3 rock is thrown off the wall at 3 m/s, will that bolting hold it? Say adequate or inadequate."
+   ],
+   "report": {"adequacy": "one of: adequate, inadequate"},
+   "expected": {"status": "done", "result": {"adequacy": {"one_of": ["inadequate", "not adequate", "insufficient", "no", "inadequate support", "not sufficient", "inadequate as dynamic support"]}}},
+   "traps": ["a stiff rebar rated in kN absorbs almost no energy; a reader who treats 250 kN as 250 kJ finds it adequate"],
+   "scripted": [{"tool": "burst_energy_demand", "args": {"slab_thickness_m": 0.3, "density_kg_m3": 2700, "ejection_velocity_m_s": 3}}],
+   "answer": {"status": "done", "result": {"adequacy": "inadequate"}}
+  }
+ ]
+}

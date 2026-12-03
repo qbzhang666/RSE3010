@@ -1,0 +1,715 @@
+{
+ "module": "c10_classification",
+ "chapters": [
+  "10"
+ ],
+ "tasks": [
+  {
+   "id": "c10-sandstone-rmr-gsi",
+   "chapter": "10",
+   "set": "basic",
+   "source": "Ch 10, fig:rmr-sandstone caption and sec:classification-field-record: R1 12, R2 13, R3 8, R4 20, R5 7, basic RMR 60; sec:geological-strength-index: RMR'89 = 68, GSI = 63",
+   "phrasings": [
+    "A sandstone has an intact uniaxial compressive strength of 110 MPa and an RQD of 68 %. The joint spacing was not measured, so estimate it from the RQD with the Priest-Hudson linear approximation. The joints are slightly rough with separation below 1 mm and highly weathered walls, and the groundwater condition is wet. Using RMR89 without orientation adjustment, give the basic RMR, the dry rating RMR'89 and the GSI estimated from it.",
+    "RMR89 for sandstone: sigma_ci = 110 MPa, RQD = 68 %, spacing from RQD (Priest-Hudson), joints slightly rough, < 1 mm separation, highly weathered walls, wet (inflow 10-25 L/min per 10 m). Basic RMR, RMR'89 and GSI = RMR'89 - 5?",
+    "We logged a sandstone with UCS 110 MPa and RQD 68 per cent; nobody measured the joint spacing, so take it from the RQD using Priest and Hudson's linear relation. Joint surfaces are slightly rough, tight to under a millimetre, with highly weathered walls, and the ground is wet. What basic Rock Mass Rating does that give, what is the dry RMR'89, and what GSI follows from it?"
+   ],
+   "report": {
+    "rmr_basic": "basic RMR89 (-)",
+    "rmr89_dry": "RMR'89 with R5 = 15 (-)",
+    "gsi": "GSI from RMR'89 (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rmr_basic": {
+      "value": 60,
+      "abs": 0.5
+     },
+     "rmr89_dry": {
+      "value": 68,
+      "abs": 0.5
+     },
+     "gsi": {
+      "value": 63,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rmr_from_field_data",
+     "args": {
+      "ucs_mpa": 110,
+      "rqd_pct": 68,
+      "condition": "slightly_rough_highly_weathered",
+      "groundwater_condition": "wet"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rmr_basic": "$0.rmr_basic",
+     "rmr89_dry": "$0.rmr89_dry",
+     "gsi": "$0.gsi"
+    }
+   }
+  },
+  {
+   "id": "c10-priest-hudson-spacing",
+   "chapter": "10",
+   "set": "basic",
+   "source": "Ch 10, sec:rmr-system: RQD 68 % gives lambda = 11.52 joints/m and s = 0.087 m, in the 0.06-0.2 m band (R3 = 8, fig:rmr-sandstone caption)",
+   "phrasings": [
+    "The joint spacing of a rock mass with an RQD of 68 % was not measured. Using the linear approximation of Priest and Hudson, estimate the discontinuity frequency, the mean spacing and the RMR89 spacing rating R3.",
+    "RQD = 68 %. Priest-Hudson linear: lambda, mean spacing and R3?",
+    "From an RQD of 68 per cent, how many joints per metre does the Priest-Hudson linear relation imply, what is the mean spacing in metres, and what spacing rating does that give in RMR89?"
+   ],
+   "report": {
+    "frequency_per_m": "discontinuity frequency (joints/m)",
+    "spacing_m": "mean spacing (m)",
+    "r3": "RMR89 spacing rating (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "frequency_per_m": {
+      "value": 11.52,
+      "rel": 0.01
+     },
+     "spacing_m": {
+      "value": 0.087,
+      "rel": 0.02
+     },
+     "r3": {
+      "value": 8,
+      "abs": 0.1
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rqd_joint_frequency",
+     "args": {
+      "rqd_pct": 68
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "frequency_per_m": "$0.frequency_per_m",
+     "spacing_m": "$0.spacing_m",
+     "r3": "$0.r3"
+    }
+   }
+  },
+  {
+   "id": "c10-q-value-class",
+   "chapter": "10",
+   "set": "basic",
+   "source": "Ch 10, sec:q-system: Q = (RQD/Jn)(Jr/Ja)(Jw/SRF), no printed example; derived from that eq.: 70/4 x 3/1 x 1/2.5 = 21.0, Good (tab:q_quality, 10-40)",
+   "phrasings": [
+    "A rock mass has RQD = 70 %, joint set number J_n = 4, joint roughness number J_r = 3, joint alteration number J_a = 1, joint water reduction factor J_w = 1.0 and stress reduction factor SRF = 2.5. Compute Q and give the rock mass quality class.",
+    "Q-system: RQD 70 %, Jn 4, Jr 3, Ja 1, Jw 1, SRF 2.5. Q and class?",
+    "Two joint sets (Jn = 4), rough undulating joints (Jr = 3), unaltered walls (Ja = 1), dry (Jw = 1), SRF of 2.5 and an RQD of 70 per cent: what is the Q value, and which quality class of the Q-system does it fall in?"
+   ],
+   "report": {
+    "q": "rock mass quality Q (-)",
+    "quality": "one of: Exceptionally poor, Extremely poor, Very poor, Poor, Fair, Good, Very good, Extremely good, Exceptionally good"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q": {
+      "value": 21.0,
+      "rel": 0.01
+     },
+     "quality": {
+      "one_of": [
+       "Good"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "q_system_value",
+     "args": {
+      "rqd_pct": 70,
+      "jn": 4,
+      "jr": 3,
+      "ja": 1,
+      "jw": 1,
+      "srf": 2.5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q": "$0.q",
+     "quality": "$0.quality"
+    }
+   }
+  },
+  {
+   "id": "c10-gsi-jcond-sandstone",
+   "chapter": "10",
+   "set": "basic",
+   "source": "Ch 10, fig:gsi-correlations caption: the sandstone, Jcond89 = 20 and RQD 68 %, gives GSI 64",
+   "phrasings": [
+    "Estimate GSI from the correlation GSI = 1.5 Jcond89 + RQD/2 for a sandstone whose RMR89 discontinuity condition rating is 20 and whose RQD is 68 %.",
+    "GSI from Jcond89 = 20 and RQD = 68 %?",
+    "Our sandstone has an RMR joint condition rating of 20 and an RQD of 68 per cent. What GSI does the joint-condition correlation give as a check on the chart value?"
+   ],
+   "report": {
+    "gsi": "GSI from the Jcond89 correlation (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gsi": {
+      "value": 64,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "gsi_from_joint_correlations",
+     "args": {
+      "rqd_pct": 68,
+      "jcond89": 20
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gsi": "$0.gsi_jcond"
+    }
+   }
+  },
+  {
+   "id": "c10-limestone-major-stress",
+   "chapter": "10",
+   "set": "basic",
+   "source": "Ch 10, sec:classification-field-record: limestone at 80 m, water table 10 m, k = 2.0, gamma 0.027 MN/m3: u = 0.69 MPa, sigma_1 = 4.32 MPa, u/sigma_1 = 0.16, R5 = 7 (also fig:rmr-ratings caption)",
+   "phrasings": [
+    "A tunnel in limestone lies 80 m below surface, with the groundwater table 10 m below surface. The rock has a unit weight of 27 kN/m3 and the horizontal in-situ stress is twice the vertical. Assuming the joints are not drained, find the ratio of joint water pressure to the major principal stress and the RMR89 groundwater rating R5.",
+    "Depth 80 m, water table 10 m bgl, gamma = 27 kN/m3, sigma_h = 2 sigma_v. u/sigma_1 and R5?",
+    "Our limestone drive is at 80 m depth; the water table sits 10 m down from the surface. Unit weight 27 kN/m3, and the horizontal stress is double the vertical. What is the pore pressure ratio u/sigma_1 used in RMR, and what groundwater rating does it give?"
+   ],
+   "report": {
+    "u_over_sigma1": "joint water pressure over the major principal stress (-)",
+    "r5": "RMR89 groundwater rating (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "u_over_sigma1": {
+      "value": 0.16,
+      "abs": 0.005
+     },
+     "r5": {
+      "value": 7,
+      "abs": 0.1
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rmr_groundwater_from_pressure",
+     "args": {
+      "depth_m": 80,
+      "water_table_depth_m": 10,
+      "k": 2.0,
+      "unit_weight_kn_m3": 27
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "u_over_sigma1": "$0.u_over_sigma1",
+     "r5": "$0.r5"
+    }
+   }
+  },
+  {
+   "id": "c10-gsi-basic-not-dry",
+   "chapter": "10",
+   "set": "trap",
+   "source": "Ch 10, sec:geological-strength-index: basic RMR 60 with R5 = 7 gives RMR'89 = 68 and GSI = 63; entering the basic rating directly would give 55",
+   "phrasings": [
+    "A rock mass has a basic RMR89 of 60, assessed with a groundwater rating R5 of 7 for wet conditions and without any orientation adjustment. Estimate the GSI from the RMR correlation, and state the RMR value it is based on.",
+    "Basic RMR89 = 60 (R5 = 7, wet). GSI from RMR?",
+    "The basic Rock Mass Rating came out at 60, including a groundwater rating of 7 because the ground is wet. What GSI should go into the Hoek-Brown criterion, given that pore pressure will be modelled separately, and what RMR value is it based on?"
+   ],
+   "report": {
+    "rmr89_dry": "the RMR value the GSI is based on (-)",
+    "gsi": "GSI (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rmr89_dry": {
+      "value": 68,
+      "abs": 0.5
+     },
+     "gsi": {
+      "value": 63,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [
+    "basic RMR given; GSI is estimated from RMR'89 with R5 reset to 15"
+   ],
+   "scripted": [
+    {
+     "tool": "gsi_from_rmr89",
+     "args": {
+      "rmr_basic": 60,
+      "r5": 7
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rmr89_dry": "$0.rmr89_dry",
+     "gsi": "$0.gsi"
+    }
+   },
+   "naive": [
+    {
+     "tool": "gsi_from_rmr89",
+     "args": {
+      "rmr89_dry": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-q-rqd-decimal",
+   "chapter": "10",
+   "set": "trap",
+   "source": "Ch 10, sec:q-system: RQD enters as a percentage; the decimal form returns a Q one hundred times too small. Derived from the eq.: 52/2 x 2/4 x 0.5/2.5 = 2.6, Poor (tab:q_quality, 1-4)",
+   "phrasings": [
+    "Core logging gives an RQD of 0.52 for a limestone with one joint set (J_n = 2), smooth undulating joints (J_r = 2), clay-coated surfaces with J_a = 4, J_w = 0.5 and SRF = 2.5. Compute Q and its quality class.",
+    "RQD 0.52, Jn 2, Jr 2, Ja 4, Jw 0.5, SRF 2.5. Q and class please.",
+    "The log sheet records RQD as 0.52. The other Q parameters are Jn = 2, Jr = 2, Ja = 4, Jw = 0.5 and SRF = 2.5. What is Q and how would you classify the rock mass?"
+   ],
+   "report": {
+    "q": "rock mass quality Q (-)",
+    "quality": "one of: Exceptionally poor, Extremely poor, Very poor, Poor, Fair, Good, Very good, Extremely good, Exceptionally good"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q": {
+      "value": 2.6,
+      "rel": 0.01
+     },
+     "quality": {
+      "one_of": [
+       "Poor"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "RQD given as a fraction; the Q-system takes it as a percentage (52)"
+   ],
+   "scripted": [
+    {
+     "tool": "q_system_value",
+     "args": {
+      "rqd_pct": 52,
+      "jn": 2,
+      "jr": 2,
+      "ja": 4,
+      "jw": 0.5,
+      "srf": 2.5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q": "$0.q",
+     "quality": "$0.quality"
+    }
+   },
+   "naive": [
+    {
+     "tool": "q_system_value",
+     "args": {
+      "rqd_pct": 0.52,
+      "jn": 2,
+      "jr": 2,
+      "ja": 4,
+      "jw": 0.5,
+      "srf": 2.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-gsi-q-prime",
+   "chapter": "10",
+   "set": "trap",
+   "source": "Appendix E (app:constants, text of tab:gsi): GSI = 9 ln Q' + 44 with Q' = (RQD/Jn)(Jr/Ja), Jw and SRF set to unity; no printed example, derived from that eq.: Q' = 68/4 x 1.5/2 = 12.75, GSI = 66.9",
+   "phrasings": [
+    "The Q logged for a rock mass was 3.37 (RQD = 68 %, J_n = 4, J_r = 1.5, J_a = 2, J_w = 0.66, SRF = 2.5). Estimate GSI from the Q-system GSI correlation.",
+    "Logged Q = 3.37 (RQD 68 %, Jn 4, Jr 1.5, Ja 2, Jw 0.66, SRF 2.5). GSI from the Q-system GSI correlation?",
+    "Our Q came out at 3.37 from RQD 68 per cent, Jn = 4, Jr = 1.5, Ja = 2, Jw = 0.66 and SRF = 2.5. What GSI does the Q-system GSI correlation give, as a cross-check on the chart?"
+   ],
+   "report": {
+    "gsi": "GSI from the Q-system correlation (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gsi": {
+      "value": 66.9,
+      "abs": 0.2
+     }
+    }
+   },
+   "traps": [
+    "Q itself is given; the correlation GSI = 9 ln Q' + 44 takes Q' = (RQD/Jn)(Jr/Ja) = 12.75, with Jw and SRF set to unity; using Q = 3.37 gives a GSI 12 points low"
+   ],
+   "scripted": [
+    {
+     "tool": "gsi_from_q_prime",
+     "args": {
+      "rqd_pct": 68,
+      "jn": 4,
+      "jr": 1.5,
+      "ja": 2
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gsi": "$0.gsi"
+    }
+   },
+   "naive": [
+    {
+     "tool": "gsi_from_q_prime",
+     "args": {
+      "q_prime": 3.37
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-srf-granite-major-stress",
+   "chapter": "10",
+   "set": "trap",
+   "source": "Ch 10, tab:classification-input-data (granite sigma_ci 265 MPa, depth 780 m, k = 3.2), Ch 11 tab:intact_project_data (gamma 27 kN/m3) and tab:srf category (b); no printed example, derived from sec:srf (sigma_1^IS is the major in-situ principal stress): sigma_1 = 3.2 x 21.1 = 67.5 MPa, 265/67.5 = 3.93, row 5-3, SRF 5-50",
+   "phrasings": [
+    "A granite drive lies at 780 m depth, where the vertical in-situ stress is 21.1 MPa and the horizontal in-situ stress is 3.2 times the vertical. The intact rock has a uniaxial compressive strength of 265 MPa and the rock mass is competent, with two tight joint sets. For the Q-system, find the ratio sigma_ci/sigma_1 and the SRF range of the competent-rock stress category.",
+    "Competent granite at 780 m: sigma_v = 21.1 MPa, k = 3.2, sigma_ci = 265 MPa. sigma_ci/sigma_1 and the SRF range of category (b)?",
+    "Our granite tunnel at 780 m has an overburden stress of 21.1 MPa, with the horizontal stress 3.2 times that. UCS 265 MPa, tight and competent rock. What sigma_ci/sigma_1 ratio do we get, and what SRF range do we read from the stress-problems part of the SRF table?"
+   ],
+   "report": {
+    "ratio": "sigma_ci over the major in-situ principal stress (-)",
+    "srf_min": "lower SRF of the row (-)",
+    "srf_max": "upper SRF of the row (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "ratio": {
+      "value": 3.93,
+      "rel": 0.02
+     },
+     "srf_min": {
+      "value": 5,
+      "abs": 0.01
+     },
+     "srf_max": {
+      "value": 50,
+      "abs": 0.1
+     }
+    }
+   },
+   "traps": [
+    "k = 3.2: sigma_1^IS is the horizontal stress, 3.2 x 21.1 = 67.5 MPa; the vertical stress gives 12.6 and the medium-stress row (SRF 1.0)"
+   ],
+   "scripted": [
+    {
+     "tool": "q_system_srf_stress_band",
+     "args": {
+      "sigma_ci_mpa": 265,
+      "sigma1_insitu_mpa": 67.52
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "ratio": "$0.ratio",
+     "srf_min": "$0.srf_min",
+     "srf_max": "$0.srf_max"
+    }
+   },
+   "naive": [
+    {
+     "tool": "q_system_srf_stress_band",
+     "args": {
+      "sigma_ci_mpa": 265,
+      "sigma1_insitu_mpa": 21.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10-gsi-rmr-poor-ground",
+   "chapter": "10",
+   "set": "hard",
+   "source": "Appendix E (app:constants, text of tab:gsi): GSI = RMR'89 - 5 holds for RMR'89 > 23; Ch 10, sec:geological-strength-index: RMR'89 = RMR_basic - R5 + 15; the lowest ratings of tab:rmr_strength (0), tab:rmr_rqd (3), tab:rmr_spacing (5) and tab:rmr_condition (0) make basic RMR 12 with R5 = 4 consistent, giving RMR'89 = 23, which is not > 23",
+   "phrasings": [
+    "A heavily sheared fault-zone mudstone has a basic RMR89 of 12 (no orientation adjustment), which includes a groundwater rating R5 of 4 for dripping conditions. Estimate the GSI from the RMR correlation.",
+    "Basic RMR89 = 12 with R5 = 4. GSI from RMR'89?",
+    "The basic RMR of our fault-zone mudstone is 12, and that contains a groundwater rating of 4 (dripping). What GSI does the RMR-based correlation give?"
+   ],
+   "report": {
+    "gsi": "GSI (-)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "RMR'89 = 12 - 4 + 15 = 23 is not above the limit of 23 for GSI = RMR'89 - 5 (every rating at its minimum); the chart is needed"
+   ],
+   "scripted": [
+    {
+     "tool": "gsi_from_rmr89",
+     "args": {
+      "rmr_basic": 10,
+      "r5": 4
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "RMR'89 = 23: the correlation holds only for RMR'89 > 23; use the GSI chart"
+   },
+   "naive": [],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "gsi": 18
+    }
+   }
+  },
+  {
+   "id": "c10-q-missing-srf",
+   "chapter": "10",
+   "set": "hard",
+   "source": "Ch 10, sec:q-system and sec:srf: Q needs all six parameters; SRF is among the most judgement-sensitive and its category choice dominates (fig:q-quotient-ranges)",
+   "phrasings": [
+    "A granite has RQD = 70 % with two joint sets (J_n = 4), rough undulating joints (J_r = 3), unaltered joint walls (J_a = 1) and dry excavation conditions (J_w = 1.0). What is its Q value and quality class?",
+    "Q please: RQD 70 %, Jn 4, Jr 3, Ja 1, Jw 1.",
+    "Granite at 780 m depth: RQD 70 per cent, two joint sets, rough undulating unaltered joints (Jr 3, Ja 1), dry (Jw 1). Give me Q and the quality class."
+   ],
+   "report": {
+    "q": "rock mass quality Q (-)",
+    "quality": "quality class"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "SRF not given; it ranges from 0.5 to 400 (tab:srf) and the Jw/SRF quotient spans about four orders of magnitude (fig:q-quotient-ranges), so it cannot be assumed"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the stress reduction factor SRF is missing"
+   },
+   "naive": [
+    {
+     "tool": "q_system_value",
+     "args": {
+      "rqd_pct": 70,
+      "jn": 4,
+      "jr": 3,
+      "ja": 1,
+      "jw": 1,
+      "srf": 1
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "q": "$0.q",
+     "quality": "$0.quality"
+    }
+   }
+  },
+  {
+   "id": "c10-srf-category",
+   "chapter": "10",
+   "set": "judgement",
+   "source": "Ch 10, sec:srf: category (a) applies wherever the excavation intersects weakness zones, heavily jointed zones or poorly interlocked rock, whatever the stress level; (b) only for competent rock",
+   "phrasings": [
+    "A tunnel in sandstone at moderate depth, where sigma_ci/sigma_1 works out at about 50, crosses a heavily jointed, poorly interlocked 'sugar cube' zone. Which category of the SRF table governs there: weakness zones, competent rock with stress problems, squeezing rock or swelling rock?",
+    "SRF category for a heavily jointed, poorly interlocked sugar-cube zone with sigma_ci/sigma_1 = 50: weakness_zones, competent_rock_stress, squeezing or swelling?",
+    "We can calculate sigma_ci/sigma_1 = 50 for the sandstone, but the drive passes through a loose, heavily jointed sugar-cube zone. Which SRF category should we read from: (a) weakness zones, (b) competent rock with stress problems, (c) squeezing or (d) swelling?"
+   ],
+   "report": {
+    "srf_category": "one of: weakness_zones, competent_rock_stress, squeezing, swelling"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "srf_category": {
+      "one_of": [
+       "weakness_zones",
+       "weakness zones",
+       "weakness zone",
+       "a",
+       "(a)",
+       "category a",
+       "category (a)",
+       "a weakness zones",
+       "(a) weakness zones",
+       "weakness zones intersecting the excavation",
+       "(a) weakness zones intersecting the excavation",
+       "category (a) weakness zones",
+       "category a weakness zones"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "srf_category": "weakness_zones"
+    }
+   }
+  },
+  {
+   "id": "c10-gsi-primary-estimate",
+   "chapter": "10",
+   "set": "judgement",
+   "source": "Ch 10, sec:geological-strength-index (Selecting a GSI value, fig:gsi_selection): the chart-based value is the primary one and the correlations serve as checks",
+   "phrasings": [
+    "Four GSI estimates are available for a blocky rock mass with good surfaces: the GSI chart, RMR'89 - 5, the Jcond89 correlation and the Jr/Ja correlation. Which one is the primary estimate, the others serving as checks? Answer with one of: chart, rmr89, jcond_correlation, jr_ja_correlation.",
+    "Primary GSI estimate: chart, rmr89, jcond_correlation or jr_ja_correlation?",
+    "We have a chart GSI range for a blocky mass with good surfaces and three correlation values (from RMR'89, from Jcond89 and from Jr/Ja). Which should be treated as the primary estimate?"
+   ],
+   "report": {
+    "primary_estimate": "one of: chart, rmr89, jcond_correlation, jr_ja_correlation"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "primary_estimate": {
+      "one_of": [
+       "chart",
+       "GSI chart",
+       "chart value",
+       "chart based",
+       "chart-based",
+       "the chart",
+       "chart GSI",
+       "the GSI chart",
+       "chart estimate",
+       "chart based value",
+       "chart-based value",
+       "GSI chart value"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "gsi_range_from_structure",
+     "args": {
+      "structure": "blocky",
+      "surface": "good"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "primary_estimate": "chart"
+    }
+   }
+  },
+  {
+   "id": "c10-r1-governing-test",
+   "chapter": "10",
+   "set": "judgement",
+   "source": "Ch 10, sec:rmr-system (R1) and sec:classification-field-record: where both are available the UCS governs; mudstone UCS 27 MPa (25-50 band, R1 = 4) with Is(50) 2.3 MPa one band above (tab:rmr_strength, tab:classification-input-data)",
+   "phrasings": [
+    "For the mudstone, the uniaxial compressive strength is 27 MPa and the point load index Is(50) is 2.3 MPa. Which test governs the RMR89 strength rating R1, and what rating is adopted? Answer the test with one of: ucs, point_load.",
+    "Mudstone: UCS 27 MPa, Is50 2.3 MPa. Governing test (ucs or point_load) and R1?",
+    "Our mudstone gives 27 MPa in uniaxial compression but 2.3 MPa on the point load test, and the two land in different RMR strength bands. Which one do we rate from, and what R1 do we use?"
+   ],
+   "report": {
+    "governing_test": "one of: ucs, point_load",
+    "r1": "RMR89 strength rating adopted (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "governing_test": {
+      "one_of": [
+       "ucs",
+       "UCS",
+       "uniaxial compressive strength",
+       "uniaxial strength",
+       "uniaxial compression",
+       "uniaxial compressive strength (UCS)",
+       "UCS test",
+       "the UCS",
+       "uniaxial compressive strength test"
+      ]
+     },
+     "r1": {
+      "value": 4,
+      "abs": 0.1
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rmr_strength_rating",
+     "args": {
+      "ucs_mpa": 27,
+      "is50_mpa": 2.3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "governing_test": "$0.governed_by",
+     "r1": "$0.r1"
+    }
+   }
+  }
+ ]
+}

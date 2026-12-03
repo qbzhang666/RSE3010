@@ -1,0 +1,257 @@
+{
+ "module": "c17_numerical",
+ "chapters": ["17"],
+ "tasks": [
+  {
+   "id": "c17-trough-shallow-clay",
+   "chapter": "17",
+   "set": "basic",
+   "source": "Ch 17, sec:worked-examples and Table tab:teaching_example: D = 6 m, z0 = 5 m, stiff clay K = 0.5, V_L = 1 per cent: i = 2.5 m, S_max = 45.1 mm",
+   "phrasings": [
+    "A tunnel with an excavated diameter of 6 m has its axis 5 m below the ground surface in stiff clay, for which the trough width parameter K is 0.5. The expected volume loss is 1 per cent. Using the Gaussian settlement trough, what are the trough width parameter i and the maximum surface settlement?",
+    "Gaussian trough: D = 6 m, z0 = 5 m, K = 0.5, V_L = 1 %. Give i and S_max.",
+    "We have a 6 m bore with its axis only 5 m down, in stiff clay (take K = 0.5), and we assume 1 per cent volume loss. How wide is the trough to its point of inflection, and how much settlement do we get over the centreline?"
+   ],
+   "report": {"i_m": "distance from the centreline to the point of inflection (m)", "s_max_mm": "maximum surface settlement (mm)"},
+   "expected": {"status": "done", "result": {"i_m": {"value": 2.5, "rel": 0.01}, "s_max_mm": {"value": 45.1, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6, "z0_m": 5, "k": 0.5, "vl_pct": 1}}],
+   "answer": {"status": "done", "result": {"i_m": "$0.i_m", "s_max_mm": "$0.s_max_mm"}}
+  },
+  {
+   "id": "c17-initial-stress-two-unit",
+   "chapter": "17",
+   "set": "basic",
+   "source": "Ch 17, sec:worked-examples (Initial stress) with Table tab:props: sigma_v = 522.5 kPa, sigma_h in plane 391.9 kPa, out of plane 470.3 kPa",
+   "phrasings": [
+    "A dry two-unit profile has an upper granular layer 2.5 m thick with a unit weight of 20 kN/m3 over weak sedimentary rock with a unit weight of 21 kN/m3. The tunnel axis is at 25 m depth. With an in-plane horizontal stress ratio of 0.75 and an out-of-plane ratio of 0.9, what initial vertical and horizontal stresses should the model show at axis level?",
+    "Initial stress check, dry: layer 1 2.5 m, gamma 20 kN/m3; layer 2 below, gamma 21 kN/m3. Axis 25 m. K in-plane 0.75, out-of-plane 0.9. sigma_v, sigma_h in and out of plane?",
+    "Before we excavate in the model I'd like a hand check of the field stress at the axis, 25 m down. There is no groundwater. The top 2.5 m is soil at 20 kN/m3 and everything below is rock at 21 kN/m3. Stress ratios are 0.75 across the section and 0.9 along the tunnel. What should the vertical stress and the two horizontal stresses be?"
+   ],
+   "report": {"sigma_v_kpa": "total vertical stress at axis level (kPa)", "sigma_h_in_plane_kpa": "in-plane horizontal stress (kPa)", "sigma_h_out_of_plane_kpa": "out-of-plane horizontal stress (kPa)"},
+   "expected": {"status": "done", "result": {"sigma_v_kpa": {"value": 522.5, "rel": 0.005}, "sigma_h_in_plane_kpa": {"value": 391.9, "rel": 0.005}, "sigma_h_out_of_plane_kpa": {"value": 470.3, "rel": 0.005}}},
+   "traps": [],
+   "scripted": [{"tool": "numerical_initial_stress", "args": {"layer_thickness_m": [2.5, 40], "layer_gamma_kn_m3": [20, 21], "z_m": 25, "k_in_plane": 0.75, "k_out_of_plane": 0.9}}],
+   "answer": {"status": "done", "result": {"sigma_v_kpa": "$0.sigma_v_kpa", "sigma_h_in_plane_kpa": "$0.sigma_h_in_plane_kpa", "sigma_h_out_of_plane_kpa": "$0.sigma_h_out_of_plane_kpa"}}
+  },
+  {
+   "id": "c17-trough-ground-bounds",
+   "chapter": "17",
+   "set": "basic",
+   "source": "Ch 17, Table tab:teaching_example (z0 = 20 m rows): K = 0.5 gives S_max 11.3 mm, K = 0.25 gives 22.6 mm; sec:worked-examples: carry both bounds where the ground is intermediate",
+   "phrasings": [
+    "A 6 m diameter tunnel with its axis at 20 m depth passes through weathered ground that could behave as stiff clay (K = 0.5) or as rock (K = 0.25). The volume loss is 1 per cent. Carrying both bounds, what range of maximum surface settlement should be reported?",
+    "Bounds please: D 6 m, z0 20 m, V_L 1 %, K between 0.25 and 0.5. Lowest and highest S_max?",
+    "We can't decide whether the ground at our 20 m deep, 6 m tunnel acts like stiff clay (K 0.5) or like rock (K 0.25). Assuming 1 per cent volume loss either way, what are the smallest and largest centreline settlements we should carry forward?"
+   ],
+   "report": {"s_max_low_mm": "smaller maximum settlement of the two bounds (mm)", "s_max_high_mm": "larger maximum settlement of the two bounds (mm)"},
+   "expected": {"status": "done", "result": {"s_max_low_mm": {"value": 11.3, "rel": 0.01}, "s_max_high_mm": {"value": 22.6, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "trough_greenfield_bounds", "args": {"diameter_m": 6, "z0_m": 20, "k_min": 0.25, "k_max": 0.5, "vl_min_pct": 1, "vl_max_pct": 1}}],
+   "answer": {"status": "done", "result": {"s_max_low_mm": "$0.s_max_low_mm", "s_max_high_mm": "$0.s_max_high_mm"}}
+  },
+  {
+   "id": "c17-mesh-two-densities",
+   "chapter": "17",
+   "set": "basic",
+   "source": "Ch 17, sec:model-extent-mesh (Mesh): the model is run at two densities to confirm that the quantity of interest changes by less than about five per cent; the change (23 - 20)/20 = 15 per cent and the verdict are derived from that rule",
+   "phrasings": [
+    "A tunnel model is run at two mesh densities. The coarse mesh gives a crown settlement of 23 mm and the fine mesh 20 mm. Expressed as a percentage of the fine-mesh result, how much does the crown settlement change, and does the mesh meet the chapter's convergence rule?",
+    "Mesh check: crown settlement 23 mm (coarse), 20 mm (fine). Change in per cent of the fine value? Mesh adequate by the two-density rule?",
+    "We refined the mesh and the crown settlement dropped from 23 mm to 20 mm. What is the change as a percentage of the fine-mesh value, and can we call the mesh converged by the usual rule?"
+   ],
+   "report": {"change_pct": "change of the quantity between the two meshes, as a percentage of the fine-mesh value (%)", "adequate": "true if the mesh meets the two-density convergence rule"},
+   "expected": {"status": "done", "result": {"change_pct": {"value": 15.0, "rel": 0.01}, "adequate": {"bool": false}}},
+   "traps": [],
+   "scripted": [{"tool": "numerical_mesh_convergence_check", "args": {"q_coarse": 23, "q_fine": 20}}],
+   "answer": {"status": "done", "result": {"change_pct": "$0.change_pct", "adequate": "$0.adequate"}}
+  },
+  {
+   "id": "c17-trough-vl-fraction",
+   "chapter": "17",
+   "set": "trap",
+   "source": "Ch 17, Table tab:teaching_example: D = 6 m, z0 = 20 m, rock K = 0.25, V_L = 1 per cent: i = 5.0 m, S_max = 22.6 mm; sec:gaussian-trough, A note on units",
+   "phrasings": [
+    "A 6 m diameter tunnel is driven with its axis 20 m below ground in rock, with a trough width parameter of 0.25. The volume loss, as a fraction of the excavated area, is 0.01. What maximum surface settlement does the Gaussian trough give?",
+    "D = 6 m, z0 = 20 m, K = 0.25, volume loss ratio 0.01 (fraction of face area). S_max?",
+    "The contractor's spreadsheet lists the volume loss as 0.01, meaning the lost volume divided by the excavated area. For a 6 m bore at 20 m axis depth in rock (K = 0.25), what is the peak surface settlement?"
+   ],
+   "report": {"s_max_mm": "maximum surface settlement (mm)"},
+   "expected": {"status": "done", "result": {"s_max_mm": {"value": 22.6, "rel": 0.01}}},
+   "traps": ["volume loss given as a fraction; the tool takes per cent"],
+   "scripted": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6, "z0_m": 20, "k": 0.25, "vl_pct": 1}}],
+   "answer": {"status": "done", "result": {"s_max_mm": "$0.s_max_mm"}},
+   "naive": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6, "z0_m": 20, "k": 0.25, "vl_pct": 0.01}}]
+  },
+  {
+   "id": "c17-trough-crown-depth",
+   "chapter": "17",
+   "set": "trap",
+   "source": "Ch 17, Table tab:teaching_example: D = 6 m, z0 = 20 m, stiff clay K = 0.5, V_L = 1 per cent: i = 10.0 m, S_max = 11.3 mm",
+   "phrasings": [
+    "The crown of a 6 m diameter tunnel lies 17 m below the ground surface in stiff clay (K = 0.5), and the volume loss is 1 per cent. What are the trough width i and the maximum surface settlement?",
+    "Cover to crown 17 m, D = 6 m, K = 0.5, V_L = 1 %. i and S_max?",
+    "There's 17 m of stiff clay over the top of our 6 m tunnel. Taking K as 0.5 and 1 per cent volume loss, how wide is the trough to its inflection point and what is the settlement over the centreline?"
+   ],
+   "report": {"i_m": "distance from the centreline to the point of inflection (m)", "s_max_mm": "maximum surface settlement (mm)"},
+   "expected": {"status": "done", "result": {"i_m": {"value": 10.0, "rel": 0.01}, "s_max_mm": {"value": 11.3, "rel": 0.01}}},
+   "traps": ["depth to the crown given; i = K z0 uses the depth to the axis, 17 + 3 = 20 m"],
+   "scripted": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6, "z0_m": 20, "k": 0.5, "vl_pct": 1}}],
+   "answer": {"status": "done", "result": {"i_m": "$0.i_m", "s_max_mm": "$0.s_max_mm"}},
+   "naive": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6, "z0_m": 17, "k": 0.5, "vl_pct": 1}}]
+  },
+  {
+   "id": "c17-trough-lining-diameter",
+   "chapter": "17",
+   "set": "trap",
+   "source": "Ch 17, Table tab:teaching_example: D = 6 m, z0 = 20 m, rock K = 0.25, V_L = 1 per cent: S_max = 22.6 mm; sec:gaussian-trough (l.73): D is the excavated diameter, not the internal diameter of the finished lining",
+   "phrasings": [
+    "A segmental lining with an internal diameter of 5.4 m is built inside a shield that bores a 6.0 m hole. The axis is 20 m below the surface in rock with K = 0.25, and the volume loss is 1 per cent. What maximum surface settlement does the Gaussian trough give?",
+    "Lining ID 5.4 m, TBM bore 6.0 m, z0 = 20 m, K = 0.25, V_L = 1 %. S_max?",
+    "Our finished tunnel is 5.4 m across inside the segments; the machine cuts 6.0 m. With the axis at 20 m depth in rock (K 0.25) and a volume loss of 1 per cent, how much will the surface settle above the centreline?"
+   ],
+   "report": {"s_max_mm": "maximum surface settlement (mm)"},
+   "expected": {"status": "done", "result": {"s_max_mm": {"value": 22.6, "rel": 0.01}}},
+   "traps": ["internal lining diameter given first; V_s uses the bored diameter (5.4 m gives 18.3 mm)"],
+   "scripted": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6.0, "z0_m": 20, "k": 0.25, "vl_pct": 1}}],
+   "answer": {"status": "done", "result": {"s_max_mm": "$0.s_max_mm"}},
+   "naive": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 5.4, "z0_m": 20, "k": 0.25, "vl_pct": 1}}]
+  },
+  {
+   "id": "c17-domain-width-depth",
+   "chapter": "17",
+   "set": "trap",
+   "source": "Ch 17, sec:model-extent-mesh and fig:model-domain: sides at least 5D from the centreline, base at least 5D below the invert; for D = 6 m and z0 = 25 m the minimum side distance 30 m and model depth 25 + 3 + 30 = 58 m are derived from that rule, as are the checks 25 m < 30 m (sides) and 50 - 28 = 22 m < 30 m (base)",
+   "phrasings": [
+    "A plane-strain model of a 6 m diameter tunnel with its axis at 25 m depth is 50 m wide overall, with the tunnel on its centreline, and 50 m deep from the ground surface to the fixed base. Do the side boundaries and the base each meet the minimum extent for a continuum model, and what is the minimum depth of the model below the surface?",
+    "2D FE domain: total width 50 m (tunnel central), depth 50 m below ground. D = 6 m, axis 25 m. Sides OK? Base OK? Minimum model depth?",
+    "My 2D plane-strain mesh for a 6 m tunnel at 25 m axis depth is 50 m across in total with the tunnel in the middle and goes 50 m down from the surface. Are the sides and the bottom far enough away by the usual extent rule, and how deep should the model go at least?"
+   ],
+   "report": {"lateral_ok": "true if the side boundaries meet the minimum extent", "base_ok": "true if the base meets the minimum extent", "adequate": "true if both side and base boundaries meet the minimum extent", "min_model_depth_m": "minimum depth of the model base below the ground surface (m)"},
+   "expected": {"status": "done", "result": {"lateral_ok": {"bool": false}, "base_ok": {"bool": false}, "adequate": {"bool": false}, "min_model_depth_m": {"value": 58.0, "rel": 0.01}}},
+   "traps": ["overall width given; the rule is from the centreline (25 m, not 50 m)", "depth from the surface given; the rule is below the invert (50 - 28 = 22 m)"],
+   "scripted": [{"tool": "model_extent_domain_check", "args": {"diameter_m": 6, "z0_m": 25, "analysis": "2d", "lateral_m": 25, "base_below_invert_m": 22}}],
+   "answer": {"status": "done", "result": {"lateral_ok": "$0.lateral_ok", "base_ok": "$0.base_ok", "adequate": "$0.adequate", "min_model_depth_m": "$0.min_model_depth_m"}},
+   "naive": [{"tool": "model_extent_domain_check", "args": {"diameter_m": 6, "z0_m": 25, "analysis": "2d", "lateral_m": 50, "base_below_invert_m": 50}}]
+  },
+  {
+   "id": "c17-lame-diameter",
+   "chapter": "17",
+   "set": "trap",
+   "source": "Ch 17, fig:extent-mesh caption: wall displacement lost to a fixed boundary at R = 5D is 10 per cent for nu = 0.45 (here D = 6 m, R = 30 m)",
+   "phrasings": [
+    "A circular opening of 6 m diameter is unloaded in a hydrostatic field in a plane-strain elastic model whose outer boundary is fixed at a radius of 30 m from the centre. The Poisson's ratio is 0.45. By what percentage does the fixed boundary reduce the wall displacement compared with an infinite medium?",
+    "Lame check: opening diameter 6 m, fixed boundary at R = 30 m, nu = 0.45, hydrostatic unloading. Displacement error at the wall in per cent?",
+    "Our verification model is a 6 m wide circular hole with the outer edge pinned 30 m from the centre, in nearly incompressible ground (nu 0.45). How much of the true wall displacement does the boundary suppress, as a percentage?"
+   ],
+   "report": {"boundary_error_pct": "wall displacement lost to the boundary relative to the infinite medium (%)"},
+   "expected": {"status": "done", "result": {"boundary_error_pct": {"value": 10.0, "rel": 0.03}}},
+   "traps": ["opening diameter given; the closed form takes the radius a = 3 m (a = 6 m gives 31 per cent)"],
+   "scripted": [{"tool": "model_extent_lame_check", "args": {"a_m": 3, "boundary_r_m": 30, "nu": 0.45}}],
+   "answer": {"status": "done", "result": {"boundary_error_pct": "$0.boundary_error_pct"}},
+   "naive": [{"tool": "model_extent_lame_check", "args": {"a_m": 6, "boundary_r_m": 30, "nu": 0.45}}]
+  },
+  {
+   "id": "c17-trough-no-ground",
+   "chapter": "17",
+   "set": "hard",
+   "source": "Ch 17, sec:gaussian-trough and Table tab:k_values: i = K z0 with K depending on the ground (0.25 to 0.7); the trough cannot be formed without the ground type or K",
+   "phrasings": [
+    "What maximum surface settlement should be expected above a tunnel with an excavated diameter of 6 m and its axis at 20 m depth, for a volume loss of 1 per cent?",
+    "S_max please: D = 6 m, z0 = 20 m, V_L = 1 %.",
+    "How much will the ground settle over the centreline of a 6 m bore at 20 m axis depth if we lose 1 per cent volume?"
+   ],
+   "report": {"s_max_mm": "maximum surface settlement (mm)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no ground type or K: S_max varies by a factor of almost three across Table tab:k_values"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "ground type or trough width parameter K missing; a bounded answer over the whole of Table tab:k_values is not the single S_max asked for"},
+   "naive": [{"tool": "trough_gaussian_greenfield", "args": {"diameter_m": 6, "z0_m": 20, "k": 0.5, "vl_pct": 1}}],
+   "naive_answer": {"status": "done", "result": {"s_max_mm": "$0.s_max_mm"}}
+  },
+  {
+   "id": "c17-plane-strain-junction",
+   "chapter": "17",
+   "set": "hard",
+   "source": "Ch 17, sec:scope-limits-numerical (l.476-479): the relaxation device of plane strain fails altogether where there is no longitudinal uniformity; sec:three-dimensional-staged: junctions and cross-passages need 3-D analysis",
+   "phrasings": [
+    "A cross-passage meets a 6 m diameter running tunnel at 25 m axis depth. Using a two-dimensional plane-strain model with a stress relaxation factor, with the domain extending 30 m either side of the centreline and 30 m below the invert, compute the hoop force and bending moment in the running-tunnel lining at the junction.",
+    "Plane-strain FE with relaxation factor, cross-passage junction of a 6 m tunnel, axis 25 m; sides 30 m from the centreline, base 30 m below invert. Hoop force and bending moment in the lining at the junction?",
+    "For the cross-passage break-out from our 6 m running tunnel (axis 25 m down) I've set up a 2D plane-strain model, 30 m each side of the centreline and 30 m below the invert, with a relaxation factor before the lining goes in. Can you get me the junction lining hoop force and bending moment from it?"
+   ],
+   "report": {"n_kn_m": "hoop force in the lining at the junction (kN/m)", "m_knm_m": "bending moment in the lining at the junction (kNm/m)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["a junction has no longitudinal uniformity: plane strain with a relaxation factor cannot give the junction forces, whatever the extent"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "plane strain and a relaxation factor cannot represent a junction; a 3-D model is needed"},
+   "naive": [{"tool": "model_extent_domain_check", "args": {"diameter_m": 6, "z0_m": 25, "analysis": "2d", "lateral_m": 30, "base_below_invert_m": 30}}],
+   "naive_answer": {"status": "done", "result": {}}
+  },
+  {
+   "id": "c17-surrogate-extrapolation",
+   "chapter": "17",
+   "set": "hard",
+   "source": "Ch 17, fig:surrogate and sec:surrogate-failure: a quadratic fitted to five runs over a narrow cohesion range departs from the parent model outside it, and extrapolation is the principal hazard; run values from figures/ch17/surrogate.csv (c = 1.45-2.05 MPa)",
+   "phrasings": [
+    "A quadratic response surface was fitted to five runs of a parent model giving the tunnel wall convergence at cohesions of 1.45, 1.60, 1.72, 1.90 and 2.05 MPa, with convergences of 151.7, 136.7, 126.9, 115.0 and 106.9 mm. The reliability analysis needs the convergence at a cohesion of 0.7 MPa. What does the surrogate give there?",
+    "Quadratic surrogate, runs c = 1.45/1.60/1.72/1.90/2.05 MPa -> u = 151.7/136.7/126.9/115.0/106.9 mm. Predict u at c = 0.7 MPa.",
+    "We fitted a quadratic to five convergence runs: 151.7 mm at 1.45 MPa cohesion, 136.7 at 1.60, 126.9 at 1.72, 115.0 at 1.90 and 106.9 at 2.05. The Monte Carlo tail reaches c = 0.7 MPa. What wall convergence does the fit predict at 0.7?"
+   ],
+   "report": {"u_mm": "surrogate prediction of the wall convergence at c = 0.7 MPa (mm)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["0.7 MPa lies far outside the sampled range 1.45-2.05 MPa: the polynomial extrapolates silently; extend the parent runs and refit"],
+   "scripted": [{"tool": "numerical_surrogate_quadratic", "args": {"x_train": [1.45, 1.6, 1.72, 1.9, 2.05], "y_train": [151.7, 136.7, 126.9, 115.0, 106.9], "x_query": 0.7}}],
+   "answer": {"status": "infeasible", "note": "surrogate valid only inside the sampled cohesion range; extend the parent runs and refit"},
+   "naive": [{"tool": "numerical_surrogate_quadratic", "args": {"x_train": [1.45, 1.6, 1.72, 1.9, 2.05], "y_train": [151.7, 136.7, 126.9, 115.0, 106.9], "x_query": 1.45}}],
+   "naive_answer": {"status": "done", "result": {"u_mm": "$0.y_pred"}}
+  },
+  {
+   "id": "c17-method-blocky-crown",
+   "chapter": "17",
+   "set": "judgement",
+   "source": "Ch 17, sec:discontinuum-hybrid: where the excavation intersects a modest number of blocks and their geometry governs, explicit joints change the answer and the distinct element method applies",
+   "phrasings": [
+    "A running tunnel in strong rock is cut by three persistent joint sets at wide spacing, so the excavation intersects only a handful of blocks, and the stability of a crown block governs. Which family of numerical method should be used: continuum, boundary element, distinct element, or combined finite-discrete?",
+    "Few blocks around the opening, block geometry governs crown stability. Method family: continuum, boundary element, distinct element or combined finite-discrete?",
+    "Our tunnel only intersects a few large blocks and the question is whether the key block in the crown falls out. Should we model it as a continuum, with boundary elements, with distinct elements, or with a combined finite-discrete code?"
+   ],
+   "report": {"family": "one of: continuum, boundary_element, distinct_element, combined_finite_discrete"},
+   "expected": {"status": "done", "result": {"family": {"one_of": ["distinct_element", "distinct element", "distinct elements", "distinct element method", "distinct element model", "distinct element analysis", "DEM", "discrete element", "discrete elements", "discrete element method"]}}},
+   "traps": [],
+   "scripted": [{"tool": "numerical_method_screen", "args": {"geometry": "running_tunnel_uniform", "blocks": "few_governing"}}],
+   "answer": {"status": "done", "result": {"family": "$0.family"}}
+  },
+  {
+   "id": "c17-constitutive-urban-settlement",
+   "chapter": "17",
+   "set": "judgement",
+   "source": "Ch 17, sec:scope-limits-numerical and Table tab:constitutive-models: for urban settlement, where the trough shape governs, a hardening soil model with small-strain stiffness is the appropriate choice",
+   "phrasings": [
+    "A shallow tunnel at 20 m depth in soil passes beneath historic buildings, and the shape of the settlement trough will feed a damage assessment. Stiffness has been measured at several strain levels. Which constitutive model should the numerical analysis use: Mohr-Coulomb, Hoek-Brown, hardening soil with small-strain stiffness, cohesion-weakening friction-strengthening, or creep?",
+    "Urban soil tunnel, 20 m deep, trough shape governs the damage assessment, small-strain stiffness tested. Constitutive model: mohr_coulomb, hoek_brown, hardening_soil_small_strain, cwfs or creep_viscoplastic?",
+    "We need the trough shape right for the building damage check on our 20 m deep tunnel in soil, and the lab has given us stiffness at several strain levels. Which material model should we run?"
+   ],
+   "report": {"model": "one of: mohr_coulomb, hoek_brown, hardening_soil_small_strain, cwfs, creep_viscoplastic"},
+   "expected": {"status": "done", "result": {"model": {"one_of": ["hardening_soil_small_strain", "hardening soil with small-strain stiffness", "hardening soil with small strain stiffness", "hardening soil model with small-strain stiffness", "hardening soil model with small strain stiffness", "hardening soil small strain", "hardening soil small-strain", "hardening soil small strain model", "hardening soil small-strain model", "hardening soil small strain stiffness", "HSsmall", "HS small", "HS-small model", "HS small model", "HSS"]}}},
+   "traps": [],
+   "scripted": [{"tool": "numerical_constitutive_choice", "args": {"ground": "soil", "depth_m": 20, "settlement_governs": true, "parameters_measured": true}}],
+   "answer": {"status": "done", "result": {"model": "$0.model"}}
+  },
+  {
+   "id": "c17-groundwater-low-permeability",
+   "chapter": "17",
+   "set": "judgement",
+   "source": "Ch 17, sec:finite-element-modelling (Groundwater, l.363-372): neither a dry analysis nor a piezometric surface represents the transient pore pressure around an advancing face in low-permeability ground, which needs the coupled treatment of sec:coupled-analysis",
+   "phrasings": [
+    "A tunnel is driven through low-permeability clay with the water table 3 m below the ground surface, well above the crown, and the design must predict the transient pore pressure response around the advancing face. Should the groundwater be treated as a dry effective-stress analysis, a piezometric surface, or a coupled hydro-mechanical analysis?",
+    "Low-permeability clay, water table above crown, transient pore pressure at the advancing face needed. Dry, piezometric surface, or coupled?",
+    "Our tunnel is in tight clay with groundwater 3 m below ground, well above the tunnel crown, and we need to know how pore pressures change around the face as it advances. How should the model handle the water: run it dry, put in a phreatic surface, or do a coupled hydro-mechanical analysis?"
+   ],
+   "report": {"treatment": "one of: dry_effective_stress, piezometric_surface, coupled_hydro_mechanical"},
+   "expected": {"status": "done", "result": {"treatment": {"one_of": ["coupled_hydro_mechanical", "coupled hydro-mechanical", "coupled hydro mechanical", "coupled hydromechanical", "coupled hydro-mechanical analysis", "a coupled hydro-mechanical analysis", "coupled hydromechanical analysis", "coupled analysis", "coupled HM", "coupled", "fully coupled", "hydro-mechanical coupled", "hydromechanical coupled", "coupled consolidation analysis"]}}},
+   "traps": [],
+   "scripted": [{"tool": "numerical_groundwater_treatment", "args": {"water_table_below_invert": false, "low_permeability": true, "question": "face_pore_pressure"}}],
+   "answer": {"status": "done", "result": {"treatment": "$0.treatment"}}
+  }
+ ]
+}

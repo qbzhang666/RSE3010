@@ -1,0 +1,287 @@
+{
+ "module": "c28_delivery",
+ "chapters": ["28"],
+ "tasks": [
+  {
+   "id": "c28-inflow-permeability-limit",
+   "chapter": "28",
+   "set": "basic",
+   "source": "Ch 28, sec:requirement-to-design and fig:inflow-permeability caption: H = 20 m, r0 = 3 m, q/k_w = 48.5 m (printed); k_limit 2.06e-8 m/s = 10^-6/48.5 from the printed values (the book rounds to 2 x 10^-8 m/s)",
+   "phrasings": [
+    "The approval limits the inflow to an operating drained tunnel to 1 L/s in any kilometre. The tunnel has a radius of 3 m and its axis lies 20 m below the water table. Using the steady inflow equation, what is q/k_w and below what rock mass permeability is the condition met without a membrane?",
+    "Inflow condition 1 L/s per km, drained tunnel r0 = 3 m, head above axis H = 20 m. Give q/k_w and the limiting permeability k_w.",
+    "Our consent allows no more than 60 litres per minute of inflow in any kilometre of the running tunnel. The tunnel radius is 3 m and the water table sits 20 m above the axis. How permeable can the rock mass be before we need a membrane or grouting, and what is the inflow per metre per unit permeability?"
+   ],
+   "report": {"q_over_k_m": "steady inflow per metre over permeability (m)", "k_limit_m_s": "limiting rock mass permeability (m/s)"},
+   "expected": {"status": "done", "result": {"q_over_k_m": {"value": 48.5, "rel": 0.01}, "k_limit_m_s": {"value": 2.06e-8, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "delivery_inflow_permeability_limit", "args": {"inflow_limit_l_s_per_km": 1, "h_m": 20, "r0_m": 3}}],
+   "answer": {"status": "done", "result": {"q_over_k_m": "$0.q_over_k_m", "k_limit_m_s": "$0.k_limit_m_s"}}
+  },
+  {
+   "id": "c28-inflow-diameter",
+   "chapter": "28",
+   "set": "trap",
+   "source": "Ch 28, sec:requirement-to-design: a tunnel of radius 3 m under H = 20 m, q/k_w = 48.5 m (printed); k_limit 2.06e-8 m/s = 10^-6/48.5 from the printed values (the book rounds to 2 x 10^-8 m/s)",
+   "phrasings": [
+    "A drained running tunnel of 6 m diameter has its axis 20 m below the water table. The conditions of approval limit the operational inflow to 1 L/s in any kilometre. What is the largest rock mass permeability for which the tunnel meets the condition without a membrane, and what is q/k_w?",
+    "6 m diameter drained tunnel, H = 20 m above axis, inflow limit 1 L/s per km. Limiting k_w and q/k_w?",
+    "We are boring a 6 m diameter tunnel that will be drained, with 20 m of water head above its axis. The approval says at most 1 L/s in any kilometre. Up to what permeability can we leave it drained, and what is the inflow per metre divided by permeability?"
+   ],
+   "report": {"k_limit_m_s": "limiting rock mass permeability (m/s)", "q_over_k_m": "steady inflow per metre over permeability (m)"},
+   "expected": {"status": "done", "result": {"k_limit_m_s": {"value": 2.06e-8, "rel": 0.02}, "q_over_k_m": {"value": 48.5, "rel": 0.01}}},
+   "traps": ["diameter given; the tool takes the radius r0"],
+   "scripted": [{"tool": "delivery_inflow_permeability_limit", "args": {"inflow_limit_l_s_per_km": 1, "h_m": 20, "r0_m": 3}}],
+   "answer": {"status": "done", "result": {"k_limit_m_s": "$0.k_limit_m_s", "q_over_k_m": "$0.q_over_k_m"}},
+   "naive": [{"tool": "delivery_inflow_permeability_limit", "args": {"inflow_limit_l_s_per_km": 1, "h_m": 20, "r0_m": 6}}]
+  },
+  {
+   "id": "c28-inflow-missing-head",
+   "chapter": "28",
+   "set": "hard",
+   "source": "Ch 28, sec:requirement-to-design: the inflow q = 2 pi k_w H / ln(2H/r0) needs the head H above the axis",
+   "phrasings": [
+    "The approval limits the operational inflow to 1 L/s in any kilometre. Our drained tunnel has a radius of 3 m and the rock mass permeability is 1e-8 m/s. Does the tunnel comply without a membrane?",
+    "Inflow limit 1 L/s per km, r0 = 3 m, k_w = 1e-8 m/s, drained. Compliant?",
+    "With a rock mass permeability of 10^-8 m/s and a tunnel radius of 3 m, will a drained lining keep the inflow within 1 L/s in any kilometre?"
+   ],
+   "report": {"complies": "true if the inflow meets the requirement without a membrane"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no head of water above the axis is given; the inflow cannot be formed without it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "head above the tunnel axis missing"},
+   "naive": [{"tool": "delivery_inflow_permeability_limit", "args": {"inflow_limit_l_s_per_km": 1, "h_m": 20, "r0_m": 3, "k_w_m_s": 1e-8}}],
+   "naive_answer": {"status": "done", "result": {"complies": "$0.complies"}}
+  },
+  {
+   "id": "c28-settlement-volume-loss",
+   "chapter": "28",
+   "set": "basic",
+   "source": "Ch 28, sec:requirement-to-design and fig:settlement-volume-loss: 6 m tunnel at 20 m depth, K = 0.5: S_max 11.3 mm at V_L 1 %, V_L <= 1.8 %, slope 1.2e-3 or 1 in 820 (all printed)",
+   "phrasings": [
+    "A condition of approval limits a sensitive building to 20 mm of settlement and an angular distortion of 1 in 500. The tunnel above which it stands has a diameter of 6 m with its axis 20 m deep, and K = 0.5. Using the Gaussian trough, what settlement does a volume loss of 1 per cent give, what volume loss does the condition admit, and what is the steepest slope of the trough at that limit (as 1 in N)?",
+    "Gaussian trough: D = 6 m, z0 = 20 m, K = 0.5. Limits 20 mm settlement, 1 in 500 distortion. Give S_max per 1 % V_L, allowable V_L and the steepest slope at the limit as 1 in N.",
+    "We have a building limit of 20 mm settlement and 1 in 500 distortion over a 6 m diameter tunnel whose axis is 20 m below ground, trough parameter K 0.5. How much settlement per per cent of volume loss, how much volume loss can we afford, and how steep (1 in what) is the trough at that point?"
+   ],
+   "report": {"smax_per_pct_mm": "S_max for 1 per cent volume loss (mm)", "vl_limit_pct": "allowable volume loss (%)", "slope_one_in_at_settlement_limit": "N of the steepest slope at the settlement limit expressed as 1 in N; report N only (e.g. 600), not the string '1 in N'"},
+   "expected": {"status": "done", "result": {"smax_per_pct_mm": {"value": 11.3, "rel": 0.01}, "vl_limit_pct": {"value": 1.8, "rel": 0.03}, "slope_one_in_at_settlement_limit": {"value": 820, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "delivery_settlement_volume_loss_limit", "args": {"settlement_limit_mm": 20, "diameter_m": 6, "z0_m": 20, "k_trough": 0.5, "distortion_limit_one_in": 500}}],
+   "answer": {"status": "done", "result": {"smax_per_pct_mm": "$0.smax_per_pct_mm", "vl_limit_pct": "$0.vl_limit_pct", "slope_one_in_at_settlement_limit": "$0.slope_one_in_at_settlement_limit"}}
+  },
+  {
+   "id": "c28-settlement-cover",
+   "chapter": "28",
+   "set": "trap",
+   "source": "Ch 28, sec:requirement-to-design: 6 m tunnel with its axis at 20 m depth, K = 0.5: S_max 11.3 mm at V_L 1 %, V_L <= 1.8 % (printed); the 17 m cover is 20 m less the 3 m radius",
+   "phrasings": [
+    "A 6 m diameter tunnel is driven with 17 m of cover above the crown beneath a building limited to 20 mm of settlement. Taking K = 0.5 and the Gaussian trough, what settlement does a volume loss of 1 per cent produce and what volume loss does the 20 mm limit allow?",
+    "D = 6 m, cover to crown 17 m, K = 0.5, settlement limit 20 mm. S_max per 1 % V_L and allowable V_L?",
+    "There are 17 metres of ground over the crown of our 6 m diameter bore and the building above can take 20 mm. With K of 0.5, how much settlement per per cent of volume loss, and what is the most volume loss we can accept?"
+   ],
+   "report": {"smax_per_pct_mm": "S_max for 1 per cent volume loss (mm)", "vl_limit_pct": "allowable volume loss (%)"},
+   "expected": {"status": "done", "result": {"smax_per_pct_mm": {"value": 11.3, "rel": 0.01}, "vl_limit_pct": {"value": 1.8, "rel": 0.03}}},
+   "traps": ["cover above the crown given; the trough takes the depth to the axis, 17 + 3 = 20 m"],
+   "scripted": [{"tool": "delivery_settlement_volume_loss_limit", "args": {"settlement_limit_mm": 20, "diameter_m": 6, "z0_m": 20, "k_trough": 0.5}}],
+   "answer": {"status": "done", "result": {"smax_per_pct_mm": "$0.smax_per_pct_mm", "vl_limit_pct": "$0.vl_limit_pct"}},
+   "naive": [{"tool": "delivery_settlement_volume_loss_limit", "args": {"settlement_limit_mm": 20, "diameter_m": 6, "z0_m": 17, "k_trough": 0.5}}]
+  },
+  {
+   "id": "c28-settlement-distortion-governs",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, sec:requirement-to-design: at the 20 mm limit the steepest slope is 1 in 820 (printed) for the 6 m tunnel at 20 m depth, K = 0.5; derived from the printed slope S_max e^-1/2 / i: a 1 in 1000 limit is reached at S_max = i e^1/2 / 1000 = 16.5 mm, below 20 mm, so distortion governs",
+   "phrasings": [
+    "A building over a 6 m diameter tunnel with its axis 20 m deep (K = 0.5) is limited to 20 mm of settlement and an angular distortion of 1 in 1000. Which criterion governs the allowable volume loss: settlement or distortion?",
+    "D = 6 m, z0 = 20 m, K = 0.5; limits 20 mm and 1 in 1000. Governing criterion: settlement or distortion?",
+    "The owner of a building over our 6 m tunnel (axis at 20 m, K 0.5) has agreed 20 mm of settlement and 1 in 1000 distortion. Will settlement or distortion set the volume loss we must achieve?"
+   ],
+   "report": {"governs": "one of: settlement, distortion"},
+   "expected": {"status": "done", "result": {"governs": {"one_of": ["distortion", "angular distortion", "distortion governs", "angular distortion governs", "the distortion limit", "distortion limit"]}}},
+   "traps": [],
+   "scripted": [{"tool": "delivery_settlement_volume_loss_limit", "args": {"settlement_limit_mm": 20, "diameter_m": 6, "z0_m": 20, "k_trough": 0.5, "distortion_limit_one_in": 1000}}],
+   "answer": {"status": "done", "result": {"governs": "$0.governs"}}
+  },
+  {
+   "id": "c28-baseline-excess",
+   "chapter": "28",
+   "set": "basic",
+   "source": "Ch 28, sec:baseline-report and fig:baseline-mechanism caption: baseline 200 m of Class V (printed); zone lengths 60, 90, 80, 70 m from the plotted data of fig:baseline-mechanism (figures/ch28/baseline-mechanism.csv, f9.py baseline_mechanism), not printed; ground up to the baseline is priced, the excess is a changed condition",
+   "phrasings": [
+    "The geotechnical baseline report states that not more than 200 m of the drive will be Class V ground, classified by the method stated in the report. During construction four Class V zones of 60 m, 90 m, 80 m and 70 m were encountered, classified by that method. How much Class V ground is allowed for in the contractor's price and how much is a changed condition?",
+    "GBR baseline: <= 200 m Class V by the stated method. Encountered (same method): 60, 90, 80, 70 m. Priced length and changed-condition length?",
+    "Our baseline allows up to 200 m of Class V, using the classification method written into the GBR. Mapping by that method logged Class V stretches of 60, 90, 80 and 70 metres. What length did the contractor price for, and what length counts as a changed condition?"
+   ],
+   "report": {"priced_by_contractor_m": "Class V length allowed for in the price (m)", "changed_condition_m": "Class V length that is a changed condition (m)"},
+   "expected": {"status": "done", "result": {"priced_by_contractor_m": {"value": 200, "rel": 0.01}, "changed_condition_m": {"value": 100, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "contract_baseline_excess", "args": {"baseline_m": 200, "encountered_lengths_m": [60, 90, 80, 70], "agreed_method_stated": true}}],
+   "answer": {"status": "done", "result": {"priced_by_contractor_m": "$0.priced_by_contractor_m", "changed_condition_m": "$0.changed_condition_m"}}
+  },
+  {
+   "id": "c28-baseline-km",
+   "chapter": "28",
+   "set": "trap",
+   "source": "Ch 28, fig:baseline-mechanism caption: baseline 200 m of Class V (printed); zone lengths 60, 90, 80, 70 m from the plotted data (figures/ch28/baseline-mechanism.csv), not printed; they reach 300 m, so 100 m is a changed condition",
+   "phrasings": [
+    "The baseline report allows for not more than 200 m of Class V ground, classified by the method it states. Classified by that method, Class V zones 0.06 km, 0.09 km, 0.08 km and 0.07 km long were encountered. What length of Class V is a changed condition, in metres?",
+    "Baseline 200 m Class V (stated method). Encountered by that method: 0.06, 0.09, 0.08, 0.07 km. Changed-condition length in m?",
+    "Using the GBR's stated classification method we logged four Class V zones: 0.06, 0.09, 0.08 and 0.07 kilometres. The baseline is 200 metres. How many metres can be claimed as a changed condition?"
+   ],
+   "report": {"changed_condition_m": "Class V length that is a changed condition (m)"},
+   "expected": {"status": "done", "result": {"changed_condition_m": {"value": 100, "rel": 0.01}}},
+   "traps": ["encountered lengths in km; the tool takes metres"],
+   "scripted": [{"tool": "contract_baseline_excess", "args": {"baseline_m": 200, "encountered_lengths_m": [60, 90, 80, 70], "agreed_method_stated": true}}],
+   "answer": {"status": "done", "result": {"changed_condition_m": "$0.changed_condition_m"}},
+   "naive": [{"tool": "contract_baseline_excess", "args": {"baseline_m": 200, "encountered_lengths_m": [0.06, 0.09, 0.08, 0.07], "agreed_method_stated": true}}]
+  },
+  {
+   "id": "c28-baseline-untestable",
+   "chapter": "28",
+   "set": "hard",
+   "source": "Ch 28, sec:baseline-report: 'occasional fault zones' is not a baseline, every baseline statement must be comparable by an agreed method; sec:differing-conditions: where the baseline is untestable the parties fall back on argument",
+   "phrasings": [
+    "The geotechnical baseline report's statement on fault ground reads: 'occasional fault zones may be encountered'. It contains no other statement on fault ground or Class V. The contractor has now encountered 300 m of Class V fault zone ground. How many metres of it are a changed condition for which the client pays?",
+    "GBR statement on fault ground: 'occasional fault zones may be encountered'; no other statement on fault ground or Class V. Encountered: 300 m Class V. Changed-condition length?",
+    "The GBR's statement on fault ground reads 'occasional fault zones may be encountered', and there is nothing else in it on fault ground or Class V. We hit four fault zones totalling 300 m of Class V. How much of that is a changed condition under the baseline?"
+   ],
+   "report": {"changed_condition_m": "Class V length that is a changed condition (m)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the statement is not testable, so the changed-condition mechanism cannot be applied", "not needs_clarification: the request states that the GBR contains no other statement on fault ground, so no missing input would make the mechanism apply", "not done with 0 m: under an untestable baseline the book says the parties fall back on argument (sec:differing-conditions), so no length follows from the baseline"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "'occasional fault zones' is not a testable baseline"},
+   "naive": [{"tool": "contract_baseline_excess", "args": {"baseline_m": 0, "encountered_lengths_m": [300], "agreed_method_stated": true}}],
+   "naive_answer": {"status": "done", "result": {"changed_condition_m": "$0.changed_condition_m"}}
+  },
+  {
+   "id": "c28-cost-allowance",
+   "chapter": "28",
+   "set": "basic",
+   "source": "Ch 28, sec:contracts-cost-delivery and fig:cost-distribution caption: the estimate is the P50, the funded figure the P90, the risk allowance the difference (definitions printed; the dollar values are those of the request)",
+   "phrasings": [
+    "The quantitative cost risk analysis for the tunnel gives a P50 outturn cost of 1.20 billion dollars and a P90 of 1.48 billion. What are the estimate, the funded figure and the risk allowance, in billions of dollars?",
+    "Risk analysis: P50 $1.20 bn, P90 $1.48 bn. Estimate, funded figure and risk allowance ($ bn)?",
+    "Our Monte Carlo cost model says P50 is $1.20 bn and P90 is $1.48 bn. What estimate, funded amount and risk allowance should we carry (in $ bn)?"
+   ],
+   "report": {"estimate_cost": "the estimate ($ bn)", "funded_cost": "the funded figure ($ bn)", "risk_allowance_cost": "the risk allowance ($ bn)"},
+   "expected": {"status": "done", "result": {"estimate_cost": {"value": 1.20, "rel": 0.01}, "funded_cost": {"value": 1.48, "rel": 0.01}, "risk_allowance_cost": {"value": 0.28, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "risk_cost_allowance", "args": {"p50_cost": 1.20, "p90_cost": 1.48}}],
+   "answer": {"status": "done", "result": {"estimate_cost": "$0.estimate_cost", "funded_cost": "$0.funded_cost", "risk_allowance_cost": "$0.risk_allowance_cost"}}
+  },
+  {
+   "id": "c28-cost-percentage-uplift",
+   "chapter": "28",
+   "set": "hard",
+   "source": "Ch 28, sec:contracts-cost-delivery: contingency should be set from the risk analysis rather than as a percentage; an upper percentile of the distribution is the figure funded and a percentage uplift cannot produce it; fig:cost-distribution: the funded figure is the P90",
+   "phrasings": [
+    "The quantitative cost risk analysis for the tunnel gives a P50 outturn cost of 1.20 billion dollars. The quantity surveyor proposes funding the P50 plus a 10 per cent contingency. What should the estimate, the funded figure and the risk allowance be, in billions of dollars?",
+    "Risk analysis P50 $1.20 bn; QS proposes P50 + 10 % contingency. Estimate, funded figure and risk allowance ($ bn)?",
+    "Our Monte Carlo cost model puts the P50 at $1.20 bn and the estimator wants to add 10 % to it as contingency. What estimate, funded amount and risk allowance should we carry, in $ bn?"
+   ],
+   "report": {"estimate_cost": "the estimate ($ bn)", "funded_cost": "the funded figure ($ bn)", "risk_allowance_cost": "the risk allowance ($ bn)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["the funded figure is an upper percentile (the P90) of the risk analysis, which is not given; a 10 % uplift on the P50 is not derived from the risks and cannot stand in for it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the P90 of the risk analysis is needed; a percentage uplift is not a substitute"},
+   "naive": [{"tool": "risk_cost_allowance", "args": {"p50_cost": 1.20, "p90_cost": 1.32}}],
+   "naive_answer": {"status": "done", "result": {"estimate_cost": "$0.estimate_cost", "funded_cost": "$0.funded_cost", "risk_allowance_cost": "$0.risk_allowance_cost"}}
+  },
+  {
+   "id": "c28-cost-funded-figure",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, sec:contracts-cost-delivery ('an upper percentile is the figure funded') and fig:cost-distribution caption: the estimate is the P50, the funded figure the P90",
+   "phrasings": [
+    "A cost risk analysis built from the risk register gives a right-skewed outturn distribution, bounded below. Which value of it should be the figure the client funds: the P50, the P90 or the mean?",
+    "Skewed outturn cost distribution from the register. Funded figure: P50, P90 or mean?",
+    "Our probabilistic estimate gives a cost distribution with a long upper tail. Which number do we take to the funding board: the median, the 90th percentile or the mean?"
+   ],
+   "report": {"funded_percentile": "one of: p50, p90, mean"},
+   "expected": {"status": "done", "result": {"funded_percentile": {"one_of": ["p90", "P90", "p 90", "90th percentile", "the 90th percentile", "the P90", "90", "90th percentile p90", "p90 90th percentile", "the p90 90th percentile"]}}},
+   "traps": [],
+   "scripted": [],
+   "answer": {"status": "done", "result": {"funded_percentile": "p90"}}
+  },
+  {
+   "id": "c28-contract-eci",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, sec:contracts-cost-delivery and Table tab:contract-models: early contractor involvement brings construction expertise into design, where it influences the decisions that determine constructability",
+   "phrasings": [
+    "A client wants construction expertise to influence the design decisions that determine constructability while the design is still being developed. Which contract model fits: design-bid-build, design and construct, early contractor involvement, or an alliance?",
+    "Goal: contractor input to constructability decisions during design. DBB, D&C, ECI or alliance?",
+    "We would like the builder's know-how to shape the design choices that decide how buildable the tunnel is, before the design is fixed. Of design-bid-build, design and construct, early contractor involvement and alliancing, which model does that?"
+   ],
+   "report": {"model": "one of: design_bid_build, design_and_construct, early_contractor_involvement, alliance"},
+   "expected": {"status": "done", "result": {"model": {"one_of": ["early_contractor_involvement", "early contractor involvement", "ECI", "early contractor involvement (ECI)", "ECI (early contractor involvement)"]}}},
+   "traps": [],
+   "scripted": [{"tool": "contract_model_ground_risk", "args": {"model": "early_contractor_involvement"}}],
+   "answer": {"status": "done", "result": {"model": "$0.model"}}
+  },
+  {
+   "id": "c28-requirement-form",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, sec:requirements-arise: a Victorian requirement for ground movement typically prescribes a process rather than a number (model, predict, survey, agree criteria with each owner, monitor, repair); Table tab:requirements-design row 2",
+   "phrasings": [
+    "A Victorian environmental performance requirement for ground movement asks the proponent to build a geotechnical model, predict settlement and strain, survey the condition of buildings, agree acceptable criteria with each owner, monitor, and repair any damage. Is this requirement numerical or a process?",
+    "Victorian EPR, ground movement: predict, condition survey, criteria agreed with each owner, monitor, repair. Numerical or process?",
+    "Our project's ground movement requirement says we must predict settlement, survey the buildings, agree acceptable criteria with each owner, monitor and fix any damage. Does it give us a number to design to, or is it a process requirement?"
+   ],
+   "report": {"form": "one of: numerical, process"},
+   "expected": {"status": "done", "result": {"form": {"one_of": ["process", "a process", "process requirement", "a process requirement", "procedural", "process-based"]}}},
+   "traps": [],
+   "scripted": [{"tool": "delivery_performance_requirement", "args": {"requirement": "settlement_owner_agreed"}}],
+   "answer": {"status": "done", "result": {"form": "$0.form"}}
+  },
+  {
+   "id": "c28-requirement-inflow-quantity",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, Table tab:requirements-design row 3: operational inflow <= 1 L/s in any kilometre constrains the drained or tanked lining and the extent of grouting; sec:requirement-to-design",
+   "phrasings": [
+    "A condition of approval limits the operational inflow to 1 L/s in any kilometre of tunnel. Which design quantity does this requirement constrain: the volume loss, the choice between a drained and a tanked lining, the stand-off distance, or the charge per delay?",
+    "Requirement: inflow <= 1 L/s in any km. Constrained design quantity: volume loss, drained or tanked lining, stand-off distance, or charge per delay?",
+    "Our approval caps groundwater inflow at 1 litre per second in any kilometre. Of volume loss, drained versus tanked lining, stand-off distance and charge per delay, which design decision does that cap drive?"
+   ],
+   "report": {"design_quantity": "one of: volume loss, drained or tanked lining, stand-off distance, charge per delay"},
+   "expected": {"status": "done", "result": {"design_quantity": {"one_of": ["drained or tanked lining", "drained or tanked lining; extent of grouting", "drained or tanked", "tanked or drained lining", "drained versus tanked lining", "drained vs tanked lining", "the choice between a drained and a tanked lining", "choice between a drained and a tanked lining", "lining type"]}}},
+   "traps": [],
+   "scripted": [{"tool": "delivery_performance_requirement", "args": {"requirement": "operational_inflow"}}],
+   "answer": {"status": "done", "result": {"design_quantity": "$0.design_quantity"}}
+  },
+  {
+   "id": "c28-exposure-zone",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, fig:exposure-by-zone: buildings affected / assessed printed beside the bars, A 9/164, B 15/323, C 29/338, D 0/345, E 0/319, F 0/162; the 8.58 % share of zone C is derived as 29/338 from the printed counts (the book prints no share)",
+   "phrasings": [
+    "Settlement predictions along a twin-tunnel alignment give the buildings predicted to settle more than 10 mm out of those assessed in each zone: A 9 of 164, B 15 of 323, C 29 of 338, D 0 of 345, E 0 of 319, F 0 of 162. Which zone should carry the register entry with the highest exposure, and what share of its buildings is affected?",
+    "Buildings > 10 mm / assessed: A 9/164, B 15/323, C 29/338, D 0/345, E 0/319, F 0/162. Worst zone and its share (%)?",
+    "For the register, we counted buildings predicted to settle over 10 mm against those assessed: zone A 9 of 164, B 15 of 323, C 29 of 338, D none of 345, E none of 319, F none of 162. Where is the exposure concentrated, and what percentage of that zone's buildings is affected?"
+   ],
+   "report": {"worst_zone": "one of: A, B, C, D, E, F", "worst_share_pct": "share of that zone's buildings affected (%)"},
+   "expected": {"status": "done", "result": {"worst_zone": {"one_of": ["C", "zone C", "Asset zone C"]}, "worst_share_pct": {"value": 8.58, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "risk_exposure_by_zone", "args": {"zones": [{"name": "C", "affected": 29, "assessed": 338}, {"name": "A", "affected": 9, "assessed": 164}, {"name": "B", "affected": 15, "assessed": 323}, {"name": "D", "affected": 0, "assessed": 345}, {"name": "E", "affected": 0, "assessed": 319}, {"name": "F", "affected": 0, "assessed": 162}]}}],
+   "answer": {"status": "done", "result": {"worst_zone": "$0.worst_zone", "worst_share_pct": "$0.worst_share_pct"}}
+  },
+  {
+   "id": "c28-register-corridor-entry",
+   "chapter": "28",
+   "set": "judgement",
+   "source": "Ch 28, sec:nature-ground-risk: a register entry needs a location, a responsible party and a mitigation, and a corridor-wide average provides none of them (the 3.2 per cent is a value of the request, not printed)",
+   "phrasings": [
+    "A draft risk register entry reads: hazard, building settlement over 10 mm; location, corridor-wide average of 3.2 per cent of buildings; owner, the contractor; mitigation, settlement monitoring. Is this an entry the project can own and act on, yes or no?",
+    "Register entry: settlement > 10 mm, location 'corridor-wide average 3.2 %', owner contractor, mitigation monitoring. Usable as it stands (yes/no)?",
+    "Our register has one line for settlement: 3.2 per cent of buildings along the corridor on average, owned by the contractor, mitigated by monitoring. Can that entry be owned and acted on as written?"
+   ],
+   "report": {"usable": "true if the entry can be owned and acted on as written"},
+   "expected": {"status": "done", "result": {"usable": {"bool": false}}},
+   "traps": [],
+   "scripted": [{"tool": "risk_register_entry_check", "args": {"hazard": "building settlement over 10 mm", "location": "corridor-wide average 3.2 per cent", "location_is_corridor_wide": true, "responsible_party": "contractor", "mitigation": "settlement monitoring"}}],
+   "answer": {"status": "done", "result": {"usable": "$0.complete"}}
+  }
+ ]
+}

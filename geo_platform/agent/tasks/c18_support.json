@@ -1,0 +1,242 @@
+{
+ "module": "c18_support",
+ "chapters": ["18"],
+ "tasks": [
+  {
+   "id": "c18-bolt-pattern-scc",
+   "chapter": "18",
+   "set": "basic",
+   "source": "Ch 18, Table tab:support-element-scc, bolts (d_b 25 mm, L_b 4 m, T_bf 200 kN, E_b 200 GPa, 1.5 m square pattern, Q = 0): p_sm 0.089 MPa, k_s 10.9 MPa/m, u_sm 8.1 mm",
+   "phrasings": [
+    "Pattern bolts of 25 mm diameter, 4 m free length, 200 kN capacity and steel modulus 200 GPa are installed at 1.5 m circumferentially and 1.5 m longitudinally. Taking the anchor and plate constant Q as zero, what are the maximum support pressure, the support stiffness and the displacement at which the pattern reaches its capacity?",
+    "Bolts: d_b = 25 mm, L_b = 4 m, T_bf = 200 kN, E_b = 200 GPa, s_c = s_l = 1.5 m, Q = 0. Give p_sm, k_s and u_sm.",
+    "We want to put our bolt pattern on the same axes as the other supports. The bars are 25 mm, 4 m long between anchor and plate, rated at 200 kN, E = 200 GPa, on a 1.5 m by 1.5 m grid, and we'll ignore the anchor and plate deformation (Q = 0). What support pressure, stiffness and elastic displacement limit does that give?"
+   ],
+   "report": {"psm_mpa": "maximum support pressure (MPa)", "ks_mpa_per_m": "support stiffness (MPa/m)", "usm_mm": "displacement at capacity (mm)"},
+   "expected": {"status": "done", "result": {"psm_mpa": {"value": 0.089, "rel": 0.01}, "ks_mpa_per_m": {"value": 10.9, "rel": 0.01}, "usm_mm": {"value": 8.1, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "bolt_pattern_scc", "args": {"t_bf_kn": 200, "s_c_m": 1.5, "s_l_m": 1.5, "l_b_m": 4, "d_b_mm": 25, "e_b_gpa": 200, "q_m_per_mn": 0}}],
+   "answer": {"status": "done", "result": {"psm_mpa": "$0.psm_mpa", "ks_mpa_per_m": "$0.ks_mpa_per_m", "usm_mm": "$0.usm_mm"}}
+  },
+  {
+   "id": "c18-sprayed-concrete-on-sets",
+   "chapter": "18",
+   "set": "basic",
+   "source": "Ch 18, sec:combined-support and fig:support-element-scc caption: 0.2 m sprayed concrete on sets at 1.0 m, k_total 280.7 MPa/m, governed at u_sm 5.3 mm, p_sm,total 1.50 MPa against a sum of 1.55 MPa",
+   "phrasings": [
+    "In a tunnel of radius 4.75 m, 200 mm of sprayed concrete (strength 30 MPa, modulus 25 GPa, Poisson's ratio 0.25) and steel sets (area 50 cm2 each, yield stress 275 MPa, modulus 200 GPa, at 1.0 m spacing) are installed at the same time. What is the combined support capacity, the displacement at which it is reached, and the simple sum of the two capacities?",
+    "a = 4.75 m. Shotcrete t = 0.2 m, sigma_cc 30 MPa, E_c 25 GPa, nu_c 0.25, plus sets A_s = 50 cm2, f_y 275 MPa, E_s 200 GPa, s = 1.0 m, installed together. Combined p_sm, governing u_sm, and sum of individual p_sm?",
+    "We're spraying 0.2 m of 30 MPa shotcrete (E 25 GPa, nu 0.25) on steel sets at one-metre centres (50 cm2 sections, 275 MPa yield, 200 GPa) in a 4.75 m radius heading, all going in at once. How much support pressure does the system give, at what displacement, and how does that compare with just adding the two capacities?"
+   ],
+   "report": {"psm_total_mpa": "combined support capacity (MPa)", "usm_mm": "displacement at which the system reaches capacity (mm)", "psm_sum_mpa": "sum of the individual capacities (MPa)"},
+   "expected": {"status": "done", "result": {"psm_total_mpa": {"value": 1.5, "rel": 0.01}, "usm_mm": {"value": 5.3, "rel": 0.02}, "psm_sum_mpa": {"value": 1.55, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [
+    {"tool": "sprayed_concrete_scc", "args": {"a_m": 4.75, "t_m": 0.2, "fcc_mpa": 30, "ec_gpa": 25, "nu_c": 0.25}},
+    {"tool": "support_steel_set_scc", "args": {"a_m": 4.75, "a_s_cm2": 50, "sigma_ys_mpa": 275, "spacing_m": 1.0, "e_s_gpa": 200}},
+    {"tool": "support_combined", "args": {"elements": [{"name": "sprayed concrete", "psm_mpa": 1.2632, "ks_mpa_per_m": 236.38}, {"name": "steel sets", "psm_mpa": 0.2895, "ks_mpa_per_m": 44.32}]}}
+   ],
+   "answer": {"status": "done", "result": {"psm_total_mpa": "$2.psm_total_mpa", "usm_mm": "$2.usm_mm", "psm_sum_mpa": "$2.psm_sum_mpa"}}
+  },
+  {
+   "id": "c18-bolt-optimum-inclination",
+   "chapter": "18",
+   "set": "basic",
+   "source": "Ch 18, fig:bolt-inclination caption (plane 45 deg, phi 30 deg): least force where tan alpha = tan phi / F, at the friction angle when F = 1, so alpha_opt = 30 deg; the plotted data figures/ch18/bolt-inclination.csv give T/W = 0.258819 at alpha = 30 deg (F = 1), so T = 51.76 kN for W = 200 kN; cross-check by hand from the limit equilibrium of Appendix F sec:seq-wedge (c = 0, no water): T/W = sin(psi - phi)",
+   "phrasings": [
+    "A 200 kN rock block slides on a single cohesionless plane dipping at 45 degrees with a friction angle of 30 degrees. For a factor of safety of 1.0, at what inclination to the sliding plane should a bolt be installed to need the least force, and what is that force?",
+    "Block W = 200 kN on a plane, psi = 45 deg, phi = 30 deg, c = 0, F = 1. Optimum bolt angle to the plane and the minimum bolt force?",
+    "We have a 200 kN block sitting on one joint that dips at 45 degrees, friction 30 degrees and no cohesion. If we only need to bring it to limiting equilibrium (FoS 1), what angle to the joint plane should the bolt be at so the force is smallest, and how big is that force?"
+   ],
+   "report": {"alpha_opt_deg": "optimum inclination of the bar to the sliding plane (deg)", "t_kn": "required bolt force at that inclination (kN)"},
+   "expected": {"status": "done", "result": {"alpha_opt_deg": {"value": 30.0, "rel": 0.01}, "t_kn": {"value": 51.76, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "bolt_block_force", "args": {"plane_dip_deg": 45, "phi_deg": 30, "fos_target": 1.0, "weight_kn": 200}}],
+   "answer": {"status": "done", "result": {"alpha_opt_deg": "$0.alpha_opt_deg", "t_kn": "$0.t_kn"}}
+  },
+  {
+   "id": "c18-yielding-shell-gsi30",
+   "chapter": "18",
+   "set": "basic",
+   "source": "Ch 18, fig:yielding-support caption: GSI 30 ground of Ch 16, 200 mm sprayed concrete at u_s0 = 62 mm; stiff shell reaches capacity at 67 mm; elements of 0.5 MPa over 60 mm give equilibrium on the plateau at 106 mm and close at 124 mm",
+   "phrasings": [
+    "A circular tunnel of radius 4.75 m is in a hydrostatic stress field of 16.9 MPa; the rock mass has E_m = 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees and cohesion 1.72 MPa. A 0.2 m sprayed concrete shell (30 MPa, 25 GPa, Poisson's ratio 0.25) is installed after the wall has moved 62 mm radially, with yielding elements that shorten at 0.5 MPa over 60 mm of radial shortening. At what radial wall displacement would the shell reach its capacity without the elements, at what displacement is equilibrium reached with them, and at what displacement do the elements close?",
+    "GRC: p0 16.9 MPa, a 4.75 m, Em 2.12 GPa, nu 0.22, phi 23.8 deg, c 1.72 MPa. Shotcrete 0.2 m, 30 MPa, 25 GPa, nu 0.25, installed at u_s0 = 62 mm, with yielding elements p_y = 0.5 MPa, 60 mm radial shortening. Give u at stiff-shell capacity, u_eq with the elements, and u at element closure.",
+    "Squeezing case: 4.75 m radius, 16.9 MPa hydrostatic, rock mass modulus 2.12 GPa, nu 0.22, phi 23.8 degrees, c 1.72 MPa. We spray 200 mm of 30 MPa shotcrete (E 25 GPa, nu 0.25) once the wall has already moved 62 mm, and fit deformation slots whose elements yield at 0.5 MPa and take up 60 mm of radial movement. Where would a plain stiff shell hit its capacity, where does the yielding system come to rest, and where do the slots close up?"
+   ],
+   "report": {"u_stiff_limit_mm": "wall displacement at which the stiff shell reaches capacity (mm)", "u_eq_mm": "equilibrium wall displacement with yielding elements (mm)", "u_close_mm": "wall displacement at which the elements close (mm)"},
+   "expected": {"status": "done", "result": {"u_stiff_limit_mm": {"value": 67.0, "rel": 0.02}, "u_eq_mm": {"value": 106.0, "rel": 0.01}, "u_close_mm": {"value": 124.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "support_yielding_shell", "args": {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1.72, "us0_mm": 62, "t_m": 0.2, "fcc_mpa": 30, "ec_gpa": 25, "nu_c": 0.25, "yield_pressure_mpa": 0.5, "shortening_mm": 60}}],
+   "answer": {"status": "done", "result": {"u_stiff_limit_mm": "$0.u_stiff_limit_mm", "u_eq_mm": "$0.u_eq_mm", "u_close_mm": "$0.u_close_mm"}}
+  },
+  {
+   "id": "c18-sprayed-concrete-as-built",
+   "chapter": "18",
+   "set": "basic",
+   "source": "Ch 18, sec:shotcrete-early-age (c18-support.tex l.369) and fig:shotcrete-scc-age caption: a layer 40 mm under the nominal 200 mm loses a fifth of its capacity and stiffness; with Table tab:support-element-scc (1.26 MPa, 236.4 MPa/m) the as-built 0.16 m layer has 1.01 MPa and 189.1 MPa/m, derived as four-fifths of the Table values (equivalently from the thin-ring equations at l.365)",
+   "phrasings": [
+    "A tunnel of radius 4.75 m was designed for a 0.2 m sprayed concrete shell (30 MPa, 25 GPa, Poisson's ratio 0.25 at 28 days), but the probe holes show only 0.16 m was placed. What capacity and stiffness does the as-built shell provide, and what fraction of the design capacity is that?",
+    "a = 4.75 m, shotcrete design t = 0.2 m, as built 0.16 m; sigma_cc 30 MPa, E_c 25 GPa, nu_c 0.25. As-built p_sm, k_s and capacity ratio?",
+    "Our 4.75 m radius heading was specified with 0.2 m of 30 MPa shotcrete (E 25 GPa, nu 0.25), but it came out at 0.16 m. What support pressure and stiffness does it actually give us, and how much of the design capacity is left?"
+   ],
+   "report": {"psm_actual_mpa": "as-built capacity (MPa)", "ks_actual_mpa_per_m": "as-built stiffness (MPa/m)", "capacity_ratio": "as-built over design capacity (-)"},
+   "expected": {"status": "done", "result": {"psm_actual_mpa": {"value": 1.01, "rel": 0.01}, "ks_actual_mpa_per_m": {"value": 189.1, "rel": 0.01}, "capacity_ratio": {"value": 0.8, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "sprayed_concrete_scc", "args": {"a_m": 4.75, "t_m": 0.2, "fcc_mpa": 30, "ec_gpa": 25, "nu_c": 0.25, "t_built_m": 0.16}}],
+   "answer": {"status": "done", "result": {"psm_actual_mpa": "$0.psm_actual_mpa", "ks_actual_mpa_per_m": "$0.ks_actual_mpa_per_m", "capacity_ratio": "$0.capacity_ratio"}}
+  },
+  {
+   "id": "c18-steel-sets-area-mm2",
+   "chapter": "18",
+   "set": "trap",
+   "source": "Ch 18, Table tab:support-element-scc, steel sets (A_s 50 cm2, 275 MPa, 200 GPa, s 1.0 m, a 4.75 m): p_sm 0.29 MPa, k_s 44.3 MPa/m",
+   "phrasings": [
+    "Steel sets with a cross-sectional area of 5000 mm2, yield stress 275 MPa and modulus 200 GPa are placed at 1.0 m spacing in a tunnel of radius 4.75 m. Assuming full blocking, what maximum support pressure and stiffness do they provide?",
+    "Sets: A_s = 5000 mm2, sigma_ys = 275 MPa, E_s = 200 GPa, s = 1.0 m, a = 4.75 m, fully blocked. p_sm and k_s?",
+    "Our arches have a section area of 5,000 square millimetres, 275 MPa steel with E = 200 GPa, set at one metre centres in a 4.75 m radius tunnel. If they're well blocked, what support pressure and stiffness do we get?"
+   ],
+   "report": {"psm_mpa": "maximum support pressure (MPa)", "ks_mpa_per_m": "support stiffness (MPa/m)"},
+   "expected": {"status": "done", "result": {"psm_mpa": {"value": 0.29, "rel": 0.02}, "ks_mpa_per_m": {"value": 44.3, "rel": 0.01}}},
+   "traps": ["area in mm2; the tool takes cm2 (5000 mm2 = 50 cm2)"],
+   "scripted": [{"tool": "support_steel_set_scc", "args": {"a_m": 4.75, "a_s_cm2": 50, "sigma_ys_mpa": 275, "spacing_m": 1.0, "e_s_gpa": 200}}],
+   "answer": {"status": "done", "result": {"psm_mpa": "$0.psm_mpa", "ks_mpa_per_m": "$0.ks_mpa_per_m"}},
+   "naive": [{"tool": "support_steel_set_scc", "args": {"a_m": 4.75, "a_s_cm2": 5000, "sigma_ys_mpa": 275, "spacing_m": 1.0, "e_s_gpa": 200}}]
+  },
+  {
+   "id": "c18-thin-sprayed-section-kn",
+   "chapter": "18",
+   "set": "trap",
+   "source": "Ch 18, fig:shotcrete-interaction caption: at 3 MN/m the 160 mm plain section (sigma_cc 30 MPa) tolerates e = 30 mm; M = N e = 3 MN/m x 30 mm = 90 kNm/m derived from the M = Ne relation of sec:shotcrete-early-age (c18-support.tex l.351)",
+   "phrasings": [
+    "A plain sprayed concrete section 160 mm thick with a compressive strength of 30 MPa carries a hoop thrust of 3000 kN per metre. Ignoring tensile strength and partial factors, what is the largest eccentricity of the thrust the section can carry, and the corresponding moment capacity?",
+    "Plain shotcrete, t = 0.16 m, sigma_cc = 30 MPa, N = 3000 kN/m. e_max and M capacity at that thrust (no tension, no partial factors)?",
+    "Our sprayed lining came out at 160 mm instead of 200 mm. It's unreinforced 30 MPa material and the hoop thrust is about 3,000 kN/m. How far off the centreline can that thrust sit before the section is overloaded, and what moment is that? No partial factors."
+   ],
+   "report": {"e_max_mm": "largest eccentricity at the thrust (mm)", "m_capacity_knm_m": "moment capacity at the thrust (kNm/m)"},
+   "expected": {"status": "done", "result": {"e_max_mm": {"value": 30.0, "rel": 0.02}, "m_capacity_knm_m": {"value": 90.0, "rel": 0.02}}},
+   "traps": ["thrust in kN/m; the tool takes MN/m (3000 kN/m = 3 MN/m)"],
+   "scripted": [{"tool": "sprayed_concrete_thrust_moment", "args": {"t_m": 0.16, "fcc_mpa": 30, "n_mn_m": 3.0}}],
+   "answer": {"status": "done", "result": {"e_max_mm": "$0.e_max_mm", "m_capacity_knm_m": "$0.m_capacity_knm_m"}},
+   "naive": [{"tool": "sprayed_concrete_thrust_moment", "args": {"t_m": 0.16, "fcc_mpa": 30, "n_mn_m": 3000}}]
+  },
+  {
+   "id": "c18-young-sprayed-concrete-diameter",
+   "chapter": "18",
+   "set": "trap",
+   "source": "Ch 18, Table tab:support-element-scc (200 mm, 30 MPa, 25 GPa, nu 0.25 on a = 4.75 m: k_s 236.4 MPa/m at 28 days, p_sm 1.26 MPa) and fig:shotcrete-scc-age caption (loaded at one day, 20 MPa and 10 GPa: capacity cut by a third and stiffness by three-fifths); the one-day values 0.842 MPa (1.263 x 2/3) and 94.6 MPa/m (236.4 x 0.4) are derived from the Table values and the caption fractions, equivalently from the thin-ring equations at c18-support.tex l.365",
+   "phrasings": [
+    "A 9.5 m diameter tunnel is lined with 200 mm of sprayed concrete, specified at 30 MPa and 25 GPa at 28 days, Poisson's ratio 0.25. The ground loads it on its first day, when its strength is 20 MPa and its modulus 10 GPa. What support capacity and stiffness does the shell offer at that age, and what is its stiffness at 28 days for comparison?",
+    "D = 9.5 m, shotcrete t = 0.2 m, nu_c 0.25; 28 days: 30 MPa, 25 GPa; at 1 day: 20 MPa, 10 GPa. Thin-ring p_sm and k_s at one day, and k_s at 28 days?",
+    "Excavated diameter 9.5 m, 200 mm of shotcrete that will be 30 MPa / 25 GPa at 28 days but only 20 MPa / 10 GPa at one day, when the load arrives (nu 0.25). What capacity and stiffness does it really have then, and what stiffness would it have once mature?"
+   ],
+   "report": {"psm_actual_mpa": "capacity at one day (MPa)", "ks_actual_mpa_per_m": "stiffness at one day (MPa/m)", "ks_mpa_per_m": "stiffness at 28 days (MPa/m)"},
+   "expected": {"status": "done", "result": {"psm_actual_mpa": {"value": 0.842, "rel": 0.01}, "ks_actual_mpa_per_m": {"value": 94.6, "rel": 0.01}, "ks_mpa_per_m": {"value": 236.4, "rel": 0.01}}},
+   "traps": ["diameter given; the thin-ring expressions take the radius"],
+   "scripted": [{"tool": "sprayed_concrete_scc", "args": {"a_m": 4.75, "t_m": 0.2, "fcc_mpa": 30, "ec_gpa": 25, "nu_c": 0.25, "fcc_load_mpa": 20, "ec_load_gpa": 10}}],
+   "answer": {"status": "done", "result": {"psm_actual_mpa": "$0.psm_actual_mpa", "ks_actual_mpa_per_m": "$0.ks_actual_mpa_per_m", "ks_mpa_per_m": "$0.ks_mpa_per_m"}},
+   "naive": [{"tool": "sprayed_concrete_scc", "args": {"a_m": 9.5, "t_m": 0.2, "fcc_mpa": 30, "ec_gpa": 25, "nu_c": 0.25, "fcc_load_mpa": 20, "ec_load_gpa": 10}}]
+  },
+  {
+   "id": "c18-bolt-angle-from-normal",
+   "chapter": "18",
+   "set": "trap",
+   "source": "Ch 18, fig:bolt-inclination plotted data (figures/ch18/bolt-inclination.csv, plane 45 deg, phi 30 deg, F = 1): T/W = 0.298858 at alpha = 60 deg to the plane (a bar 30 deg from the normal), so T = 59.77 kN for W = 200 kN; cross-check by hand from the limit equilibrium of Appendix F sec:seq-wedge (c = 0, no water): T/W = (F sin psi - cos psi tan phi)/(F cos alpha + tan phi sin alpha)",
+   "phrasings": [
+    "A 200 kN block rests on a single cohesionless plane dipping at 45 degrees with a friction angle of 30 degrees. A bolt is installed at 30 degrees from the normal to the sliding plane, pulling up the dip. What bolt force brings the block to a factor of safety of 1.0?",
+    "W = 200 kN, plane dip 45 deg, phi 30 deg, c = 0; bar inclined 30 deg off the plane normal, up-dip. Bolt force for F = 1?",
+    "The rig can only drill the bolt 30 degrees off square to the joint (tilted up the dip). The block weighs 200 kN, the joint dips 45 degrees with 30 degrees friction and no cohesion. How much bolt force do we need just to hold it (FoS 1)?"
+   ],
+   "report": {"t_kn": "required bolt force (kN)"},
+   "expected": {"status": "done", "result": {"t_kn": {"value": 59.76, "rel": 0.01}}},
+   "traps": ["angle given from the plane normal; the tool takes the angle to the plane (alpha = 90 - 30 = 60 deg)"],
+   "scripted": [{"tool": "bolt_block_force", "args": {"plane_dip_deg": 45, "phi_deg": 30, "fos_target": 1.0, "alpha_deg": 60, "weight_kn": 200}}],
+   "answer": {"status": "done", "result": {"t_kn": "$0.t_kn"}},
+   "naive": [{"tool": "bolt_block_force", "args": {"plane_dip_deg": 45, "phi_deg": 30, "fos_target": 1.0, "alpha_deg": 30, "weight_kn": 200}}]
+  },
+  {
+   "id": "c18-split-set-pattern-stiffness",
+   "chapter": "18",
+   "set": "hard",
+   "source": "Appendix E (backmatter/appendix-g-material-constants.tex l.254-256): the expressions of sec:grc-scc-appendix do not treat friction and energy-absorbing bolts, whose stiffness is taken from the load-displacement response measured in pull-out tests; Ch 18 l.165-166: the tie expressions are strictly those of a point-anchored bolt; Ch 18 sec:bolt-types: split sets are continuously frictionally coupled",
+   "phrasings": [
+    "Split sets 39 mm in diameter and 2.4 m long, rated at 100 kN each, are installed on a 1.2 m by 1.2 m pattern. Treating the pattern as an equivalent boundary support with the bolt tie expression (steel modulus 200 GPa, anchor and plate deformation neglected), what support stiffness does it provide and at what displacement does it reach its capacity?",
+    "Split sets: 39 mm dia, 2.4 m long, 100 kN, 1.2 m x 1.2 m pattern, E = 200 GPa, Q = 0. Tie-expression k_s and u_sm of the pattern?",
+    "We're putting 2.4 m split sets (39 mm tube, 100 kN rating) in on a 1.2 m square grid. Can you work out their support stiffness and elastic displacement limit from the usual bolt tie formula, taking 200 GPa steel and ignoring plate and anchor give, so we can plot them with the shotcrete?"
+   ],
+   "report": {"ks_mpa_per_m": "support stiffness of the pattern (MPa/m)", "usm_mm": "displacement at capacity (mm)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["split sets are friction bolts: the point-anchored tie expression does not treat them; their stiffness comes from pull-out tests"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the tie expression is for point-anchored bars; friction bolt stiffness must come from pull-out load-displacement tests"},
+   "naive": [{"tool": "bolt_pattern_scc", "args": {"t_bf_kn": 100, "s_c_m": 1.2, "s_l_m": 1.2, "l_b_m": 2.4, "d_b_mm": 39, "e_b_gpa": 200, "q_m_per_mn": 0}}],
+   "naive_answer": {"status": "done", "result": {"ks_mpa_per_m": "$0.ks_mpa_per_m", "usm_mm": "$0.usm_mm"}}
+  },
+  {
+   "id": "c18-block-missing-friction",
+   "chapter": "18",
+   "set": "hard",
+   "source": "Ch 18, sec:design-mechanism and fig:bolt-inclination: the bolt force and its optimum inclination both depend on the friction angle of the sliding plane (tan alpha = tan phi / F)",
+   "phrasings": [
+    "A 150 kN rock block can slide on a single joint dipping at 50 degrees that daylights in the sidewall. What bolt force, with the bar at its most efficient inclination, holds it at a factor of safety of 1.5?",
+    "Block W = 150 kN on one plane dipping 50 deg. Minimum bolt force for F = 1.5 at the optimum inclination?",
+    "There's a 150 kN block sitting on a joint that dips at 50 degrees out of the wall. If we put the bolt in at the best angle, how much force does it need to get the block to a factor of safety of 1.5?"
+   ],
+   "report": {"t_kn": "required bolt force (kN)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no friction angle (or shear strength) of the joint is given"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the friction angle of the joint is missing"},
+   "naive": [{"tool": "bolt_block_force", "args": {"plane_dip_deg": 50, "phi_deg": 30, "fos_target": 1.5, "weight_kn": 150}}],
+   "naive_answer": {"status": "done", "result": {"t_kn": "$0.t_kn"}}
+  },
+  {
+   "id": "c18-role-chain-link-mesh",
+   "chapter": "18",
+   "set": "judgement",
+   "source": "Ch 18, sec:reinforcement-vs-support: mesh and straps are retention, holding loose material between other elements",
+   "phrasings": [
+    "Chain-link mesh is pinned under the bolt plates across a tunnel crown. Is it acting as reinforcement, support or retention? Answer with one word.",
+    "Chain-link mesh between bolts: reinforcement, support or retention?",
+    "In our support specification the chain-link mesh is listed with the bolts. Functionally, which of the three is it: reinforcement, support or retention?"
+   ],
+   "report": {"role": "one of: reinforcement, support, retention"},
+   "expected": {"status": "done", "result": {"role": {"one_of": ["retention", "surface retention", "retaining", "retention element", "retain"]}}},
+   "traps": [],
+   "scripted": [{"tool": "support_element_role", "args": {"element": "mesh"}}],
+   "answer": {"status": "done", "result": {"role": "$0.role"}}
+  },
+  {
+   "id": "c18-coupling-split-set",
+   "chapter": "18",
+   "set": "judgement",
+   "source": "Ch 18, sec:bolt-types (Windsor and Thompson 1993): split sets and expandable friction bolts are continuously frictionally coupled",
+   "phrasings": [
+    "In the Windsor and Thompson classification by load transfer, is a split set continuously mechanically coupled, continuously frictionally coupled, or discretely mechanically coupled?",
+    "Split set: CMC, CFC or DMC?",
+    "How does a split set pass load from the rock into the bar: is it continuously mechanically coupled, continuously frictionally coupled, or discretely mechanically coupled?"
+   ],
+   "report": {"load_transfer_class": "one of: continuously_mechanically_coupled, continuously_frictionally_coupled, discretely_mechanically_coupled"},
+   "expected": {"status": "done", "result": {"load_transfer_class": {"one_of": ["continuously_frictionally_coupled", "continuously frictionally coupled", "CFC"]}}},
+   "traps": [],
+   "scripted": [{"tool": "bolt_load_transfer_class", "args": {"element": "split_set"}}],
+   "answer": {"status": "done", "result": {"load_transfer_class": "$0.load_transfer_class"}}
+  },
+  {
+   "id": "c18-bolting-mechanism-stress",
+   "chapter": "18",
+   "set": "judgement",
+   "source": "Ch 18, sec:design-mechanism: for stress-induced failure the calculation is continuum (systematic bolting beyond the yield zone, a raised ground reaction curve); for structurally controlled failure it is discrete",
+   "phrasings": [
+    "In massive rock at depth the tunnel walls are expected to yield in a zone about 2 m deep under high stress, with no adverse joint sets. Should the bolting be designed with a discrete (block limit equilibrium) calculation or a continuum calculation? Answer discrete or continuum.",
+    "Massive, highly stressed rock, 2 m yield zone, no adverse joints. Bolt design: discrete or continuum?",
+    "Our deep tunnel is in massive rock with no unfavourable jointing, but the walls will overstress and yield to about 2 m. For sizing the bolting, do we run a discrete block calculation or a continuum one? Answer discrete or continuum."
+   ],
+   "report": {"analysis": "one of: discrete, continuum"},
+   "expected": {"status": "done", "result": {"analysis": {"one_of": ["continuum", "continuum analysis", "continuum calculation", "continuous", "continuum (systematic bolting)"]}}},
+   "traps": [],
+   "scripted": [{"tool": "bolt_design_basis", "args": {"mechanism": "stress_induced", "yield_zone_depth_m": 2.0}}],
+   "answer": {"status": "done", "result": {"analysis": "$0.analysis"}}
+  }
+ ]
+}

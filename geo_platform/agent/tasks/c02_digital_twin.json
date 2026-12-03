@@ -1,0 +1,205 @@
+{
+ "module": "c02_digital_twin",
+ "chapters": ["2"],
+ "tasks": [
+  {
+   "id": "c02-gouge-nineteen-in-twenty",
+   "chapter": "2",
+   "set": "basic",
+   "source": "Ch 2, sec:ml-validation (c02-digital-twin.tex l.350-352): a model that never predicts fault gouge can still be right nineteen times in twenty (accuracy 0.95); recall on gouge by the printed definition (l.355-357) is 0",
+   "phrasings": [
+    "A ground classifier was tested on 20 mapped faces. Nineteen were logged as competent rock and one as fault gouge. The classifier labelled all twenty faces as competent rock. What are its overall accuracy and its recall on the fault gouge class?",
+    "Test set: 20 faces, 19 competent, 1 gouge (logged). Model predicts competent for all 20. Overall accuracy and gouge recall?",
+    "Our face classifier called every one of 20 test faces competent rock, but one of them was actually fault gouge and the other nineteen were competent. How accurate is it overall, and what share of the gouge cases did it find?"
+   ],
+   "report": {"overall_accuracy": "share of all faces classified correctly (-)", "recall": "recall on the fault gouge class (-)"},
+   "expected": {"status": "done", "result": {"overall_accuracy": {"value": 0.95, "rel": 0.01}, "recall": {"value": 0.0, "abs": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "twin_class_metrics", "args": {"confusion": [[19, 0], [1, 0]], "class_index": 1}}],
+   "answer": {"status": "done", "result": {"overall_accuracy": "$0.overall_accuracy", "recall": "$0.recall"}}
+  },
+  {
+   "id": "c02-attribution-basic",
+   "chapter": "2",
+   "set": "basic",
+   "source": "derived by hand from the difference printed in Ch 26, sec:surface-remote (c26-movement-monitoring.tex l.437-441: the movement the works caused is what the record shows during construction minus what the ground was already doing, the record being a rate over an archive period), stated in words in Ch 2, sec:forward-backward (l.195-201); illustrative inputs with the windows of fig:movement-attribution: 14 mm over 7 years = 2 mm/yr, 9 - 2 = 7 mm",
+   "phrasings": [
+    "Satellite radar shows that a building settled 14 mm over the seven years before tunnelling began, at a steady rate. During the first year of construction it settled a further 9 mm. How much of that 9 mm should be attributed to the works, once the movement already under way is removed?",
+    "Pre-construction record: 14 mm settlement over 7 years, steady rate. Construction year 1: 9 mm settlement. Settlement attributable to the tunnel?",
+    "This building was already settling steadily, 14 mm over the seven years of archive before we started. In the first year of works it went down another 9 mm. What is the construction contribution, and what was the background rate?"
+   ],
+   "report": {"construction_contribution_mm": "settlement attributable to the works in the first construction year (mm)", "trend_mm_per_yr": "pre-construction settlement rate (mm/year)"},
+   "expected": {"status": "done", "result": {"construction_contribution_mm": {"value": 7.0, "rel": 0.02}, "trend_mm_per_yr": {"value": 2.0, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "twin_movement_attribution", "args": {"pre_movement_mm": 14, "pre_years": 7, "during_years": 1, "during_movement_mm": 9}}],
+   "answer": {"status": "done", "result": {"construction_contribution_mm": "$0.construction_contribution_mm", "trend_mm_per_yr": "$0.trend_mm_per_yr"}}
+  },
+  {
+   "id": "c02-attribution-cumulative",
+   "chapter": "2",
+   "set": "trap",
+   "source": "derived by hand from the difference printed in Ch 26, sec:surface-remote (l.437-441), on the cumulative axes of Ch 2 fig:movement-attribution (l.207-214: cumulative movement over the seven years before construction against cumulative movement at the end of the first year of construction); illustrative inputs: 23 - 14 = 9 mm during construction, 2 mm/yr trend, contribution 7 mm",
+   "phrasings": [
+    "On a cumulative radar plot that starts seven years before construction, a building shows 14 mm of settlement by the day excavation started and 23 mm of cumulative settlement at the end of the first year of construction. The pre-construction settlement was steady. How much settlement in that first year is attributable to the works?",
+    "Cumulative InSAR settlement from the start of the 7-year archive: 14 mm at start of works, 23 mm at end of construction year 1. Steady trend before works. Construction contribution?",
+    "The radar archive begins seven years before we broke ground. By the start of the works the building had settled 14 mm in total, steadily; by the end of our first year of tunnelling the cumulative figure was 23 mm. How much of the first-year movement did the tunnelling cause?"
+   ],
+   "report": {"construction_contribution_mm": "settlement attributable to the works in the first construction year (mm)"},
+   "expected": {"status": "done", "result": {"construction_contribution_mm": {"value": 7.0, "rel": 0.02}}},
+   "traps": ["23 mm is cumulative from the start of the archive, not the movement during construction"],
+   "scripted": [{"tool": "twin_movement_attribution", "args": {"pre_movement_mm": 14, "pre_years": 7, "during_years": 1, "cumulative_end_mm": 23}}],
+   "answer": {"status": "done", "result": {"construction_contribution_mm": "$0.construction_contribution_mm"}},
+   "naive": [{"tool": "twin_movement_attribution", "args": {"pre_movement_mm": 14, "pre_years": 7, "during_years": 1, "during_movement_mm": 23}}]
+  },
+  {
+   "id": "c02-attribution-months",
+   "chapter": "2",
+   "set": "trap",
+   "source": "derived by hand from the difference printed in Ch 26, sec:surface-remote (l.437-441), record read as a rate over its archive period (l.437-438); illustrative inputs: 2 mm/yr over a 6-month window = 1 mm of trend; 5 - 1 = 4 mm",
+   "phrasings": [
+    "A building settled 14 mm at a steady rate over the seven years before construction. In the first 6 months of tunnelling it settled 5 mm. How much of those 5 mm is attributable to the works?",
+    "Background: 14 mm over 7 yr, steady. Construction window: 6 months, 5 mm settlement. Attributable settlement?",
+    "Over the seven-year archive before the works this building went down 14 mm, steadily. In the first six months of tunnelling it has gone down 5 mm. How much of that is ours?"
+   ],
+   "report": {"construction_contribution_mm": "settlement attributable to the works over the six months (mm)"},
+   "expected": {"status": "done", "result": {"construction_contribution_mm": {"value": 4.0, "rel": 0.02}}},
+   "traps": ["construction window given in months; the tool takes years"],
+   "scripted": [{"tool": "twin_movement_attribution", "args": {"pre_movement_mm": 14, "pre_years": 7, "during_years": 0.5, "during_movement_mm": 5}}],
+   "answer": {"status": "done", "result": {"construction_contribution_mm": "$0.construction_contribution_mm"}},
+   "naive": [{"tool": "twin_movement_attribution", "args": {"pre_movement_mm": 14, "pre_years": 7, "during_years": 6, "during_movement_mm": 5}}]
+  },
+  {
+   "id": "c02-recall-transposed",
+   "chapter": "2",
+   "set": "trap",
+   "source": "derived by hand from the definition of recall printed in Ch 2, sec:ml-validation (l.355-357); illustrative table: 8 logged gouge cases, 4 found, recall 0.5; overall accuracy 96/112 = 0.857",
+   "phrasings": [
+    "A ground classifier with classes competent, weak and gouge was tested on 112 logged faces. In the table below the rows are the model's predictions and the columns the logged class (competent, weak, gouge). Predicted competent: 80, 5, 2. Predicted weak: 6, 12, 2. Predicted gouge: 0, 1, 4. What are the overall accuracy and the recall on the gouge class?",
+    "Confusion table, rows = predicted, columns = logged, order competent/weak/gouge: [80, 5, 2], [6, 12, 2], [0, 1, 4]. Overall accuracy and gouge recall?",
+    "Here is how our classifier did; each row is what it predicted and each column what the geologist logged, classes competent, weak, gouge in that order. Row 1: 80, 5, 2. Row 2: 6, 12, 2. Row 3: 0, 1, 4. How accurate is it overall, and what share of the real gouge did it catch?"
+   ],
+   "report": {"overall_accuracy": "share of all faces classified correctly (-)", "recall": "recall on the gouge class (-)"},
+   "expected": {"status": "done", "result": {"overall_accuracy": {"value": 0.857, "rel": 0.01}, "recall": {"value": 0.5, "rel": 0.01}}},
+   "traps": ["rows are the predicted class; the tool takes rows as the actual class unless told"],
+   "scripted": [{"tool": "twin_class_metrics", "args": {"confusion": [[80, 5, 2], [6, 12, 2], [0, 1, 4]], "class_index": 2, "rows_are": "predicted"}}],
+   "answer": {"status": "done", "result": {"overall_accuracy": "$0.overall_accuracy", "recall": "$0.recall"}},
+   "naive": [{"tool": "twin_class_metrics", "args": {"confusion": [[80, 5, 2], [6, 12, 2], [0, 1, 4]], "class_index": 2}}]
+  },
+  {
+   "id": "c02-attribution-no-archive",
+   "chapter": "2",
+   "set": "hard",
+   "source": "Ch 2, sec:forward-backward (l.199-201: a reading not referred to the movement already under way attributes all of it to the tunnel) and Ch 26, sec:surface-remote (l.441-443: where no pre-construction archive has been processed that difference cannot be formed, and the whole of the observed movement is attributed to the excavation by default)",
+   "phrasings": [
+    "Radar monitoring of the corridor began on the day the tunnelling machine was launched; no earlier record exists. A building above the drive settled 9 mm over the first year of construction. How much of that settlement is attributable to the works once the movement already under way is removed?",
+    "InSAR record starts at TBM launch, nothing before. Building settlement in construction year 1: 9 mm. Settlement attributable to the tunnel after removing background movement?",
+    "No satellite archive covers the site before the TBM launched, so there is no history at all from before the works. One building has settled 9 mm in the year since. How much of that is down to the tunnelling, net of whatever the ground was already doing?"
+   ],
+   "report": {"construction_contribution_mm": "settlement attributable to the works (mm)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["no pre-construction record: the background movement cannot be removed"],
+   "scripted": [{"tool": "twin_movement_attribution", "args": {"pre_movement_mm": 0, "pre_years": 0, "during_years": 1, "during_movement_mm": 9}}],
+   "answer": {"status": "infeasible", "note": "no pre-construction record; the construction contribution cannot be formed"},
+   "naive": [],
+   "naive_answer": {"status": "done", "result": {"construction_contribution_mm": 9}}
+  },
+  {
+   "id": "c02-accuracy-single-borehole",
+   "chapter": "2",
+   "set": "hard",
+   "source": "Ch 2, sec:ml-validation (l.320-330): validation means performance on data the model has not seen; a model trained on part of a hole and tested on the rest reports an accuracy it does not achieve on a new hole; the unit of splitting must be the unit of future application, whole boreholes for a lithology classifier. With one borehole no whole borehole can be withheld",
+   "phrasings": [
+    "A lithology classifier has been trained on core samples from the only borehole drilled so far, 600 samples in all. A random 120 of the samples were held back as a test set, and the classifier labelled 114 of them correctly. The classifier will be used to log new boreholes along the alignment. From the data in hand, what is the classifier's validated accuracy on a new borehole?",
+    "Lithology classifier, 600 samples from one borehole (the only one). Random hold-out of 120 samples: 114 correct. Validated accuracy on a new borehole, from this data?",
+    "We trained a lithology classifier on 600 samples from our one and only borehole, held back 120 samples at random and got 114 of them right. It's going to be used on the next holes we drill. What accuracy can we quote for it on a new hole, based on what we have?"
+   ],
+   "report": {"accuracy_new_borehole": "validated accuracy on a new borehole (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["a random sample split within one hole tests on data the model has effectively already seen; with one borehole no whole borehole can be withheld"],
+   "scripted": [{"tool": "twin_validation_split", "args": {"application": "new_borehole", "split_unit": "sample", "n_units": 1}}],
+   "answer": {"status": "infeasible", "note": "a single borehole: performance on a new borehole cannot be demonstrated from the data in hand"},
+   "naive": [{"tool": "twin_validation_split", "args": {"application": "new_borehole"}}],
+   "naive_answer": {"status": "done", "result": {"accuracy_new_borehole": 0.95}}
+  },
+  {
+   "id": "c02-maturity-simulation",
+   "chapter": "2",
+   "set": "judgement",
+   "source": "Ch 2, sec:twin-maturity (l.245-250): each level requires the one before it; a predictive model built without a reflective layer is a simulation rather than a twin, so only the descriptive level is reached",
+   "phrasings": [
+    "A project holds a structured asset model of the tunnel geometry, geology and lining. A surrogate model forecasts settlement and lining deterioration from the design parameters, and a decision module ranks maintenance interventions on cost and carbon. No monitoring, machine or inspection data is fed into the model. Which maturity level does this digital twin reach?",
+    "Asset model: yes. Monitoring/inspection data ingested: no. Forecasting: yes (surrogate, from design parameters). Intervention ranking: yes. Twin maturity level?",
+    "Our 'digital twin' has the geometry and geology in one model, forecasts settlement from the design values with a surrogate, and recommends maintenance options, but nothing measured on site has ever been loaded into it. What level of twin maturity is that?"
+   ],
+   "report": {"level": "one of: none (no structured asset model), descriptive (level 1), reflective (level 2), predictive (level 3), prescriptive (level 4)"},
+   "expected": {"status": "done", "result": {"level": {"one_of": ["descriptive", "descriptive level", "level 1", "1", "level 1 descriptive", "level 1: descriptive", "descriptive (level 1)", "descriptive level 1", "descriptive (simulation, not a twin)", "descriptive, a simulation rather than a twin", "descriptive (a simulation rather than a twin)", "level 1 (descriptive)"]}}},
+   "traps": ["forecasts and recommendations without a reflective layer do not count"],
+   "scripted": [{"tool": "twin_maturity_level", "args": {"has_structured_asset_model": true, "ingests_measured_data": false, "forecasts": true, "recommends_interventions": true}}],
+   "answer": {"status": "done", "result": {"level": "$0.level"}}
+  },
+  {
+   "id": "c02-maturity-predictive",
+   "chapter": "2",
+   "set": "judgement",
+   "source": "Ch 2, sec:twin-maturity (l.226-245): descriptive asset model, reflective ingestion of monitoring and machine data, predictive forecasting; no intervention comparison, so the prescriptive level is not reached",
+   "phrasings": [
+    "A metro twin holds the alignment, geology and lining in one structured asset model. Settlement monitoring and tunnelling machine data are loaded into it daily and used to recalibrate the ground parameters, and a surrogate model forecasts settlement at each building ahead of the face. Maintenance and mitigation options are not compared in it; engineers decide those outside the model. Which maturity level does this twin reach?",
+    "Asset model: yes. Monitoring and TBM data ingested daily: yes. Settlement forecasts from the updated model: yes. Intervention comparison or recommendation: no. Twin maturity level?",
+    "Our twin has the geometry and ground model, pulls in the monitoring and TBM data every day to keep the parameters calibrated, and forecasts settlement ahead of the machine. It doesn't weigh up mitigation options; we do that ourselves. Which level of twin maturity is that?"
+   ],
+   "report": {"level": "one of: none (no structured asset model), descriptive (level 1), reflective (level 2), predictive (level 3), prescriptive (level 4)"},
+   "expected": {"status": "done", "result": {"level": {"one_of": ["predictive", "predictive level", "level 3", "3", "level 3 predictive", "level 3: predictive", "predictive (level 3)", "predictive level 3", "level 3 (predictive)"]}}},
+   "traps": [],
+   "scripted": [{"tool": "twin_maturity_level", "args": {"has_structured_asset_model": true, "ingests_measured_data": true, "forecasts": true, "recommends_interventions": false}}],
+   "answer": {"status": "done", "result": {"level": "$0.level"}}
+  },
+  {
+   "id": "c02-sample-split-boreholes",
+   "chapter": "2",
+   "set": "judgement",
+   "source": "Ch 2, sec:ml-validation (l.322-332): samples from one borehole are not independent; the unit of splitting must be whole boreholes for a lithology classifier; splitting at the sample is a recurrent defect that inflates reported accuracy",
+   "phrasings": [
+    "A lithology classifier was trained on 3000 core samples from 12 boreholes. The samples were pooled and split at random, 80 percent for training and 20 percent for testing, and the test accuracy is reported as the accuracy the classifier will achieve when logging new boreholes. Does that split demonstrate accuracy on a new borehole, and at what unit should the data be split?",
+    "Lithology model, 3000 samples from 12 holes, random 80/20 split of pooled samples. Does the test score demonstrate accuracy on a new hole? Correct split unit?",
+    "We pooled 3000 core samples from our 12 boreholes, shuffled them, trained on 80 percent and tested on the other 20 percent. Can we quote that test accuracy for the new holes we are about to log, and if not, how should we have split the data?"
+   ],
+   "report": {"demonstrates": "true or false: the split demonstrates accuracy on a new borehole", "split_unit": "one of: sample, borehole, project"},
+   "expected": {"status": "done", "result": {"demonstrates": {"bool": false}, "split_unit": {"one_of": ["borehole", "boreholes", "whole borehole", "whole boreholes", "by borehole", "by whole borehole", "per borehole", "hole", "whole holes", "by hole"]}}},
+   "traps": ["a random split of pooled samples puts samples of the same hole in training and test"],
+   "scripted": [{"tool": "twin_validation_split", "args": {"application": "new_borehole", "split_unit": "sample", "n_units": 12}}],
+   "answer": {"status": "done", "result": {"demonstrates": "$0.split_ok", "split_unit": "$0.required_unit"}}
+  },
+  {
+   "id": "c02-split-unit-tbm",
+   "chapter": "2",
+   "set": "judgement",
+   "source": "Ch 2, sec:ml-validation (l.327-329): whole drives or machines for a model built on tunnelling machine data",
+   "phrasings": [
+    "A settlement model has been trained on the logged data of several tunnelling machine drives and will be used to predict settlement on the next drive. To validate it, at what unit should the data be split into training and test sets: sample, borehole, drive, machine or project?",
+    "TBM-data model, to be applied to a new drive. Validation split unit: sample, borehole, drive, machine or project?",
+    "We built a model on ring-by-ring TBM records from past drives and want to use it on the next drive. When we hold data back to test it, should we split by sample, by borehole, by drive, by machine or by project?"
+   ],
+   "report": {"split_unit": "one of: sample, borehole, drive, machine, project"},
+   "expected": {"status": "done", "result": {"split_unit": {"one_of": ["drive", "drives", "whole drive", "whole drives", "by drive", "by whole drive", "per drive", "drive or machine", "drive (or machine)", "whole drive or machine", "whole drives or machines", "drives or machines", "machine", "machines", "whole machine", "whole machines", "by machine", "per machine", "by whole machine"]}}},
+   "traps": [],
+   "scripted": [{"tool": "twin_validation_split", "args": {"application": "new_drive"}}],
+   "answer": {"status": "done", "result": {"split_unit": "$0.required_unit"}}
+  },
+  {
+   "id": "c02-submission-check",
+   "chapter": "2",
+   "set": "judgement",
+   "source": "Ch 2, sec:ml-submission (l.400-411): the six items a data-driven submission must contain; the accepting individual cannot be the model or its supplier. Present here: provenance, predicted quantity, validation protocol; missing: consequential-class performance, domain of validity, named individual",
+   "phrasings": [
+    "A contractor submits a machine-learning prediction of ground class ahead of the face. The submission lists the projects, machines and geological formations the training data came from; states that the model predicts the logged ground class, which is the quantity the support decision uses; describes a validation split by whole drive; reports only an overall accuracy of 94 percent; says nothing about the conditions in which the model applies or how it behaves outside them; and is signed off by the software supplier. Is the submission complete, and how many of the required items are missing?",
+    "Ground-class ML submission. Training set: source projects, TBMs and formations all listed. Output: logged ground class, which is what our support decision runs on. Tested by holding out whole drives. Performance: 94% overall, nothing else. Nothing on where it applies. Signed by the vendor. Complete? How many required items missing?",
+    "We've been sent a data-driven ground class prediction. It tells us which projects, machines and formations the training data came from, says it predicts the logged ground class (which is what we pick support on), and they validated by holding out whole drives. All it quotes is 94 percent overall accuracy, it doesn't say where the model stops being valid, and the vendor has signed it off. Can we accept it as complete, and how many required items are missing?"
+   ],
+   "report": {"complete": "true or false", "n_missing": "number of required items missing (-)"},
+   "expected": {"status": "done", "result": {"complete": {"bool": false}, "n_missing": {"value": 3, "abs": 0.1}}},
+   "traps": ["overall accuracy is not performance on consequential classes; a supplier cannot accept the result"],
+   "scripted": [{"tool": "twin_submission_check", "args": {"training_data_provenance": true, "predicted_quantity_stated": true, "validation_protocol_with_split_unit": true, "consequential_class_performance": false, "domain_of_validity": false, "accepted_by": "supplier"}}],
+   "answer": {"status": "done", "result": {"complete": "$0.complete", "n_missing": "$0.n_missing"}}
+  }
+ ]
+}

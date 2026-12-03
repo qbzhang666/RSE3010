@@ -1,0 +1,256 @@
+{
+ "module": "c13_ground_behaviour",
+ "chapters": ["13"],
+ "tasks": [
+  {
+   "id": "c13-roof-suspension-56kn",
+   "chapter": "13",
+   "set": "basic",
+   "source": "Ch 13, sec:laminated-roof-support and fig:roof-bolt-load: 1.5 m by 1.5 m pattern, 1.0 m of laminated rock at 25 kN/m3 loads each bolt with 56 kN",
+   "phrasings": [
+    "Roof bolts on a 1.5 m by 1.5 m square pattern suspend 1.0 m of laminated rock of unit weight 25 kN/m3 from a competent horizon above. What load does each bolt carry?",
+    "Suspension bolting: square pattern 1.5 m, suspended thickness 1.0 m, gamma 25 kN/m3. Load per bolt?",
+    "We hang a metre of laminated roof rock (25 kN/m3) from the sandstone above with bolts at 1.5 m centres both ways. How much load ends up on each bolt?"
+   ],
+   "report": {"load_kn": "load per bolt (kN)"},
+   "expected": {"status": "done", "result": {"load_kn": {"value": 56.0, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "roof_bolt_suspension_load", "args": {"gamma_kn_m3": 25, "thickness_m": 1.0, "spacing_m": 1.5}}],
+   "answer": {"status": "done", "result": {"load_kn": "$0.load_kn"}}
+  },
+  {
+   "id": "c13-beam-building-four-beds",
+   "chapter": "13",
+   "set": "basic",
+   "source": "Ch 13, sec:laminated-roof-support: four beds bolted into one beam are sixteen times as stiff as the same four acting separately (fig:roof-bolt-load, right: n^2)",
+   "phrasings": [
+    "A laminated roof consists of four beds of equal thickness. If they are bolted together so that they act as one beam, how many times stiffer in bending is the roof than the same four beds acting separately?",
+    "Beam building: 4 equal beds clamped into one beam. Bending stiffness relative to the beds acting separately?",
+    "Our roof is four equal layers. If the bolts make them act as a single beam, how much stiffer does the roof get compared with four loose layers?"
+   ],
+   "report": {"stiffness_ratio": "bending stiffness bolted into one beam / beds acting separately (-)"},
+   "expected": {"status": "done", "result": {"stiffness_ratio": {"value": 16.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "roof_beam_building_stiffness", "args": {"n_beds": 4}}],
+   "answer": {"status": "done", "result": {"stiffness_ratio": "$0.stiffness_ratio"}}
+  },
+  {
+   "id": "c13-stability-ratio-su50",
+   "chapter": "13",
+   "set": "basic",
+   "source": "Ch 13, sec:face-stability-analysis: gamma 20 kN/m3, axis depth 15 m, overburden 300 kPa, N <= 6 requires s_u >= 50 kPa; N = 300/50 = 6 derived from the printed equation",
+   "phrasings": [
+    "A tunnel in clay has its axis 15 m below the ground surface. The clay has a bulk unit weight of 20 kN/m3 and an undrained shear strength of 50 kPa; there is no surcharge and the face is unsupported. Compute the overburden stress at the axis, the Broms-Bennermark stability ratio, and the minimum undrained strength for which the unsupported face meets N = 6.",
+    "Stability ratio check: z (axis) = 15 m, gamma = 20 kN/m3, s_u = 50 kPa, sigma_s = 0, sigma_T = 0. Give gamma z, N and the s_u needed for N = 6.",
+    "Our clay heading has the axis at 15 m depth, unit weight 20 kN/m3, s_u 50 kPa, nothing on the surface and no face pressure. What is the total overburden at axis level, what stability ratio does that give, and what undrained strength would just satisfy N = 6 without face support?"
+   ],
+   "report": {"overburden_kpa": "total overburden stress at the axis (kPa)", "stability_ratio": "N (-)", "su_min_unsupported_kpa": "minimum s_u for N = 6 with no face pressure (kPa)"},
+   "expected": {"status": "done", "result": {"overburden_kpa": {"value": 300, "rel": 0.01}, "stability_ratio": {"value": 6.0, "rel": 0.01}, "su_min_unsupported_kpa": {"value": 50, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "face_stability_ratio", "args": {"gamma_kn_m3": 20, "z_axis_m": 15, "su_kpa": 50}}],
+   "answer": {"status": "done", "result": {"overburden_kpa": "$0.overburden_kpa", "stability_ratio": "$0.stability_ratio", "su_min_unsupported_kpa": "$0.su_min_unsupported_kpa"}}
+  },
+  {
+   "id": "c13-wedge-silo-dry-sand",
+   "chapter": "13",
+   "set": "basic",
+   "source": "Ch 13, fig:wedge-silo (square face of side 10 m, dry ground gamma 20 kN/m3, phi' 30 deg, c' = 0): figure data figures/ch13/wedge-silo.csv row C_over_D = 2, sigmaT_c0 = 40.3458 kPa (f5.py wedge_silo with K = 0.8 in the silo and 0.4 on the wedge). Not printed in the book: the chapter prints neither the wedge-silo equations nor the K values, so the phrasings state them",
+   "phrasings": [
+    "Using the wedge-silo model with earth pressure coefficients K = 0.8 in the silo and K = 0.4 on the wedge, what effective support pressure does a square tunnel face of side 10 m need at a cover of 20 m above the crown, in dry cohesionless sand of unit weight 20 kN/m3 and friction angle 30 degrees?",
+    "Wedge-silo: face 10 m x 10 m, cover C = 20 m, gamma = 20 kN/m3, phi' = 30 deg, c' = 0, dry, K_silo = 0.8, K_wedge = 0.4. Required face pressure?",
+    "Dry sand, phi' 30 degrees, no cohesion, 20 kN/m3. The face is 10 m square and the crown is 20 m below the surface. With the Anagnostou-Kovari wedge and silo (K 0.8 in the silo, 0.4 on the wedge sides), how much face pressure is needed?"
+   ],
+   "report": {"sigma_t_eff_kpa": "required effective face support pressure (kPa)"},
+   "expected": {"status": "done", "result": {"sigma_t_eff_kpa": {"value": 40.3, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "face_stability_wedge_silo", "args": {"d_m": 10, "cover_m": 20, "gamma_kn_m3": 20, "phi_deg": 30, "c_kpa": 0, "k_silo": 0.8, "k_wedge": 0.4}}],
+   "answer": {"status": "done", "result": {"sigma_t_eff_kpa": "$0.sigma_t_eff_kpa"}}
+  },
+  {
+   "id": "c13-face-window-closure",
+   "chapter": "13",
+   "set": "basic",
+   "source": "Ch 13, fig:face-pressure-window caption (c13-ground-behaviour.tex line 398; 10 m face, water table at the surface, phi' 30 deg, c' 0, gamma 20 kN/m3) prints 'about 1.6 m'. The figure's own model crosses at 1.51 m (figures/ch13/face-pressure-window.csv: 30.12 > 30.0 kPa at 1.5 m, 31.24 < 32.0 at 1.6 m; f5.py reports the first open 0.1 m grid point): book issue. Expected 1.51 derived from the figure model, abs 0.1 on purpose so that the printed 1.6 m also passes. K = 0.8 and 0.4 are the figure's values (f5.py), stated in the phrasings",
+   "phrasings": [
+    "A closed-face machine drives a 10 m face, idealised as a 10 m square, below a water table at the ground surface, in saturated sand of unit weight 20 kN/m3, effective friction angle 30 degrees and no cohesion. Taking collapse as the wedge-silo pressure (K = 0.8 in the silo, 0.4 on the wedge) plus pore pressure and blow-out as the total overburden at the crown, below what cover does the operating window close?",
+    "Face pressure window at the crown: 10 m square face, water table at surface, gamma_sat = 20 kN/m3, phi' = 30 deg, c' = 0. Collapse = wedge-silo (K_silo 0.8, K_wedge 0.4) + pore pressure; blow-out = total overburden. Cover at which the two meet?",
+    "For our slurry machine with a 10 m face (treat it as a 10 m square) in saturated sand (20 kN/m3, phi' 30, c' 0, groundwater at ground level), what is the smallest cover over the crown at which there is still any window between collapse (wedge-silo with K 0.8 and 0.4, plus water pressure) and blow-out (total overburden)?"
+   ],
+   "report": {"closure_cover_m": "cover to the crown at which the window closes (m)"},
+   "expected": {"status": "done", "result": {"closure_cover_m": {"value": 1.51, "abs": 0.1}}},
+   "traps": [],
+   "scripted": [{"tool": "face_stability_pressure_window", "args": {"d_m": 10, "cover_m": 10, "phi_deg": 30, "gamma_sat_kn_m3": 20, "c_kpa": 0, "k_silo": 0.8, "k_wedge": 0.4}}],
+   "answer": {"status": "done", "result": {"closure_cover_m": "$0.closure_cover_m"}}
+  },
+  {
+   "id": "c13-stability-ratio-crown-cover",
+   "chapter": "13",
+   "set": "trap",
+   "source": "Ch 13, sec:face-stability-analysis: N = (sigma_s + gamma z - sigma_T)/s_u with z the depth of the axis, and fig:stability-ratio-pressure: sigma_T = gamma z - 6 s_u; derived by hand: z = 10 + 5 = 15 m, N = 300/40 = 7.5, sigma_T = 300 - 240 = 60 kPa",
+   "phrasings": [
+    "A 10 m diameter tunnel is driven in clay with the crown 10 m below the ground surface. The clay has a bulk unit weight of 20 kN/m3 and an undrained shear strength of 40 kPa, and there is no surcharge. What is the stability ratio of the unsupported face, and what face pressure brings it to the critical value of 6?",
+    "Clay, gamma 20 kN/m3, s_u 40 kPa, cover to crown 10 m, D = 10 m, no surcharge, no face support. N? Face pressure for N = 6?",
+    "Our TBM (10 m bore) runs with 10 m of clay over the crown; unit weight 20 kN/m3, s_u 40 kPa, open ground above. Work out the Broms-Bennermark ratio with no face pressure and the pressure needed to get it down to 6."
+   ],
+   "report": {"stability_ratio": "N of the unsupported face (-)", "sigma_t_required_kpa": "face pressure for N = 6 (kPa)"},
+   "expected": {"status": "done", "result": {"stability_ratio": {"value": 7.5, "rel": 0.01}, "sigma_t_required_kpa": {"value": 60, "rel": 0.02}}},
+   "traps": ["cover to the crown given; the stability ratio uses the depth of the axis (cover + D/2)"],
+   "scripted": [{"tool": "face_stability_ratio", "args": {"gamma_kn_m3": 20, "z_axis_m": 15, "su_kpa": 40}}],
+   "answer": {"status": "done", "result": {"stability_ratio": "$0.stability_ratio", "sigma_t_required_kpa": "$0.sigma_t_required_kpa"}},
+   "naive": [{"tool": "face_stability_ratio", "args": {"gamma_kn_m3": 20, "z_axis_m": 10, "su_kpa": 40}}]
+  },
+  {
+   "id": "c13-roof-spacing-mm",
+   "chapter": "13",
+   "set": "trap",
+   "source": "Ch 13, sec:laminated-roof-support (the bolt load is the weight suspended) and fig:roof-bolt-load (W = gamma h s_b^2 for a square pattern); derived by hand for a rectangular pattern from the tributary area: W = 25 x 1.0 x 1.2 x 1.5 = 45 kN",
+   "phrasings": [
+    "Roof bolts installed on a rectangular pattern at 1200 mm by 1500 mm centres suspend 1.0 m of laminated mudstone (unit weight 25 kN/m3) from a competent sandstone above. What is the load per bolt?",
+    "Suspension: bolt pattern 1200 mm x 1500 mm, h = 1.0 m, gamma = 25 kN/m3. W per bolt?",
+    "Bolts go in at 1200 mm across the drive and 1500 mm along it to hang a 1 m thick layer of laminated rock weighing 25 kN/m3 from the strong bed above. What does each bolt have to carry?"
+   ],
+   "report": {"load_kn": "load per bolt (kN)"},
+   "expected": {"status": "done", "result": {"load_kn": {"value": 45.0, "rel": 0.02}}},
+   "traps": ["spacings in mm; the tool takes m"],
+   "scripted": [{"tool": "roof_bolt_suspension_load", "args": {"gamma_kn_m3": 25, "thickness_m": 1.0, "spacing_m": 1.2, "spacing_across_m": 1.5}}],
+   "answer": {"status": "done", "result": {"load_kn": "$0.load_kn"}},
+   "naive": [{"tool": "roof_bolt_suspension_load", "args": {"gamma_kn_m3": 25, "thickness_m": 1.0, "spacing_m": 1200, "spacing_across_m": 1500}}]
+  },
+  {
+   "id": "c13-face-window-axis-depth",
+   "chapter": "13",
+   "set": "trap",
+   "source": "Ch 13, fig:face-pressure-window (10 m face, water table at the surface, phi' 30 deg, c' 0, gamma 20 kN/m3) at a crown cover of 10 m: blow-out 200 kPa derived from the caption (total overburden, 20 x 10); collapse 118.1 kPa is figure data, figures/ch13/face-pressure-window.csv row C_m = 10 (118.138 / 200), with K = 0.8 and 0.4 of f5.py, not printed in the book and stated in the phrasings",
+   "phrasings": [
+    "A slurry shield with a 10 m face, idealised as a 10 m square, has its axis 15 m below the ground surface; the water table is at the surface. The ground is saturated sand, unit weight 20 kN/m3, effective friction angle 30 degrees, no cohesion. Using the wedge-silo model (K = 0.8 in the silo, 0.4 on the wedge) plus pore pressure for collapse and the total overburden for blow-out, what are the two bounds of the support pressure at the crown?",
+    "10 m square face, axis depth 15 m, GWT at surface, gamma_sat = 20 kN/m3, phi' = 30 deg, c' = 0, K_silo 0.8, K_wedge 0.4. Collapse (wedge-silo + pore pressure) and blow-out (total overburden) pressures at the crown?",
+    "Our machine has a 10 m face (take it as a 10 m square) and runs with its centreline 15 m down in saturated sand (20 kN/m3, phi' 30, c' 0), groundwater at ground level. What minimum (wedge-silo with K 0.8 and 0.4, plus water) and maximum (total overburden) pressures apply at the crown?"
+   ],
+   "report": {"collapse_kpa": "collapse bound at the crown (kPa)", "blowout_kpa": "blow-out bound at the crown (kPa)"},
+   "expected": {"status": "done", "result": {"collapse_kpa": {"value": 118.1, "rel": 0.02}, "blowout_kpa": {"value": 200, "rel": 0.02}}},
+   "traps": ["axis depth given; the window at the crown uses the cover to the crown (15 - 5 = 10 m)"],
+   "scripted": [{"tool": "face_stability_pressure_window", "args": {"d_m": 10, "cover_m": 10, "phi_deg": 30, "gamma_sat_kn_m3": 20, "c_kpa": 0, "k_silo": 0.8, "k_wedge": 0.4}}],
+   "answer": {"status": "done", "result": {"collapse_kpa": "$0.collapse_kpa", "blowout_kpa": "$0.blowout_kpa"}},
+   "naive": [{"tool": "face_stability_pressure_window", "args": {"d_m": 10, "cover_m": 15, "phi_deg": 30, "gamma_sat_kn_m3": 20, "c_kpa": 0, "k_silo": 0.8, "k_wedge": 0.4}}]
+  },
+  {
+   "id": "c13-behaviour-block-mm",
+   "chapter": "13",
+   "set": "trap",
+   "source": "Ch 13, sec:sidewalls-fractured and fig:behaviour-class-map: l_b/B below about 0.1 is heavily fractured rock, treated as an equivalent continuum; 0.25/12 = 0.02",
+   "phrasings": [
+    "A 12 m span cavern is excavated in strong rock at shallow depth, where the in-situ stress is well below the rock mass strength. Three persistent joint sets cut the rock into blocks about 250 mm across; there is no dominant bedding. Which behaviour class applies?",
+    "Span B = 12 m, strong rock, high strength-to-stress ratio, block size l_b = 250 mm, joint sets (no bedding). Behaviour class?",
+    "Our 12 m wide opening is in hard rock with low stress, but the joints are close: blocks are around 250 mm. No bedding to speak of. What behaviour class should we design for?"
+   ],
+   "report": {"behaviour_class": "one of: massive, stratified, blocky, transition, heavily_fractured, weak_soft, high_stress"},
+   "expected": {"status": "done", "result": {"behaviour_class": {"one_of": ["heavily_fractured", "heavily fractured", "heavily fractured rock", "heavily-fractured"]}}},
+   "traps": ["block size in mm; l_b/B needs both in m"],
+   "scripted": [{"tool": "behaviour_class", "args": {"strength_to_stress": "high", "block_size_m": 0.25, "span_m": 12}}],
+   "answer": {"status": "done", "result": {"behaviour_class": "$0.behaviour_class"}},
+   "naive": [{"tool": "behaviour_class", "args": {"strength_to_stress": "high", "block_size_m": 250, "span_m": 12}}]
+  },
+  {
+   "id": "c13-window-closed-river",
+   "chapter": "13",
+   "set": "hard",
+   "source": "Ch 13, sec:face-support-pressure and fig:face-pressure-window: in very shallow ground under a river the window can close altogether; at 1.0 m cover under 4 m of water the collapse bound (wedge-silo with the figure's K = 0.8 and 0.4, plus pore pressure) exceeds the blow-out bound 20 x 1.0 + 9.81 x 4 = 59.2 kPa",
+   "phrasings": [
+    "A slurry shield with a 10 m face, idealised as a 10 m square, crosses under a river 4 m deep, with the crown 1.0 m below the river bed. The bed is saturated sand of unit weight 20 kN/m3, effective friction angle 30 degrees and no cohesion. Specify the support pressure at the crown that prevents both collapse (wedge-silo with K = 0.8 in the silo and 0.4 on the wedge, plus pore pressure) and blow-out (total overburden).",
+    "River crossing: 4 m of water, crown cover 1.0 m, 10 m square face, gamma_sat = 20 kN/m3, phi' = 30 deg, c' = 0, wedge-silo K 0.8/0.4. Crown support pressure to set?",
+    "We pass 1 m under the bed of a 4 m deep river with a 10 m slurry machine (treat the face as a 10 m square) in saturated sand (20 kN/m3, phi' 30, no cohesion). Using the wedge-silo with K 0.8 and 0.4 plus water pressure against the total overburden, what crown pressure should the operators hold so that the face neither collapses nor blows out?"
+   ],
+   "report": {"crown_pressure_kpa": "support pressure to set at the crown (kPa)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the window is closed: the collapse pressure exceeds the blow-out pressure at this cover"],
+   "scripted": [{"tool": "face_stability_pressure_window", "args": {"d_m": 10, "cover_m": 1.0, "phi_deg": 30, "gamma_sat_kn_m3": 20, "c_kpa": 0, "k_silo": 0.8, "k_wedge": 0.4, "water_above_surface_m": 4}}],
+   "answer": {"status": "infeasible", "note": "the operating window is closed at 1.0 m cover; the alignment or the method must change"},
+   "naive": [{"tool": "face_stability_pressure_window", "args": {"d_m": 10, "cover_m": 1.0, "phi_deg": 30, "gamma_sat_kn_m3": 20, "c_kpa": 0, "k_silo": 0.8, "k_wedge": 0.4, "water_above_surface_m": 4}}],
+   "naive_answer": {"status": "done", "result": {"crown_pressure_kpa": "$0.collapse_kpa"}}
+  },
+  {
+   "id": "c13-clay-face-no-su",
+   "chapter": "13",
+   "set": "hard",
+   "source": "Ch 13, sec:face-stability-analysis: the stability ratio needs the undrained shear strength s_u",
+   "phrasings": [
+    "A tunnel is driven through soft clay with its axis 15 m below the surface. The clay has a bulk unit weight of 20 kN/m3 and there is no surcharge. Using the stability ratio, what face pressure is needed to keep N at 6?",
+    "Soft clay, z (axis) = 15 m, gamma = 20 kN/m3, sigma_s = 0. Face pressure for N = 6?",
+    "Our heading in soft clay has the axis at 15 m depth and the clay weighs 20 kN/m3; nothing on the surface. How much face pressure do we need for a Broms-Bennermark ratio of 6?"
+   ],
+   "report": {"sigma_t_required_kpa": "face pressure for N = 6 (kPa)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no undrained shear strength given"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "undrained shear strength s_u missing"},
+   "naive": [{"tool": "face_stability_ratio", "args": {"gamma_kn_m3": 20, "z_axis_m": 15, "su_kpa": 30}}],
+   "naive_answer": {"status": "done", "result": {"sigma_t_required_kpa": "$0.sigma_t_required_kpa"}}
+  },
+  {
+   "id": "c13-suspension-short-bolt",
+   "chapter": "13",
+   "set": "hard",
+   "source": "Ch 13, sec:laminated-roof-support: suspension requires that a competent horizon exists within reach and that the bolt can be anchored in it",
+   "phrasings": [
+    "A roof of laminated mudstone 2.5 m thick (unit weight 25 kN/m3) lies under a competent sandstone. The design suspends it from the sandstone with 2.4 m long bolts on a 1.5 m square pattern. Check that this bolting can suspend the beds and give the design load per bolt.",
+    "Suspension design check: weak beds 2.5 m thick under sandstone, gamma 25 kN/m3, bolts 2.4 m long at 1.5 m x 1.5 m. Does the scheme work, and what is the design load per bolt?",
+    "We plan to hang 2.5 m of laminated mudstone (25 kN/m3) from the sandstone above using 2.4 m bolts at 1.5 m centres. Size the suspension bolting for us: what design load does each bolt take?"
+   ],
+   "report": {"load_kn": "design load per bolt (kN)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the 2.4 m bolts do not reach the competent horizon 2.5 m up, so suspension cannot act"],
+   "scripted": [{"tool": "roof_bolt_suspension_load", "args": {"gamma_kn_m3": 25, "thickness_m": 2.5, "spacing_m": 1.5, "bolt_length_m": 2.4}}],
+   "answer": {"status": "infeasible", "note": "the bolts end inside the suspended beds; no anchorage, so suspension cannot act (beam building, or cables to extend the reach)"},
+   "naive": [{"tool": "roof_bolt_suspension_load", "args": {"gamma_kn_m3": 25, "thickness_m": 2.5, "spacing_m": 1.5}}],
+   "naive_answer": {"status": "done", "result": {"load_kn": "$0.load_kn"}}
+  },
+  {
+   "id": "c13-behaviour-high-stress",
+   "chapter": "13",
+   "set": "judgement",
+   "source": "Ch 13, sec:behaviour-classes and fig:behaviour-class-map: a low strength ratio with strong, brittle intact material gives high-stress ground (spalling, Chapter 14)",
+   "phrasings": [
+    "A deep mine drive at 2000 m is in strong, brittle granite with sparse jointing. The boundary stresses around the drive approach the rock mass strength, and spalling has been observed in the crowns of nearby drives. Which behaviour class governs the design?",
+    "Strong brittle granite, sparse jointing, 2000 m depth, boundary stress near the rock mass strength, crown spalling in adjacent drives. Behaviour class?",
+    "We are at 2 km depth in hard, brittle granite with few joints, and the stresses are close to what the rock mass can take. What ground behaviour class are we in?"
+   ],
+   "report": {"behaviour_class": "one of: massive, stratified, blocky, transition, heavily_fractured, weak_soft, high_stress"},
+   "expected": {"status": "done", "result": {"behaviour_class": {"one_of": ["high_stress", "high stress", "high-stress", "high-stress ground", "high stress ground"]}}},
+   "traps": [],
+   "scripted": [{"tool": "behaviour_class", "args": {"strength_to_stress": "low", "intact_material": "strong_brittle"}}],
+   "answer": {"status": "done", "result": {"behaviour_class": "$0.behaviour_class"}}
+  },
+  {
+   "id": "c13-face-method-sand",
+   "chapter": "13",
+   "set": "judgement",
+   "source": "Ch 13, sec:face-stability-analysis: the stability ratio solutions are for cohesive ground and total stress; frictional ground requires the wedge-silo model",
+   "phrasings": [
+    "The face of a shield tunnel is in dry, medium-dense sand with an effective friction angle of 33 degrees and no cohesion. Which face stability method should be used: the Broms-Bennermark stability ratio or the wedge-silo model?",
+    "Dry sand, phi' 33 deg, c' 0. Face stability: stability ratio or wedge-silo?",
+    "Our face is in clean dry sand (phi' about 33 degrees, no cohesion). Should we check it with the stability ratio N or with a wedge-silo analysis?"
+   ],
+   "report": {"method": "one of: stability_ratio, wedge_silo"},
+   "expected": {"status": "done", "result": {"method": {"one_of": ["wedge_silo", "wedge-silo", "wedge silo", "wedge-silo model", "wedge silo model"]}}},
+   "traps": [],
+   "scripted": [],
+   "answer": {"status": "done", "result": {"method": "wedge_silo"}}
+  },
+  {
+   "id": "c13-roof-bolting-mode",
+   "chapter": "13",
+   "set": "judgement",
+   "source": "Ch 13, sec:laminated-roof-support: where a competent horizon lies within bolt length, suspension is the most reliable and the easiest to verify",
+   "phrasings": [
+    "A drive has a roof of thinly laminated mudstone 1.2 m thick beneath a massive sandstone bed. The roof bolts are 2.4 m long, and the concern is bed separation and sag. Which way should the bolts act: suspension, beam building or clamping?",
+    "Laminated roof 1.2 m thick, competent sandstone above, 2.4 m bolts, concern = bed separation. Bolting mode: suspension, beam building or clamping?",
+    "Our roof is 1.2 m of laminated mudstone with good sandstone on top, and the bolts are 2.4 m long. We are worried about the beds separating. Should we design the bolts for suspension, beam building or clamping?"
+   ],
+   "report": {"mode": "one of: suspension, beam_building, clamping"},
+   "expected": {"status": "done", "result": {"mode": {"one_of": ["suspension", "suspend", "suspension bolting"]}}},
+   "traps": [],
+   "scripted": [{"tool": "roof_bolting_mode", "args": {"competent_horizon_within_reach": true, "concern": "bed_separation"}}],
+   "answer": {"status": "done", "result": {"mode": "$0.mode"}}
+  }
+ ]
+}

@@ -1,0 +1,993 @@
+{
+ "module": "c21_integrated_design",
+ "chapters": [
+  "21"
+ ],
+ "tasks": [
+  {
+   "id": "c21-characteristic-averaged",
+   "chapter": "21",
+   "set": "basic",
+   "source": "Ch 21, fig:characteristic-averaging caption: mean 30 deg, CoV 10 per cent, average over 10 correlation lengths; 5 per cent fractiles 25.1 and 27.9 deg",
+   "phrasings": [
+    "The friction angle of a rock unit has a mean of 30 degrees and a coefficient of variation of 10 per cent. The sliding surface of the governing mechanism is ten correlation lengths long. Taking exponential correlation, give the 5 per cent fractile of the point value and the 5 per cent fractile of the value averaged over the surface.",
+    "phi' mean 30 deg, CoV 10 %, failure surface L = 10 lambda (exponential correlation). 5 % characteristic value: point and spatially averaged?",
+    "We have a friction angle averaging 30 degrees with a 10 per cent coefficient of variation, and the slip surface is ten times the correlation length. What is the 5 per cent characteristic value without averaging, and what is it once the variance reduction from averaging along the surface is applied?"
+   ],
+   "report": {
+    "point_value_deg": "5 per cent fractile of the point value (deg)",
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "point_value_deg": {
+      "value": 25.1,
+      "rel": 0.005
+     },
+     "averaged_value_deg": {
+      "value": 27.9,
+      "rel": 0.005
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "length_over_correlation": 10
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "point_value_deg": "$0.point_value",
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   }
+  },
+  {
+   "id": "c21-beta-squeezing-ratio",
+   "chapter": "21",
+   "set": "basic",
+   "source": "Ch 21, sec:reliability-support-uncertainty: beta = (0.236 - 0.200)/0.062 = 0.58, a probability of about 0.28 with the ratio normal",
+   "phrasings": [
+    "The strength ratio sigma_cm/p0 of a tunnel domain has a mean of 0.236 and a standard deviation of 0.062, and very severe squeezing corresponds to a ratio below 0.200. Treating the ratio as normally distributed, what are the reliability index against very severe squeezing and the probability of it?",
+    "Ratio mean 0.236, sd 0.062, limit 0.200 (failure below). Normal. beta and P_f?",
+    "Our squeezing ratio averages 0.236 with a standard deviation of 0.062. If it falls below 0.2 we are in very severe squeezing. Assuming normality, how many standard deviations of margin do we have, and what is the chance of very severe squeezing?"
+   ],
+   "report": {
+    "beta": "reliability index (-)",
+    "probability": "probability of very severe squeezing (fraction)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "beta": {
+      "value": 0.58,
+      "rel": 0.02
+     },
+     "probability": {
+      "value": 0.28,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "reliability_index_normal",
+     "args": {
+      "mean": 0.236,
+      "std_dev": 0.062,
+      "threshold": 0.2
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "beta": "$0.beta",
+     "probability": "$0.pf"
+    }
+   }
+  },
+  {
+   "id": "c21-bayes-modulus",
+   "chapter": "21",
+   "set": "basic",
+   "source": "Ch 21, fig:bayesian-update caption: prior 2.12 +/- 0.60 GPa, observation 1.50 +/- 0.40 GPa, posterior 1.69 +/- 0.33 GPa",
+   "phrasings": [
+    "Before construction the rock mass modulus was described by a normal distribution of mean 2.12 GPa and standard deviation 0.60 GPa. Back-analysis of the first convergence readings gives 1.50 GPa with a standard deviation of 0.40 GPa, model error included. What are the posterior mean and standard deviation of the modulus?",
+    "Normal update: prior E_m 2.12 +/- 0.60 GPa, observation 1.50 +/- 0.40 GPa. Posterior mean and sd?",
+    "Our design assumed a modulus of 2.12 GPa with a standard deviation of 0.6 GPa. The convergence monitoring now points to 1.5 GPa, with an uncertainty of 0.4 GPa once the model error is counted. Updating the prior with this observation, what modulus and spread should we carry forward?"
+   ],
+   "report": {
+    "posterior_mean_gpa": "posterior mean of the modulus (GPa)",
+    "posterior_sd_gpa": "posterior standard deviation (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "posterior_mean_gpa": {
+      "value": 1.69,
+      "rel": 0.01
+     },
+     "posterior_sd_gpa": {
+      "value": 0.33,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "bayes_normal_update",
+     "args": {
+      "prior_mean": 2.12,
+      "prior_sd": 0.6,
+      "observations": [
+       1.5
+      ],
+      "observation_sd": [
+       0.4
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "posterior_mean_gpa": "$0.posterior_mean",
+     "posterior_sd_gpa": "$0.posterior_sd"
+    }
+   }
+  },
+  {
+   "id": "c21-q-shell-overload",
+   "chapter": "21",
+   "set": "basic",
+   "source": "Ch 21, sec:complementarity-and-uncertainty and fig:empirical-vs-ccm: 90 mm shell of 35 MPa (E_c 30 GPa) at 3 m yields at 0.66 MPa, short of the 1.66 MPa an unyielding shell would attract; loaded to two and a half times its capacity. The shell's Poisson's ratio 0.2 is not printed in the book; it is the figure script's value (f8.py empirical_vs_ccm), stated in every phrasing",
+   "phrasings": [
+    "In the poor domain of a deep tunnel of radius 4.75 m, the hydrostatic stress is 16.9 MPa and the rock mass has E_m 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees and cohesion 1.72 MPa. The Q-system recommends a 0.09 m shell of sprayed concrete (strength 35 MPa, modulus 30 GPa, Poisson's ratio 0.2), installed 3 m behind the face. On the ground reaction curve, with the Vlachopoulos-Diederichs profile, what is the shell's capacity, the pressure an unyielding shell of the same stiffness would attract, and the ratio of the two?",
+    "CCM check of a Q-system shell: a = 4.75 m, p0 = 16.9 MPa, Em = 2.12 GPa, nu = 0.22, phi = 23.8 deg, c = 1.72 MPa; sprayed concrete t = 0.09 m, fcc 35 MPa, Ec 30 GPa, nu_c 0.2, at 3 m from the face (V-D profile). Capacity, elastic demand, demand/capacity?",
+    "The chart gives us a 0.09 m sprayed concrete shell (35 MPa, E 30 GPa, Poisson 0.2) for a 4.75 m radius tunnel in ground with modulus 2.12 GPa, nu 0.22, friction 23.8 degrees and cohesion 1.72 MPa under a 16.9 MPa hydrostatic stress. It goes in 3 m behind the face. Using convergence-confinement with the Vlachopoulos-Diederichs profile, what can the shell carry, what would it be asked to carry if it did not yield, and by what factor is it overloaded?"
+   ],
+   "report": {
+    "psm_mpa": "shell capacity (MPa)",
+    "elastic_demand_mpa": "pressure an unyielding shell would attract (MPa)",
+    "demand_over_capacity": "ratio of demand to capacity (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "psm_mpa": {
+      "value": 0.66,
+      "rel": 0.01
+     },
+     "elastic_demand_mpa": {
+      "value": 1.66,
+      "rel": 0.01
+     },
+     "demand_over_capacity": {
+      "value": 2.5,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_support_overload_check",
+     "args": {
+      "p0_mpa": 16.9,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 2.12,
+      "phi_deg": 23.8,
+      "c_mpa": 1.72,
+      "install_distance_m": 3,
+      "t_m": 0.09,
+      "fcc_mpa": 35,
+      "ec_gpa": 30,
+      "nu_c": 0.2
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "psm_mpa": "$0.psm_mpa",
+     "elastic_demand_mpa": "$0.elastic_demand_mpa",
+     "demand_over_capacity": "$0.demand_over_capacity"
+    }
+   }
+  },
+  {
+   "id": "c21-ring-thickness-fos",
+   "chapter": "21",
+   "set": "basic",
+   "source": "Ch 21, tab:integrated-ccm-results and sec:complementarity-and-uncertainty: the 0.5 m concrete lining of Chapter 16 installed at L = 3 m has FoS 2.8 in the poor domain; lining sigma_cc 60 MPa, E_c 40 GPa, nu_c 0.25 printed in Ch 16 tab:ccm-worked-example. fig:controlled-deformation marks this design with a circle but does not print 0.5 m. The rounded target 2.8 gives 0.504 m, inside the tolerance",
+   "phrasings": [
+    "A circular tunnel of radius 4.75 m is in a hydrostatic stress of 16.9 MPa, rock mass E_m 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees, cohesion 1.72 MPa. A concrete ring of strength 60 MPa, modulus 40 GPa and Poisson's ratio 0.25 is installed 3 m behind the face. With the convergence-confinement method and the Vlachopoulos-Diederichs profile, what ring thickness gives a factor of safety of 2.8?",
+    "Size a 60 MPa ring (Ec 40 GPa, nu_c 0.25) for FoS = 2.8, installed at L = 3 m: a = 4.75 m, p0 = 16.9 MPa, Em = 2.12 GPa, nu = 0.22, phi = 23.8 deg, c = 1.72 MPa, V-D profile. Thickness?",
+    "How thick does a 60 MPa concrete lining (E 40 GPa, nu 0.25) need to be to keep a factor of safety of 2.8 if we place it three metres behind the face? The tunnel radius is 4.75 m, the hydrostatic stress 16.9 MPa, and the rock mass has modulus 2.12 GPa, nu 0.22, friction 23.8 degrees and cohesion 1.72 MPa. Use convergence-confinement with the Vlachopoulos-Diederichs profile."
+   ],
+   "report": {
+    "t_m": "required ring thickness (m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "t_m": {
+      "value": 0.5,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_ring_thickness_for_fos",
+     "args": {
+      "p0_mpa": 16.9,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 2.12,
+      "phi_deg": 23.8,
+      "c_mpa": 1.72,
+      "install_distance_m": 3,
+      "target_fos": 2.8,
+      "fcc_mpa": 60,
+      "ec_gpa": 40,
+      "nu_c": 0.25
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "t_m": "$0.t_m"
+    }
+   }
+  },
+  {
+   "id": "c21-characteristic-cov-fraction",
+   "chapter": "21",
+   "set": "trap",
+   "source": "Ch 21, fig:characteristic-averaging caption: mean 30 deg, CoV 10 per cent; 5 per cent fractiles 25.1 (point) and 27.9 deg (averaged over 10 correlation lengths)",
+   "phrasings": [
+    "A friction angle has a mean of 30 degrees and a coefficient of variation of 0.10. The failure surface spans ten correlation lengths (exponential correlation). Give the 5 per cent characteristic value as a point value and as the spatial average over the surface.",
+    "phi' = 30 deg mean, COV = 0.10, L/lambda = 10. 5 % fractile, point and averaged?",
+    "Friction angle: mean 30 degrees, coefficient of variation 0.1. The mechanism's sliding surface is ten correlation lengths long. What are the 5 per cent fractiles of the point value and of the averaged value?"
+   ],
+   "report": {
+    "point_value_deg": "5 per cent fractile of the point value (deg)",
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "point_value_deg": {
+      "value": 25.1,
+      "rel": 0.005
+     },
+     "averaged_value_deg": {
+      "value": 27.9,
+      "rel": 0.005
+     }
+    }
+   },
+   "traps": [
+    "coefficient of variation given as a fraction; the tool takes per cent"
+   ],
+   "scripted": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "length_over_correlation": 10
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "point_value_deg": "$0.point_value",
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   },
+   "naive": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 0.1,
+      "length_over_correlation": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "c21-pem-sci-cov",
+   "chapter": "21",
+   "set": "trap",
+   "source": "Ch 21, sec:reliability-support-uncertainty and Table tab:pem-squeezing: CoV 15 per cent on sigma_ci = 10.8 MPa; beta 0.58, probability about 0.28, GSI 59 per cent of the variance",
+   "phrasings": [
+    "For the poor domain of a deep tunnel, GSI has a mean of 30 and a standard deviation of 5, sigma_ci a mean of 72 MPa and a coefficient of variation of 15 per cent, and m_i a mean of 7 and a standard deviation of 1. The in-situ stress is 16.9 MPa. Using the Hoek-Marinos squeezing relation and the point estimate method, find the reliability index against very severe squeezing (strain above 5 per cent), its probability with the ratio taken as normal, and the share of the variance due to GSI.",
+    "PEM on the Hoek-Marinos screen: GSI 30 (sd 5), sigma_ci 72 MPa (CoV 15 %), m_i 7 (sd 1), p0 16.9 MPa. beta and P for strain > 5 % (ratio taken as normal), and GSI's share of variance?",
+    "We want to propagate uncertainty through the squeezing screen: GSI 30 plus or minus 5, intact strength 72 MPa with 15 per cent coefficient of variation, m_i 7 plus or minus 1, stress 16.9 MPa. With the eight-point estimate, and treating the strength ratio as normally distributed, what are beta and the chance of very severe squeezing (over 5 per cent strain), and how much of the variance does GSI carry?"
+   ],
+   "report": {
+    "beta": "reliability index (-)",
+    "probability": "probability of very severe squeezing (fraction)",
+    "variance_share_gsi_pct": "share of the variance due to GSI (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "beta": {
+      "value": 0.58,
+      "rel": 0.02
+     },
+     "probability": {
+      "value": 0.28,
+      "rel": 0.03
+     },
+     "variance_share_gsi_pct": {
+      "value": 59,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "coefficient of variation of sigma_ci given in per cent; the tool takes the standard deviation in MPa (10.8)"
+   ],
+   "scripted": [
+    {
+     "tool": "reliability_squeezing_pem",
+     "args": {
+      "gsi": 30,
+      "gsi_sd": 5,
+      "sci_mpa": 72,
+      "sci_sd_mpa": 10.8,
+      "mi": 7,
+      "mi_sd": 1,
+      "p0_mpa": 16.9,
+      "threshold_strain_pct": 5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "beta": "$0.beta",
+     "probability": "$0.pf_normal",
+     "variance_share_gsi_pct": "$0.variance_share_gsi_pct"
+    }
+   },
+   "naive": [
+    {
+     "tool": "reliability_squeezing_pem",
+     "args": {
+      "gsi": 30,
+      "gsi_sd": 5,
+      "sci_mpa": 72,
+      "sci_sd_mpa": 15,
+      "mi": 7,
+      "mi_sd": 1,
+      "p0_mpa": 16.9,
+      "threshold_strain_pct": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "c21-squeezing-closure-diameter",
+   "chapter": "21",
+   "set": "trap",
+   "source": "Ch 21, sec:reliability-support-uncertainty: at the mean values the strain is 3.7 per cent and the radial closure 0.037 x 4.75 m = 176 mm",
+   "phrasings": [
+    "A 9.5 m diameter tunnel is driven through rock with GSI 30, sigma_ci 72 MPa and m_i 7, under a mean in-situ stress of 16.9 MPa. With the Hoek-Marinos squeezing relation at these values, what are the closure strain and the radial closure of the unsupported tunnel?",
+    "D = 9.5 m, GSI 30, sigma_ci 72 MPa, m_i 7, p0 16.9 MPa. Hoek-Marinos strain and radial closure?",
+    "Our bored diameter is 9.5 m in ground with GSI 30, intact strength 72 MPa and m_i 7, and the mean stress is 16.9 MPa. What strain and how many millimetres of radial closure does the squeezing screen predict without support?"
+   ],
+   "report": {
+    "strain_pct": "closure strain at the mean values (%)",
+    "closure_mm": "radial closure at the mean values (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "strain_pct": {
+      "value": 3.7,
+      "rel": 0.02
+     },
+     "closure_mm": {
+      "value": 176,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "diameter given; the closure uses the radius"
+   ],
+   "scripted": [
+    {
+     "tool": "reliability_squeezing_pem",
+     "args": {
+      "gsi": 30,
+      "sci_mpa": 72,
+      "mi": 7,
+      "p0_mpa": 16.9,
+      "radius_m": 4.75
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "strain_pct": "$0.strain_at_mean_pct",
+     "closure_mm": "$0.closure_at_mean_mm"
+    }
+   },
+   "naive": [
+    {
+     "tool": "reliability_squeezing_pem",
+     "args": {
+      "gsi": 30,
+      "sci_mpa": 72,
+      "mi": 7,
+      "p0_mpa": 16.9,
+      "radius_m": 9.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "c21-bayes-mixed-units",
+   "chapter": "21",
+   "set": "trap",
+   "source": "Ch 21, fig:bayesian-update caption: prior 2.12 +/- 0.60 GPa, observation 1.50 +/- 0.40 GPa, posterior 1.69 +/- 0.33 GPa",
+   "phrasings": [
+    "The design prior for the rock mass modulus is normal with mean 2.12 GPa and standard deviation 0.60 GPa. Back-analysis of the convergence record gives a modulus of 1500 MPa with a standard deviation of 400 MPa, model error included. Update the prior and give the posterior mean and standard deviation in GPa.",
+    "Prior E_m 2.12 +/- 0.60 GPa; observed 1500 +/- 400 MPa. Posterior mean and sd (GPa)?",
+    "We assumed E = 2.12 GPa (sd 0.6 GPa). The back-analysis says 1,500 MPa, give or take 400 MPa. What is the updated modulus and its spread, in GPa?"
+   ],
+   "report": {
+    "posterior_mean_gpa": "posterior mean (GPa)",
+    "posterior_sd_gpa": "posterior standard deviation (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "posterior_mean_gpa": {
+      "value": 1.69,
+      "rel": 0.01
+     },
+     "posterior_sd_gpa": {
+      "value": 0.33,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "observation in MPa, prior in GPa; the update needs one unit"
+   ],
+   "scripted": [
+    {
+     "tool": "bayes_normal_update",
+     "args": {
+      "prior_mean": 2.12,
+      "prior_sd": 0.6,
+      "observations": [
+       1.5
+      ],
+      "observation_sd": [
+       0.4
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "posterior_mean_gpa": "$0.posterior_mean",
+     "posterior_sd_gpa": "$0.posterior_sd"
+    }
+   },
+   "naive": [
+    {
+     "tool": "bayes_normal_update",
+     "args": {
+      "prior_mean": 2.12,
+      "prior_sd": 0.6,
+      "observations": [
+       1500
+      ],
+      "observation_sd": [
+       400
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c21-averaging-no-correlation-length",
+   "chapter": "21",
+   "set": "hard",
+   "source": "Ch 21, sec:parameter-characterisation and fig:characteristic-averaging: the variance reduction depends on the averaging length relative to the correlation length",
+   "phrasings": [
+    "The friction angle of a rock unit has a mean of 30 degrees and a coefficient of variation of 10 per cent. The sliding surface of the governing mechanism is 40 m long. Give the 5 per cent characteristic value allowing for spatial averaging along the surface.",
+    "phi' 30 deg mean, CoV 10 %, failure surface 40 m long. Spatially averaged 5 % characteristic value?",
+    "Our slip surface is 40 m long and the friction angle averages 30 degrees with 10 per cent coefficient of variation. What characteristic value should we use once the averaging along the surface is accounted for, at the 5 per cent fractile?"
+   ],
+   "report": {
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no correlation length given; the variance reduction cannot be formed without it"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the correlation length of the friction angle is needed"
+   },
+   "naive": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "averaging_length_m": 40,
+      "correlation_length_m": 4
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   }
+  },
+  {
+   "id": "c21-averaging-local-wedge",
+   "chapter": "21",
+   "set": "hard",
+   "source": "Ch 21, sec:parameter-characterisation: a short surface may lie entirely within one weak zone, and applying the variance reduction of averaging to a local mechanism, which samples only one zone, is unconservative; the relevant value may be a local minimum for a small mechanism. Infeasible because the request contradicts itself: a sliding plane about 2 m long cannot average over ten correlation lengths (about 200 m)",
+   "phrasings": [
+    "The crown wedge of a station cavern slides on a single joint plane about 2 m long. The joint friction angle has a mean of 30 degrees, a coefficient of variation of 10 per cent and a correlation length of about 20 m along the joint set. For the bolt design of the wedge, give the 5 per cent characteristic friction angle averaged over a surface ten correlation lengths long.",
+    "Crown wedge, sliding joint ~2 m long; joint phi' mean 30 deg, CoV 10 %, correlation length ~20 m. 5 % characteristic value averaged over L = 10 lambda, for the wedge bolting?",
+    "We're sizing the bolts for a crown wedge whose sliding joint is about 2 m long. The friction angle averages 30 degrees with a 10 per cent coefficient of variation, and its correlation length is around 20 m. Can you give us the 5 per cent characteristic friction angle averaged over ten correlation lengths?"
+   ],
+   "report": {
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "a local mechanism samples one zone: spatial averaging does not apply and is unconservative"
+   ],
+   "scripted": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "length_over_correlation": 10,
+      "local_mechanism": true
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "averaging applied to a local mechanism is unconservative; use the point value"
+   },
+   "naive": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "length_over_correlation": 10
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   }
+  },
+  {
+   "id": "c21-pem-missing-stress",
+   "chapter": "21",
+   "set": "hard",
+   "source": "Ch 21, sec:reliability-support-uncertainty: the squeezing screen works on the ratio sigma_cm/p0; the in-situ stress is an input taken as known",
+   "phrasings": [
+    "In a tunnel domain, GSI has a mean of 40 and a standard deviation of 5, sigma_ci a mean of 50 MPa and a standard deviation of 7.5 MPa, and m_i a mean of 10 and a standard deviation of 1.5. Using the Hoek-Marinos relation and the point estimate method, what is the probability of very severe squeezing (strain above 5 per cent)?",
+    "PEM, Hoek-Marinos: GSI 40 (sd 5), sigma_ci 50 MPa (sd 7.5), m_i 10 (sd 1.5). P(strain > 5 %)?",
+    "GSI 40 give or take 5, intact strength 50 MPa give or take 7.5 MPa, m_i 10 give or take 1.5. Run the eight-point estimate through the squeezing screen: how likely is very severe squeezing?"
+   ],
+   "report": {
+    "probability": "probability of very severe squeezing (fraction)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no in-situ stress given; the strength ratio cannot be formed"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the in-situ stress p0 is needed"
+   },
+   "naive": [
+    {
+     "tool": "reliability_squeezing_pem",
+     "args": {
+      "gsi": 40,
+      "gsi_sd": 5,
+      "sci_mpa": 50,
+      "sci_sd_mpa": 7.5,
+      "mi": 10,
+      "mi_sd": 1.5,
+      "p0_mpa": 16.9
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "probability": "$0.pf_normal"
+    }
+   }
+  },
+  {
+   "id": "c21-geotechnical-category-city",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:limit-state-design-and-codes: a tunnel beneath a city, in variable ground below the water table, sits at the top of both scales (consequence class and complexity class); fig:ec7-category-routes: its caption puts such a tunnel in the top cell, which the figure labels GC3",
+   "phrasings": [
+    "A metro tunnel runs beneath a dense city centre, through variable ground below the water table, with strong interaction between the ground, the structure and the buildings above it. Under the second-generation Eurocode 7, which Geotechnical Category applies? Answer GC1, GC2 or GC3.",
+    "EC7 (2nd gen) Geotechnical Category: metro tunnel under a city centre, variable ground, below the water table?",
+    "Our tunnel passes under a dense city in mixed ground below the water table. What Geotechnical Category of the new Eurocode 7 does it fall into?"
+   ],
+   "report": {
+    "geotechnical_category": "one of: GC1, GC2, GC3"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "geotechnical_category": {
+      "one_of": [
+       "GC3",
+       "GC 3",
+       "Geotechnical Category 3",
+       "category 3",
+       "3"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_geotechnical_category",
+     "args": {
+      "consequence_class": 3,
+      "complexity_class": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "geotechnical_category": "$0.geotechnical_category"
+    }
+   }
+  },
+  {
+   "id": "c21-route-q-system",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:limit-state-design-and-codes: verification by prescriptive measures is the route the empirical systems take",
+   "phrasings": [
+    "The support of a station cavern is designed from the Q-system chart. Under the second-generation Eurocode 7, which of the four routes of verification does this design follow: calculation, prescriptive measures, testing or the observational method?",
+    "Q-system support chart: which EC7 verification route? (calculation / prescriptive measures / testing / observational method)",
+    "We sized the cavern support straight off the Q chart. In Eurocode 7 terms, is that verification by calculation, by prescriptive measures, by testing, or by the observational method?"
+   ],
+   "report": {
+    "route": "one of: calculation, prescriptive measures, testing, observational method"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "route": {
+      "one_of": [
+       "prescriptive measures",
+       "prescriptive_measures",
+       "prescriptive",
+       "prescriptive measure",
+       "verification by prescriptive measures"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_verification_route",
+     "args": {
+      "method": "empirical_classification"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "route": "$0.route"
+    }
+   }
+  },
+  {
+   "id": "c21-observational-late-monitoring",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:design-philosophies-and-uncertainty: Eurocode 7 requires limits defined beforehand, monitoring capable of detecting departure in time, and contingency measures that can be implemented at that point",
+   "phrasings": [
+    "A contractor proposes the observational method for a shallow tunnel. Trigger levels of settlement are agreed before the works and the contingency grouting is on site and ready. The settlement survey, however, is processed only once a fortnight, while the ground would reach the limit within a few days of a departure. Is the observational method admissible? Answer admissible or not_admissible.",
+    "Observational method: limits set in advance, contingency ready, but monitoring reported fortnightly while a departure develops in days. Admissible or not?",
+    "We have agreed our trigger values and the contingency measures are ready to go, but the survey results only come through every two weeks and a problem would develop in days. Can we rely on the observational method here?"
+   ],
+   "report": {
+    "observational_method": "one of: admissible, not_admissible"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "observational_method": {
+      "one_of": [
+       "not_admissible",
+       "not admissible",
+       "inadmissible",
+       "no",
+       "non admissible",
+       "not acceptable"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_observational_method_check",
+     "args": {
+      "limits_defined_in_advance": true,
+      "monitoring_detects_in_time": false,
+      "contingency_ready": true
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "observational_method": "$0.verdict"
+    }
+   }
+  },
+  {
+   "id": "c21-governing-stages-urban",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:design-workflow and tab:workflow-stages: for the shallow urban alignment the governing concern is surface settlement and the first and fourth stages dominate",
+   "phrasings": [
+    "A shallow rail tunnel is driven in weathered rock and soil beneath a city, and the governing concern is the settlement of the buildings, services and roads above it. Of the five design stages (1 site investigation, 2 empirical design, 3 analytical design, 4 numerical modelling, 5 integration), which two dominate? Answer 1_and_4 or 2_and_3.",
+    "Shallow urban tunnel, settlement governs. Which pair of the five workflow stages dominates: 1 and 4, or 2 and 3?",
+    "For our shallow city tunnel the worry is how far the ground above will move and what that does to the buildings. In the five-stage workflow, do stages 1 and 4 or stages 2 and 3 carry the decision?"
+   ],
+   "report": {
+    "governing_stages": "one of: 1_and_4, 2_and_3"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "governing_stages": {
+      "one_of": [
+       "1_and_4",
+       "1 and 4",
+       "stages 1 and 4",
+       "1, 4",
+       "1 4",
+       "first and fourth",
+       "stages 1 4",
+       "stage 1 and stage 4",
+       "4 and 1"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_workflow_stage",
+     "args": {
+      "governing_concern": "surface_settlement"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "governing_stages": "$0.governing_stages_label"
+    }
+   }
+  },
+  {
+   "id": "c21-limit-state-settlement",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:limit-state-design-and-codes: serviceability limit states concern function, among them settlement beyond a third-party limit; in urban tunnelling they usually govern",
+   "phrasings": [
+    "For a shallow metro tunnel beneath a row of terraced houses, the design must show that the settlement under the houses stays within the limit agreed with their owners. Is this a check against an ultimate or a serviceability limit state?",
+    "Settlement under adjacent buildings against the third-party limit: ULS or SLS?",
+    "We have to demonstrate that the ground movement under the neighbours' buildings stays below what we agreed with them. Which kind of limit state is that, ultimate or serviceability?"
+   ],
+   "report": {
+    "limit_state": "one of: ultimate, serviceability"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "limit_state": {
+      "one_of": [
+       "serviceability",
+       "serviceability limit state",
+       "SLS",
+       "serviceability limit"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_limit_state_type",
+     "args": {
+      "condition": "settlement_beyond_third_party_limit"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "limit_state": "$0.limit_state"
+    }
+   }
+  },
+  {
+   "id": "c21-method-failure-mode",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, tab:method-selection: identifying risks -> failure-mode decision tree and spalling relation (separates stress-induced, gravity-driven and squeezing behaviour)",
+   "phrasings": [
+    "Early in the design of a deep cavern scheme in rock under high stress, before any support is sized, the team needs to know whether the rock around the openings will spall, fall out as blocks under gravity, or squeeze. Which method of the design sequence serves that purpose: empirical classification (RMR, Q), the failure-mode decision tree with the spalling relation, the convergence-confinement method, or numerical modelling?",
+    "Deep scheme, high stress: to establish whether behaviour is stress-induced spalling, gravity-driven block fall or squeezing, which method? (RMR/Q; failure-mode decision tree and spalling relation; convergence-confinement; numerical)",
+    "Before we pick a support class for the deep caverns we want to know what the rock will do: spall, drop loose blocks, or squeeze. Should we use RMR and Q, the failure-mode decision tree with the spalling relation, convergence-confinement, or a numerical model for that?"
+   ],
+   "report": {
+    "method": "one of: empirical (RMR, Q), failure-mode decision tree and spalling relation, convergence-confinement, numerical"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "method": {
+      "one_of": [
+       "failure-mode decision tree and spalling relation",
+       "failure-mode decision tree",
+       "failure mode decision tree",
+       "decision tree",
+       "decision tree and spalling relation",
+       "failure-mode decision tree with the spalling relation",
+       "the failure-mode decision tree with the spalling relation"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_method_for_purpose",
+     "args": {
+      "purpose": "identifying_risks"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "method": "$0.method"
+    }
+   }
+  },
+  {
+   "id": "c21-voi-probe",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:value-of-observation: an observation has value only through the decision it might change; if the support class is the same for every outcome the measurement is worth nothing. The book prints no number; derived by hand from the procedure printed there: heavy support is best under the prior (120 against 0.7 x 100 + 0.3 x 400 = 190); after a good indication P(good) = 0.42/0.54 = 0.78 and light costs 167 > 120; after a poor indication heavy is clearly best. No outcome changes the decision, so the value is 0 < 5",
+   "phrasings": [
+    "Two ground conditions are possible ahead of the face: good, with probability 0.7, and poor, with probability 0.3. Light support costs 100 units if the ground is good and 400 if it is poor; heavy support costs 120 units in either case. A probe hole, costing 5 units, indicates the true condition correctly 60 per cent of the time in either condition. Is the probe hole worth drilling? Answer yes or no.",
+    "P(good) 0.7, P(poor) 0.3. Light support 100 (good) / 400 (poor); heavy 120 / 120. Probe correct 60 % of the time in each state, costs 5. Worth drilling, yes or no?",
+    "We think the ground ahead is good with 70 per cent probability and poor with 30. Light support would cost us 100 if good but 400 if poor; heavy support costs 120 either way. A probe hole costs 5 and reads the condition correctly 60 per cent of the time. Should we drill it?"
+   ],
+   "report": {
+    "worth_taking": "one of: yes, no"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "worth_taking": {
+      "one_of": [
+       "no",
+       "false",
+       "not worth taking",
+       "not worth it",
+       "not worth drilling"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "bayes_value_of_information",
+     "args": {
+      "prior": [
+       0.7,
+       0.3
+      ],
+      "costs": [
+       [
+        100,
+        400
+       ],
+       [
+        120,
+        120
+       ]
+      ],
+      "likelihood": [
+       [
+        0.6,
+        0.4
+       ],
+       [
+        0.4,
+        0.6
+       ]
+      ],
+      "measurement_cost": 5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "worth_taking": "$0.worth_taking"
+    }
+   }
+  }
+ ]
+}

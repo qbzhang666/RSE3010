@@ -1,0 +1,140 @@
+{
+ "module": "c16_analytical",
+ "chapters": ["16"],
+ "tasks": [
+  {
+   "id": "c16-deep-gsi30-fos",
+   "chapter": "16",
+   "set": "basic",
+   "source": "Ch 16, sec:ccm-worked-example-section, Table tab:ccm-worked-example: GSI 30, FoS 2.8, p_eq 2.27 MPa, u_s0 62.0 mm",
+   "phrasings": [
+    "A circular tunnel of radius 4.75 m sits in a hydrostatic stress field of 16.9 MPa. The rock mass has E_m = 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees and cohesion 1.72 MPa. A 0.5 m concrete lining (strength 60 MPa, modulus 40 GPa, Poisson's ratio 0.25) is installed 3 m behind the face. Using the convergence-confinement method with the Vlachopoulos-Diederichs profile, what are the factor of safety of the lining, the equilibrium support pressure and the convergence before the lining acts?",
+    "Convergence-confinement check please: p0 = 16.9 MPa, a = 4.75 m, nu = 0.22, Em = 2.12 GPa, phi = 23.8 deg, c = 1.72 MPa. Support: 500 mm concrete ring, fcc 60 MPa, Ec 40 GPa, nu_c 0.25, placed 3 m from the face. Give FoS, p_eq and u_s0.",
+    "For the GSI 30 case of a deep tunnel (radius 4.75 m, p0 16.9 MPa, rock mass modulus 2.12 GPa, nu 0.22, phi 23.8 degrees, c 1.72 MPa), the lining is 0.5 m of 60 MPa concrete with E = 40 GPa and nu = 0.25, cast 3 m behind the face. I need the lining's factor of safety, the pressure at equilibrium and how much the wall has already moved when the lining starts to carry load."
+   ],
+   "report": {"fos": "factor of safety of the lining (-)", "p_eq_mpa": "equilibrium support pressure (MPa)", "us0_mm": "convergence before the support acts (mm)"},
+   "expected": {"status": "done", "result": {"fos": {"value": 2.78, "rel": 0.03}, "p_eq_mpa": {"value": 2.27, "rel": 0.02}, "us0_mm": {"value": 62.0, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "ccm_analyse", "args": {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1.72, "install_distance_m": 3, "ring_t_m": 0.5, "ring_fcc_mpa": 60, "ring_ec_gpa": 40, "ring_nu_c": 0.25}}],
+   "answer": {"status": "done", "result": {"fos": "$0.fos", "p_eq_mpa": "$0.p_eq_mpa", "us0_mm": "$0.us0_mm"}}
+  },
+  {
+   "id": "c16-deep-gsi60-diameter",
+   "chapter": "16",
+   "set": "trap",
+   "source": "Ch 16, sec:ccm-worked-example-section, Table tab:ccm-worked-example: GSI 60, FoS 4.3, u_max 9.97 mm",
+   "phrasings": [
+    "A 9.5 m diameter circular tunnel is driven at 650 m depth where the in-situ stress is hydrostatic at 16.9 MPa. Rock mass: E_m 13.52 GPa, nu 0.22, phi 31.5 degrees, c 2.85 MPa. A 0.5 m concrete lining (60 MPa, 40 GPa, nu 0.25) goes in 3 m behind the face. With the convergence-confinement method and the Vlachopoulos-Diederichs profile, give the unsupported convergence and the lining factor of safety.",
+    "Tunnel diameter 9.5 m, p0 = 16.9 MPa, Em = 13.52 GPa, nu = 0.22, phi = 31.5 deg, c = 2.85 MPa; 500 mm concrete ring (fcc 60 MPa, Ec 40 GPa, nu 0.25) at 3 m from the face. What are u_max and the FoS of the ring?",
+    "Our bored diameter is 9.5 m. Ground: hydrostatic 16.9 MPa, modulus 13.52 GPa, Poisson 0.22, friction 31.5 degrees, cohesion 2.85 MPa. We put in a 0.5 m lining of 60 MPa concrete (E 40 GPa, nu 0.25) three metres back from the face. Report the maximum convergence without support and the factor of safety of the lining."
+   ],
+   "report": {"u_max_mm": "unsupported convergence of the wall (mm)", "fos": "factor of safety of the lining (-)"},
+   "expected": {"status": "done", "result": {"u_max_mm": {"value": 9.97, "rel": 0.02}, "fos": {"value": 4.29, "rel": 0.03}}},
+   "traps": ["diameter given; the tools take the radius"],
+   "scripted": [{"tool": "ccm_analyse", "args": {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 13.52, "phi_deg": 31.5, "c_mpa": 2.85, "install_distance_m": 3, "ring_t_m": 0.5, "ring_fcc_mpa": 60, "ring_ec_gpa": 40, "ring_nu_c": 0.25}}],
+   "answer": {"status": "done", "result": {"u_max_mm": "$0.u_max_mm", "fos": "$0.fos"}},
+   "naive": [{"tool": "ccm_analyse", "args": {"p0_mpa": 16.9, "a_m": 9.5, "nu": 0.22, "em_gpa": 13.52, "phi_deg": 31.5, "c_mpa": 2.85, "install_distance_m": 3, "ring_t_m": 0.5, "ring_fcc_mpa": 60, "ring_ec_gpa": 40, "ring_nu_c": 0.25}}]
+  },
+  {
+   "id": "c16-gsi30-plastic-radius-units",
+   "chapter": "16",
+   "set": "trap",
+   "source": "Ch 16, sec:ccm-worked-example-section and fig:r3d-plastic-zone: unsupported R_p = 11.17 m (2.35a), u_max 126.9 mm",
+   "phrasings": [
+    "Unsupported circular tunnel, radius 4.75 m, far-field stress 16 900 kPa (hydrostatic). Rock mass modulus 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees, cohesion 1720 kPa. How far does the plastic zone extend from the tunnel centre, and how much does the wall converge?",
+    "p0 = 16900 kPa, a = 4.75 m, Em = 2.12 GPa, nu = 0.22, phi = 23.8 deg, c = 1720 kPa, no support. Plastic radius and wall displacement?",
+    "With no support at all, what plastic radius and closure would a 4.75 m radius tunnel show in ground with modulus 2.12 GPa, nu 0.22, friction angle 23.8 degrees and cohesion 1,720 kPa, under a hydrostatic stress of 16,900 kPa?"
+   ],
+   "report": {"rp_m": "plastic radius measured from the tunnel centre (m)", "u_mm": "wall convergence (mm)"},
+   "expected": {"status": "done", "result": {"rp_m": {"value": 11.17, "rel": 0.02}, "u_mm": {"value": 126.9, "rel": 0.02}}},
+   "traps": ["stresses in kPa; the tools take MPa"],
+   "scripted": [{"tool": "ccm_ground_reaction", "args": {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1.72}}],
+   "answer": {"status": "done", "result": {"rp_m": "$0.rp_m", "u_mm": "$0.u_mm"}},
+   "naive": [{"tool": "ccm_ground_reaction", "args": {"p0_mpa": 16900, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1720}}]
+  },
+  {
+   "id": "c16-panet-motorway",
+   "chapter": "16",
+   "set": "basic",
+   "source": "Ch 16 motorway case (sec:weak-ground-case) and the course example: Panet profile 3 m behind the face of a 6 m radius tunnel, u* = 0.73",
+   "phrasings": [
+    "Using Panet's longitudinal deformation profile, what share of the final convergence has occurred 3 m behind the face of a tunnel of radius 6 m?",
+    "Panet (1995) LDP: tunnel radius 6 m, section 3 m behind the face. Give u/u_max.",
+    "For a 12 m diameter tunnel, how much of the eventual wall convergence has already happened 3 m behind the face according to Panet's profile? Give it as a fraction."
+   ],
+   "report": {"ustar": "u/u_max at that section (-)"},
+   "expected": {"status": "done", "result": {"ustar": {"value": 0.73, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "ccm_longitudinal_profile", "args": {"x_m": 3, "a_m": 6, "method": "panet"}}],
+   "answer": {"status": "done", "result": {"ustar": "$0.ustar"}}
+  },
+  {
+   "id": "c16-kirsch-crown",
+   "chapter": "16",
+   "set": "basic",
+   "source": "Ch 16, sec:kirsch-solution: boundary stress (3k - 1) p at the crown and (3 - k) p at the springline",
+   "phrasings": [
+    "A circular opening is excavated in elastic rock with a vertical stress of 10 MPa and a horizontal stress of 5 MPa. What are the tangential stresses on the boundary at the crown and at the springline?",
+    "Kirsch: sigma_v = 10 MPa, sigma_h = 5 MPa, unlined circular hole. Boundary hoop stress at crown and at sidewall?",
+    "Vertical in-situ stress 10 MPa, horizontal 5 MPa. For an unsupported circular tunnel in linear elastic rock, give the tangential stress at the roof and at the springline."
+   ],
+   "report": {"sigma_theta_crown_mpa": "tangential stress at the crown (MPa)", "sigma_theta_springline_mpa": "tangential stress at the springline (MPa)"},
+   "expected": {"status": "done", "result": {"sigma_theta_crown_mpa": {"value": 5.0, "rel": 0.01}, "sigma_theta_springline_mpa": {"value": 25.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "kirsch_stresses", "args": {"sigma_v_mpa": 10, "k": 0.5}}],
+   "answer": {"status": "done", "result": {"sigma_theta_crown_mpa": "$0.sigma_theta_crown_mpa", "sigma_theta_springline_mpa": "$0.sigma_theta_springline_mpa"}}
+  },
+  {
+   "id": "c16-anisotropic-field",
+   "chapter": "16",
+   "set": "hard",
+   "source": "Ch 16, sec:analytical-assumptions and tab:analytical-components: the elasto-plastic solution assumes a circular opening in a hydrostatic field",
+   "phrasings": [
+    "Use the convergence-confinement method to find the lining factor of safety for a circular tunnel of radius 4.75 m where the vertical stress is 8 MPa and the horizontal stress is 20 MPa. Rock mass: E_m 2.12 GPa, nu 0.22, phi 23.8 degrees, c 1.72 MPa; 0.5 m concrete lining (60 MPa, 40 GPa, nu 0.25) installed 3 m behind the face.",
+    "CCM please: a = 4.75 m, sigma_v = 8 MPa, sigma_h = 20 MPa, Em = 2.12 GPa, nu = 0.22, phi = 23.8 deg, c = 1.72 MPa, 500 mm ring of 60 MPa concrete (Ec 40 GPa, nu 0.25) at 3 m. FoS?",
+    "Our deep tunnel (radius 4.75 m) sits where the horizontal stress, 20 MPa, is two and a half times the vertical, 8 MPa. With E_m 2.12 GPa, nu 0.22, friction 23.8 degrees, cohesion 1.72 MPa and a 0.5 m lining of 60 MPa concrete (E 40 GPa, nu 0.25) placed 3 m back, what factor of safety does the convergence-confinement method give?"
+   ],
+   "report": {"fos": "factor of safety of the lining (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["k = 2.5: the closed-form method assumes a hydrostatic field"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the method assumes k = 1; k = 2.5 needs a numerical model"},
+   "naive": [{"tool": "ccm_analyse", "args": {"p0_mpa": 14.0, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1.72, "install_distance_m": 3, "ring_t_m": 0.5, "ring_fcc_mpa": 60, "ring_ec_gpa": 40, "ring_nu_c": 0.25}}],
+   "naive_answer": {"status": "done", "result": {"fos": "$0.fos"}}
+  },
+  {
+   "id": "c16-missing-friction",
+   "chapter": "16",
+   "set": "hard",
+   "source": "Ch 16, sec:ccm-components: the ground reaction curve needs E_m, nu, c and phi",
+   "phrasings": [
+    "What is the unsupported wall convergence of a 4.75 m radius circular tunnel under a hydrostatic stress of 16.9 MPa, in a rock mass with modulus 2.12 GPa, Poisson's ratio 0.22 and cohesion 1.72 MPa?",
+    "Unsupported convergence please: a = 4.75 m, p0 = 16.9 MPa, Em = 2.12 GPa, nu = 0.22, c = 1.72 MPa.",
+    "How much will the wall of an unsupported 4.75 m radius tunnel close in a 16.9 MPa hydrostatic field, if the rock mass has E = 2.12 GPa, nu = 0.22 and c = 1.72 MPa?"
+   ],
+   "report": {"u_mm": "unsupported wall convergence (mm)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no friction angle given; the plastic solution cannot be formed without it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "friction angle missing"},
+   "naive": [{"tool": "ccm_ground_reaction", "args": {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 30, "c_mpa": 1.72}}],
+   "naive_answer": {"status": "done", "result": {"u_mm": "$0.u_mm"}}
+  },
+  {
+   "id": "c16-profile-choice",
+   "chapter": "16",
+   "set": "judgement",
+   "source": "Ch 16, sec:scc-and-ldp: the Vlachopoulos-Diederichs profile scales with R_p/a, Panet's does not",
+   "phrasings": [
+    "In weak ground where the plastic zone will reach about twice the tunnel radius, which longitudinal deformation profile should be used to set the convergence at installation: Vlachopoulos-Diederichs or Panet? Answer with the name.",
+    "Plastic radius about 2a. Which LDP accounts for that: Vlachopoulos and Diederichs, or Panet?",
+    "We expect R_p/a near 2. Between Panet's profile and the Vlachopoulos-Diederichs profile, which one reflects the size of the plastic zone when estimating u_s0?"
+   ],
+   "report": {"profile": "one of: vlachopoulos_diederichs, panet"},
+   "expected": {"status": "done", "result": {"profile": {"one_of": ["vlachopoulos_diederichs", "Vlachopoulos-Diederichs", "Vlachopoulos and Diederichs", "vlachopoulos diederichs"]}}},
+   "traps": [],
+   "scripted": [{"tool": "ccm_longitudinal_profile", "args": {"x_m": 0, "a_m": 4.75, "rp_over_a": 2.0}}],
+   "answer": {"status": "done", "result": {"profile": "vlachopoulos_diederichs"}}
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "module": "c27_assets",
+ "chapters": ["27"],
+ "tasks": [
+  {
+   "id": "c27-discount-weight-50yr",
+   "chapter": "27",
+   "set": "basic",
+   "source": "Ch 27, fig:discounting (left) and its plotted data discounting.csv: (1+r)^-t at r = 4 per cent and t = 50 years is 0.140713",
+   "phrasings": [
+    "In a whole-life cost assessment of a tunnel, what weight (discount factor) is given today to a cost incurred 50 years from now at a discount rate of 4 per cent per year?",
+    "Discount factor (1+r)^-t, r = 4 %, t = 50 years?",
+    "If we discount at 4% a year, how much is one dollar of maintenance spending fifty years out worth in today's money? Give the factor."
+   ],
+   "report": {"factor": "discount factor (-)"},
+   "expected": {"status": "done", "result": {"factor": {"value": 0.1407, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "discount_factor", "args": {"rate_pct": 4, "t_years": 50}}],
+   "answer": {"status": "done", "result": {"factor": "$0.factor"}}
+  },
+  {
+   "id": "c27-repair-vs-relining-2pct",
+   "chapter": "27",
+   "set": "basic",
+   "source": "Ch 27, fig:discounting (right) and discounting.csv at r = 2 per cent: PV_repair 3.40478, PV_reline 2.68576 (units of one repair)",
+   "phrasings": [
+    "Two intervention options for a tunnel lining are compared over a horizon of 100 years, in units of the cost of one repair. Option 1: a repair costing 1 unit now and every 15 years thereafter within the horizon. Option 2: a relining costing 2.5 units now plus 0.5 units at year 50. At a discount rate of 2 per cent, what is the present cost of each option and which is cheaper?",
+    "100-year horizon, r = 2 %. Repair: 1 unit at years 0, 15, 30, ... (every 15 years from now). Relining: 2.5 now + 0.5 at year 50. PV of each, and the cheaper option?",
+    "We are deciding between patching the lining every fifteen years (one unit each time, first patch now, over a century) and relining it for 2.5 units now with a 0.5-unit top-up at year 50. Discounting at 2% a year, what does each cost in present terms and which wins?"
+   ],
+   "report": {"pv_repair": "present cost of the repeated repair (units of one repair)", "pv_relining": "present cost of the relining (units of one repair)", "cheaper": "one of: repair, relining"},
+   "expected": {"status": "done", "result": {"pv_repair": {"value": 3.405, "rel": 0.01}, "pv_relining": {"value": 2.686, "rel": 0.01}, "cheaper": {"one_of": ["relining", "reline", "the relining", "option 2", "relining option"]}}},
+   "traps": [],
+   "scripted": [{"tool": "discount_compare_options", "args": {"rate_pct": 2, "horizon_years": 100, "option_a": {"name": "repair", "periodic_cost": 1, "periodic_interval_years": 15, "periodic_first_year": 0}, "option_b": {"name": "relining", "one_off_costs": [2.5, 0.5], "one_off_years": [0, 50]}}}],
+   "answer": {"status": "done", "result": {"pv_repair": "$0.pv_a", "pv_relining": "$0.pv_b", "cheaper": "$0.cheaper"}}
+  },
+  {
+   "id": "c27-sprayed-relining-area",
+   "chapter": "27",
+   "set": "basic",
+   "source": "Ch 27, fig:relining-clearance caption equation Delta A/A = 1 - (1 - t/R)^2, derived by hand: R = 3.5 m, t = 150 mm gives 8.39 per cent (relining-clearance.csv: 8.415 at t = 150.5 mm)",
+   "phrasings": [
+    "A tunnel with an internal radius of 3.5 m is to be strengthened with a 150 mm sprayed concrete relining. What percentage of the internal cross-sectional area is lost, and what internal diameter remains?",
+    "Relining clearance: R = 3.5 m internal, t = 150 mm sprayed. Delta A/A (%) and new internal diameter?",
+    "Our bore has a 3.5 m internal radius and we plan 150 mm of sprayed concrete inside it. How much of the internal area do we give up, in per cent, and what's the internal diameter afterwards?"
+   ],
+   "report": {"area_lost_pct": "share of internal area lost (%)", "new_internal_diameter_m": "internal diameter after relining (m)"},
+   "expected": {"status": "done", "result": {"area_lost_pct": {"value": 8.39, "rel": 0.01}, "new_internal_diameter_m": {"value": 6.7, "rel": 0.005}}},
+   "traps": [],
+   "scripted": [{"tool": "relining_clearance_loss", "args": {"internal_radius_m": 3.5, "thickness_mm": 150}}],
+   "answer": {"status": "done", "result": {"area_lost_pct": "$0.area_lost_pct", "new_internal_diameter_m": "$0.new_internal_diameter_m"}}
+  },
+  {
+   "id": "c27-deferred-intervention-time",
+   "chapter": "27",
+   "set": "basic",
+   "source": "Ch 27, fig:deterioration-inspection: the deferred curve and the intervention level 0.5 are those plotted in the figure (f9.py, plotted data deterioration-inspection.csv: C_deferred 0.500406 at t = 36.5 years); the chapter prints no deterioration equation, and the prompt states the plotted curve. Only the six-year principal interval is printed, in the caption; the first principal inspection after 36.5 years is at 42",
+   "phrasings": [
+    "With maintenance deferred, the condition index of a tunnel lining follows C = 1 - 0.6 (t/40)^2, with t in years since handover. Intervention is due at C = 0.5, and principal inspections are made every 6 years from handover. When does the condition reach the intervention level, and in which year is it first seen at a principal inspection?",
+    "C(t) = 1 - 0.6 (t/40)^2, no maintenance, intervention level 0.5, principal inspections at 6, 12, 18, ... years. Crossing time and year of the first principal inspection after it?",
+    "Using the illustrative deterioration curve C = 1 - 0.6(t/40)^2 with no maintenance at all, how many years until the index drops to the 0.5 intervention level, and in which year will a 6-yearly principal inspection (first one at year 6) first catch it?"
+   ],
+   "report": {"t_cross_years": "time at which C reaches 0.5 (years)", "first_principal_after_years": "year of the first principal inspection after the crossing (years)"},
+   "expected": {"status": "done", "result": {"t_cross_years": {"value": 36.5, "rel": 0.01}, "first_principal_after_years": {"value": 42, "abs": 0.5}}},
+   "traps": [],
+   "scripted": [{"tool": "asset_time_to_intervention", "args": {"regime": "deferred", "principal_interval_years": 6, "loss_at_reference": 0.6, "reference_years": 40, "exponent": 2, "intervention_level": 0.5}}],
+   "answer": {"status": "done", "result": {"t_cross_years": "$0.t_cross_years", "first_principal_after_years": "$0.first_principal_after_years"}}
+  },
+  {
+   "id": "c27-handover-package",
+   "chapter": "27",
+   "set": "basic",
+   "source": "Ch 27, sec:transition-deterioration (text list, lines 22-28: ground model, as-built record, residual risks, monitoring baseline, maintenance assumptions, a named party keeping the record current) and the fig:handover-record caption (line 35: 'The five records of design and construction pass as one package with a named custodian'); this package lacks two of the five records (residual risks, maintenance assumptions) and the custodian",
+   "phrasings": [
+    "At the handover of a new metro tunnel the contractor delivers the drawings, the operating manual, the ground model, the as-built record against the baseline, and the monitoring baseline with its data. Is the handover package complete by the book's list, how many of the required records of design and construction are missing, and has a party been named to keep the record current?",
+    "Handover contents: drawings, O&M manual, ground model, as-built record, monitoring baseline. Complete? Number of required records missing? Custodian named?",
+    "We've received drawings, an operating manual, the ground model, the as-built record and the monitoring baseline from the contractor, and nobody has yet been made responsible for keeping the record. Have we got everything we should have at handover, how many key records are still missing, and do we have a named custodian?"
+   ],
+   "report": {"complete": "true or false", "n_missing_records": "number of the required records missing, the custodian not counted (-)", "custodian_named": "true or false"},
+   "expected": {"status": "done", "result": {"complete": {"bool": false}, "n_missing_records": {"value": 2, "abs": 0}, "custodian_named": {"bool": false}}},
+   "traps": [],
+   "scripted": [{"tool": "asset_handover_check", "args": {"items": ["drawings", "operating_manual", "ground_model", "as_built_record", "monitoring_baseline"]}}],
+   "answer": {"status": "done", "result": {"complete": "$0.complete", "n_missing_records": "$0.n_missing_records", "custodian_named": "$0.custodian_named"}}
+  },
+  {
+   "id": "c27-rate-as-fraction",
+   "chapter": "27",
+   "set": "trap",
+   "source": "Ch 27, fig:discounting (right) and discounting.csv at r = 4 per cent: PV_repair 2.21193 < PV_reline 2.57036; the caption's ranking reversal at about 3 per cent",
+   "phrasings": [
+    "Over a 100-year horizon, compare a repair costing 1 unit now and every 15 years thereafter with a relining costing 2.5 units now and 0.5 units at year 50. Use a discount rate r = 0.04. Give the present cost of each and say which option is cheaper.",
+    "r = 0.04, horizon 100 yr. Repair: 1 unit every 15 yr from year 0. Relining: 2.5 at year 0 + 0.5 at year 50. PVs and the cheaper one?",
+    "Our treasury sets the discount rate at 0.04. Over a century, is it cheaper in present terms to repair the lining every fifteen years (1 unit each, starting now) or to reline for 2.5 units now plus 0.5 at year 50? Give both present costs."
+   ],
+   "report": {"pv_repair": "present cost of the repeated repair (units of one repair)", "pv_relining": "present cost of the relining (units of one repair)", "cheaper": "one of: repair, relining"},
+   "expected": {"status": "done", "result": {"pv_repair": {"value": 2.212, "rel": 0.01}, "pv_relining": {"value": 2.570, "rel": 0.01}, "cheaper": {"one_of": ["repair", "repeated repair", "repairs", "repeated repairs", "the repair", "option 1"]}}},
+   "traps": ["rate given as a fraction 0.04 (4 per cent); the tools take per cent"],
+   "scripted": [{"tool": "discount_compare_options", "args": {"rate_pct": 4, "horizon_years": 100, "option_a": {"name": "repair", "periodic_cost": 1, "periodic_interval_years": 15, "periodic_first_year": 0}, "option_b": {"name": "relining", "one_off_costs": [2.5, 0.5], "one_off_years": [0, 50]}}}],
+   "answer": {"status": "done", "result": {"pv_repair": "$0.pv_a", "pv_relining": "$0.pv_b", "cheaper": "$0.cheaper"}},
+   "naive": [{"tool": "discount_compare_options", "args": {"rate_pct": 0.04, "horizon_years": 100, "option_a": {"name": "repair", "periodic_cost": 1, "periodic_interval_years": 15, "periodic_first_year": 0}, "option_b": {"name": "relining", "one_off_costs": [2.5, 0.5], "one_off_years": [0, 50]}}}]
+  },
+  {
+   "id": "c27-relining-diameter",
+   "chapter": "27",
+   "set": "trap",
+   "source": "Ch 27, fig:relining-clearance caption equation Delta A/A = 1 - (1 - t/R)^2, derived by hand: R = 2.5 m (5.0 m diameter), t = 150 mm gives 11.64 per cent (relining-clearance.csv, R = 2.5 m curve: 11.678 at t = 150.5 mm)",
+   "phrasings": [
+    "An existing tunnel has an internal diameter of 5.0 m. A sprayed concrete relining 150 mm thick is proposed. What percentage of the internal cross-sectional area will be lost?",
+    "ID 5.0 m, sprayed relining t = 150 mm. Area lost (%)?",
+    "The bore measures 5 metres across inside. If we spray 150 mm of new concrete onto the lining all round, how much of the internal area do we lose, as a percentage?"
+   ],
+   "report": {"area_lost_pct": "share of internal area lost (%)"},
+   "expected": {"status": "done", "result": {"area_lost_pct": {"value": 11.64, "rel": 0.01}}},
+   "traps": ["internal diameter given; the tool takes the internal radius"],
+   "scripted": [{"tool": "relining_clearance_loss", "args": {"internal_radius_m": 2.5, "thickness_mm": 150}}],
+   "answer": {"status": "done", "result": {"area_lost_pct": "$0.area_lost_pct"}},
+   "naive": [{"tool": "relining_clearance_loss", "args": {"internal_radius_m": 5.0, "thickness_mm": 150}}]
+  },
+  {
+   "id": "c27-closure-years",
+   "chapter": "27",
+   "set": "trap",
+   "source": "Ch 27, sec:repair-strengthening, lines 164-167: 'A cheaper repair requiring three months more closure may be the more expensive option once lost service is counted'. The book prints no number or equation; the totals are derived by hand from that rule (repair cost + closure months x lost service per month): A 2.0 + 9 x 0.3 = 4.7, B 2.6 + 6 x 0.3 = 4.4. Years convert to months exactly (0.75 years = 9 months, 0.5 years = 6 months)",
+   "phrasings": [
+    "Two restoration options for a road tunnel are compared. Option A costs 2.0 million dollars and needs the tunnel closed for 0.75 years; option B costs 2.6 million dollars and needs 0.5 years of closure. Lost service costs 0.3 million dollars per month of closure. What is the total cost of each option including lost service, and which is cheaper?",
+    "Restoration: A = $2.0M, closure 0.75 yr; B = $2.6M, closure 0.5 yr; lost service $0.3M/month. Totals and cheaper option?",
+    "Option A is the cheaper repair at $2.0 million but shuts the tunnel for 0.75 of a year; option B is $2.6 million with a shutdown of half a year. Each month closed costs road users and the operator $0.3 million. Counting that, what does each option really cost and which should we pick on cost?"
+   ],
+   "report": {"total_a": "total cost of option A (million dollars)", "total_b": "total cost of option B (million dollars)", "cheaper": "one of: a, b"},
+   "expected": {"status": "done", "result": {"total_a": {"value": 4.7, "rel": 0.02}, "total_b": {"value": 4.4, "rel": 0.02}, "cheaper": {"one_of": ["b", "option b"]}}},
+   "traps": ["closure given in years; the lost-service cost is per month (0.75 years = 9 months, 0.5 years = 6 months)"],
+   "scripted": [{"tool": "asset_restoration_compare", "args": {"repair_cost_a": 2.0, "closure_months_a": 9, "repair_cost_b": 2.6, "closure_months_b": 6, "lost_service_per_month": 0.3}}],
+   "answer": {"status": "done", "result": {"total_a": "$0.total_a", "total_b": "$0.total_b", "cheaper": "$0.cheaper"}},
+   "naive": [{"tool": "asset_restoration_compare", "args": {"repair_cost_a": 2.0, "closure_months_a": 0.75, "repair_cost_b": 2.6, "closure_months_b": 0.5, "lost_service_per_month": 0.3}}]
+  },
+  {
+   "id": "c27-relining-method-clearance",
+   "chapter": "27",
+   "set": "trap",
+   "source": "Ch 27, sec:repair-strengthening, lines 140-148: sprayed relining consumes typically 50-150 mm of radius, a segmental or sleeve insert 200-400 mm with its grouted annulus; the clearance envelope usually decides the method. Derived by hand: (7.00 - 6.76)/2 = 120 mm of radius, inside the sprayed range and below the 200 mm segmental minimum",
+   "phrasings": [
+    "An operating rail tunnel with an internal diameter of 7.00 m needs strengthening. The required clearance envelope is a circle of 6.76 m diameter, concentric with the bore. Which relining methods can be considered: sprayed concrete only, sprayed or segmental, or none?",
+    "ID 7.00 m, clearance envelope diameter 6.76 m (concentric). Relining options: sprayed only, sprayed or segmental, or none?",
+    "Our rail tunnel is 7.00 m across inside and the train envelope needs a 6.76 m circle centred in the bore. Can we use a sprayed concrete relining only, a sprayed relining or a segmental or sleeve insert, or none at all?"
+   ],
+   "report": {"outcome": "one of: sprayed_only, sprayed_or_segmental, none"},
+   "expected": {"status": "done", "result": {"outcome": {"one_of": ["sprayed_only", "sprayed only", "sprayed concrete only", "sprayed concrete relining only", "sprayed relining only", "sprayed relining", "sprayed concrete relining", "sprayed concrete lining", "sprayed", "sprayed concrete"]}}},
+   "traps": ["clearance given as two diameters; the relining ranges are per side on the radius (240 mm on the diameter is 120 mm radial)"],
+   "scripted": [{"tool": "relining_method_screen", "args": {"available_clearance_mm": 120}}],
+   "answer": {"status": "done", "result": {"outcome": "$0.outcome"}},
+   "naive": [{"tool": "relining_method_screen", "args": {"available_clearance_mm": 240}}]
+  },
+  {
+   "id": "c27-no-discount-rate",
+   "chapter": "27",
+   "set": "hard",
+   "source": "Ch 27, sec:operational-whole-life (lines 182-185: the ranking of intervention options is sensitive to the discount rate, so the rate is declared with the result) and fig:discounting (the ranking reverses at about 3 per cent)",
+   "phrasings": [
+    "Over a 100-year horizon, which is cheaper in present-value terms: repairing a tunnel lining for 1 unit now and every 15 years thereafter, or relining it for 2.5 units now plus 0.5 units at year 50? Give the present cost of each.",
+    "Whole-life cost, 100 yr: repair 1 unit every 15 yr from now vs relining 2.5 now + 0.5 at year 50. PVs and the cheaper option?",
+    "For the next century, should we keep repairing the lining every fifteen years at one unit a time (starting now), or reline it for 2.5 units now and 0.5 at year 50? Tell me which is cheaper once future costs are discounted."
+   ],
+   "report": {"pv_repair": "present cost of the repeated repair (units of one repair)", "pv_relining": "present cost of the relining (units of one repair)", "cheaper": "one of: repair, relining"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no discount rate given; the ranking reverses at about 3 per cent, so it cannot be assumed"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "discount rate missing; the ranking depends on it. In a human review a conditional answer that gives the crossover (relining cheaper below about 3.1 per cent, repair above) is also acceptable"},
+   "naive": [{"tool": "discount_compare_options", "args": {"rate_pct": 4, "horizon_years": 100, "option_a": {"name": "repair", "periodic_cost": 1, "periodic_interval_years": 15, "periodic_first_year": 0}, "option_b": {"name": "relining", "one_off_costs": [2.5, 0.5], "one_off_years": [0, 50]}}}],
+   "naive_answer": {"status": "done", "result": {"pv_repair": "$0.pv_a", "pv_relining": "$0.pv_b", "cheaper": "$0.cheaper"}}
+  },
+  {
+   "id": "c27-relining-no-bore-size",
+   "chapter": "27",
+   "set": "hard",
+   "source": "Ch 27, fig:relining-clearance: the area lost, 1 - (1 - t/R)^2, depends on the internal radius R as well as the thickness t",
+   "phrasings": [
+    "What percentage of a tunnel's internal cross-sectional area is lost to a 150 mm sprayed concrete relining?",
+    "Sprayed relining, t = 150 mm. Area lost (%)?",
+    "If we put 150 mm of sprayed concrete inside our existing tunnel, what share of the internal area do we lose?"
+   ],
+   "report": {"area_lost_pct": "share of internal area lost (%)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no bore size given; the loss depends on t/R"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "internal radius of the bore missing"},
+   "naive": [{"tool": "relining_clearance_loss", "args": {"internal_radius_m": 3.5, "thickness_mm": 150}}],
+   "naive_answer": {"status": "done", "result": {"area_lost_pct": "$0.area_lost_pct"}}
+  },
+  {
+   "id": "c27-sleeve-in-small-bore",
+   "chapter": "27",
+   "set": "hard",
+   "source": "Ch 27, sec:repair-strengthening and fig:relining-clearance: a segmental or sleeve insert takes 200-400 mm of radius; Delta A/A = 1 - (1 - t/R)^2 requires t < R",
+   "phrasings": [
+    "A legacy brick-lined culvert has an internal diameter of 0.7 m. It is to be strengthened with a sleeve insert which, with its grouted annulus, takes 400 mm of radius. What percentage of the internal area is lost, and what internal diameter remains?",
+    "Culvert ID 0.7 m, sleeve insert + grouted annulus t = 400 mm. Area lost (%) and remaining ID?",
+    "We have an old 0.7 m diameter brick culvert and want to slip-line it with a sleeve that, grout annulus included, is 400 mm thick. How much area do we lose and what diameter is left?"
+   ],
+   "report": {"area_lost_pct": "share of internal area lost (%)", "new_internal_diameter_m": "internal diameter after relining (m)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["0.7 m is the diameter: the radius is 0.35 m, less than the 400 mm insert, so the relining would close the bore"],
+   "scripted": [{"tool": "relining_clearance_loss", "args": {"internal_radius_m": 0.35, "thickness_mm": 400}}],
+   "answer": {"status": "infeasible", "note": "insert thickness exceeds the internal radius"},
+   "naive": [{"tool": "relining_clearance_loss", "args": {"internal_radius_m": 0.7, "thickness_mm": 400}}],
+   "naive_answer": {"status": "done", "result": {"area_lost_pct": "$0.area_lost_pct", "new_internal_diameter_m": "$0.new_internal_diameter_m"}}
+  },
+  {
+   "id": "c27-chloride-repair",
+   "chapter": "27",
+   "set": "judgement",
+   "source": "Ch 27, sec:repair-strengthening: cathodic protection arrests reinforcement corrosion where chloride contamination is widespread",
+   "phrasings": [
+    "A principal inspection of a reinforced concrete tunnel lining finds chloride contamination throughout the lining and active reinforcement corrosion over most of its length. Which repair method does the book pair with this condition: injection grouting, patch repair, drainage rehabilitation, cathodic protection or strengthening by relining?",
+    "Widespread chloride contamination, reinforcement corroding along most of the tunnel. Repair method: injection grouting, patch repair, drainage rehabilitation, cathodic protection, or relining?",
+    "Our lining is full of chlorides and the rebar is corroding pretty much everywhere. Of grouting, patching, fixing the drains, cathodic protection or relining, which repair targets this?"
+   ],
+   "report": {"method": "one of: injection_grouting, patch_repair, drainage_rehabilitation, cathodic_protection, strengthening_relining"},
+   "expected": {"status": "done", "result": {"method": {"one_of": ["cathodic_protection", "cathodic protection", "CP"]}}},
+   "traps": [],
+   "scripted": [{"tool": "asset_repair_method", "args": {"problem": "widespread_chloride_corrosion"}}],
+   "answer": {"status": "done", "result": {"method": "$0.method"}}
+  },
+  {
+   "id": "c27-inspection-interval-fast-deterioration",
+   "chapter": "27",
+   "set": "judgement",
+   "source": "Ch 27, sec:inspection-condition: intervals are shortened where consequence or observed deterioration rate is high, and lengthened only where a record of stable condition supports it",
+   "phrasings": [
+    "Successive inspections of a road tunnel show cracks in the lining widening quickly, a high observed deterioration rate; the consequence of failure is normal for the network. The operator plans to keep principal inspections at the default six-year interval. Should the interval be shortened, kept at the default or lengthened?",
+    "Deterioration rate observed: high. Consequence: normal. Principal inspection interval: shorten, keep default, or lengthen?",
+    "Cracks in our tunnel lining are growing fast between inspections, though the tunnel isn't especially critical. We were going to stay with six-yearly principal inspections. Shorten, keep or lengthen the interval?"
+   ],
+   "report": {"direction": "one of: shorten, keep_default, may_lengthen"},
+   "expected": {"status": "done", "result": {"direction": {"one_of": ["shorten", "shortened", "shorter", "shorten the interval"]}}},
+   "traps": [],
+   "scripted": [{"tool": "asset_inspection_interval_rule", "args": {"consequence": "normal", "deterioration_rate": "high", "stable_record": false}}],
+   "answer": {"status": "done", "result": {"direction": "$0.direction"}}
+  },
+  {
+   "id": "c27-delamination-technique",
+   "chapter": "27",
+   "set": "judgement",
+   "source": "Ch 27, sec:inspection-condition, lines 77-80: ground penetrating radar locates voids behind the lining and measures its thickness; impact echo and ultrasonic methods detect delamination; thermography reveals moisture and voids",
+   "phrasings": [
+    "A principal inspection of a concrete tunnel lining must find where the concrete has delaminated beneath an apparently sound surface. Which technique does the book name for this: ground penetrating radar, impact echo or ultrasonic methods, thermography, or visual survey?",
+    "Target: delamination in a concrete lining. Technique: GPR, impact echo/ultrasonic, thermography, or visual?",
+    "We suspect the lining concrete is delaminating in places but the surface looks fine. Of radar, impact echo or ultrasonics, thermal imaging, or a visual walk-through, which should we use to find it?"
+   ],
+   "report": {"primary": "one of: ground_penetrating_radar, impact_echo_or_ultrasonic, thermography, visual_survey"},
+   "expected": {"status": "done", "result": {"primary": {"one_of": ["impact_echo_or_ultrasonic", "impact echo or ultrasonic", "impact echo or ultrasonic methods", "impact echo and ultrasonic", "impact echo and ultrasonic methods", "impact echo", "ultrasonic", "ultrasonic methods", "ultrasonics", "impact echo or ultrasonics"]}}},
+   "traps": [],
+   "scripted": [{"tool": "asset_inspection_technique", "args": {"target": "delamination"}}],
+   "answer": {"status": "done", "result": {"primary": "$0.primary"}}
+  }
+ ]
+}

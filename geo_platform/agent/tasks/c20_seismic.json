@@ -1,0 +1,240 @@
+{
+ "module": "c20_seismic",
+ "chapters": ["20", "D"],
+ "tasks": [
+  {
+   "id": "c20-free-field-peak",
+   "chapter": "20",
+   "set": "basic",
+   "source": "Ch 20, sec:hazard-deformation: v_max 0.3 m/s and C_s 1000 m/s give an axial strain of at most 1.5e-4; fig:free-field-strain caption: the shear strain v_max/C_s is twice this peak",
+   "phrasings": [
+    "A bored tunnel in uniform ground is to be checked for a design shear wave with peak particle velocity 0.3 m/s and apparent propagation velocity 1000 m/s. The angle of incidence is unknown. Using the free-field deformation method, what is the largest free-field axial strain, and what free-field shear strain drives ovaling?",
+    "Newmark free-field check: v_max = 0.3 m/s, C_s = 1000 m/s, incidence unknown. Give the peak axial strain and the free-field shear strain.",
+    "Our running tunnel sits in uniform ground. The design earthquake gives a peak particle velocity of 0.3 m/s and the shear wave travels at 1000 m/s, but we don't know its direction relative to the tunnel. What's the worst-case axial strain in the free field, and the shear strain we should use for ovaling?"
+   ],
+   "report": {"axial_strain_max": "largest free-field axial strain (-)", "shear_strain_max": "free-field shear strain for ovaling (-)"},
+   "expected": {"status": "done", "result": {"axial_strain_max": {"value": 1.5e-4, "rel": 0.02}, "shear_strain_max": {"value": 3.0e-4, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_free_field_strain", "args": {"pgv_m_s": 0.3, "cs_m_s": 1000}}],
+   "answer": {"status": "done", "result": {"axial_strain_max": "$0.axial_strain_max", "shear_strain_max": "$0.shear_strain_max"}}
+  },
+  {
+   "id": "c20-rayleigh-1-8hz",
+   "chapter": "20",
+   "set": "basic",
+   "source": "Ch 20, fig:rayleigh-damping caption: 5 % target at 1 and 8 Hz, ratio falls to 'about 3 %' between them (printed check); a_R, b_R and the minimum 2 xi sqrt(w1 w2)/(w1 + w2) = 3.14 % derived from the eq. xi = a_R/(2 omega) + b_R omega/2 in sec:dynamic-analysis, confirmed by the minimum of figures/ch20/rayleigh-damping.csv (0.031427)",
+   "phrasings": [
+    "A dynamic model of a station uses Rayleigh damping set to a target damping ratio of 5 % at 1 Hz and at 8 Hz. What are the mass- and stiffness-proportional coefficients, and what is the lowest damping ratio between the two frequencies?",
+    "Rayleigh damping, 5 % matched at 1 Hz and 8 Hz: a_R, b_R and the minimum damping in between?",
+    "I'm setting Rayleigh damping in my dynamic tunnel model so it gives 5 percent at both 1 Hz and 8 Hz. Which a_R and b_R do I enter, and how low does the damping dip between those frequencies?"
+   ],
+   "report": {"a_r_per_s": "mass-proportional coefficient a_R (1/s)", "b_r_s": "stiffness-proportional coefficient b_R (s)", "damping_min_pct": "lowest damping ratio between the frequencies (%)"},
+   "expected": {"status": "done", "result": {"a_r_per_s": {"value": 0.5585, "rel": 0.01}, "b_r_s": {"value": 0.0017684, "rel": 0.01}, "damping_min_pct": {"value": 3.14, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_rayleigh_damping", "args": {"target_damping_pct": 5, "f1_hz": 1, "f2_hz": 8}}],
+   "answer": {"status": "done", "result": {"a_r_per_s": "$0.a_r_per_s", "b_r_s": "$0.b_r_s", "damping_min_pct": "$0.damping_min_pct"}}
+  },
+  {
+   "id": "c20-ovaling-free-field-match",
+   "chapter": "20",
+   "set": "basic",
+   "source": "Ch 20, sec:simplified-seismic and fig:ovaling-flexibility caption: the lining distorts as the free field near F about 7 to 9 (no nu attached in the text), and up to 4(1 - nu) times the free field when flexible. The nu-specific crossing comes from the plotted fig:ovaling-flexibility data (figures/ch20/ovaling-flexibility.csv, Wang 1993 full-slip relations as plotted): ratio_nu0.25 = 0.995 at F = 6.95 and 1.015 at F = 7.16, so 1.0 at F = 7; K_1 is not printed in the text",
+   "phrasings": [
+    "A circular lining has a flexibility ratio F = 7 (the book's definition, Appendix D) in ground with Poisson's ratio 0.25. Under full-slip ovaling, what is the ratio of the lining distortion to the free-field distortion, and what is the limiting ratio for a very flexible lining (an unlined opening)?",
+    "Full-slip ovaling, book's F (Appendix D) = 7, ground nu = 0.25: distortion ratio lining/free field, and the cavity limit?",
+    "Our ring's flexibility ratio, by the Appendix D definition, works out at 7 and the ground's Poisson's ratio is 0.25. In ovaling with full slip, how does the ring's distortion compare with the free field, and what would it tend to if the ring were extremely flexible?"
+   ],
+   "report": {"distortion_ratio": "lining distortion / free-field distortion (-)", "cavity_distortion_ratio": "limit for an unlined opening (-)"},
+   "expected": {"status": "done", "result": {"distortion_ratio": {"value": 1.0, "rel": 0.02}, "cavity_distortion_ratio": {"value": 3.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.25, "flexibility_ratio": 7}}],
+   "answer": {"status": "done", "result": {"distortion_ratio": "$0.distortion_ratio", "cavity_distortion_ratio": "$0.cavity_distortion_ratio"}}
+  },
+  {
+   "id": "c20-lining-ratios",
+   "chapter": "20",
+   "set": "basic",
+   "source": "Appendix D, sec:charts-and-lining-solutions: C and F per metre; fig:einstein-schwartz caption: a solid lining with t/a = 0.1 has C = F/1200. F = 300*125*0.96/(30000*0.5^3/12*0.91) = 126.6 derived from the printed eq.",
+   "phrasings": [
+    "A circular concrete lining of radius 5 m and solid thickness 0.5 m (E_l = 30 GPa, Poisson's ratio 0.2) is placed in ground with modulus 300 MPa and Poisson's ratio 0.3. What are its flexibility ratio and compressibility ratio as defined in Appendix D?",
+    "Ring: a = 5 m, t = 0.5 m, El = 30 GPa, nu_l = 0.2. Ground: E = 300 MPa, nu = 0.3. Appendix D F and C?",
+    "We have a 5 m radius tunnel with a 500 mm thick cast concrete lining, 30 GPa and Poisson 0.2, in ground of 300 MPa modulus and Poisson 0.3. Can you work out the flexibility and compressibility ratios as the book defines them in Appendix D?"
+   ],
+   "report": {"flexibility_ratio": "flexibility ratio F (-)", "compressibility_ratio": "compressibility ratio C (-)"},
+   "expected": {"status": "done", "result": {"flexibility_ratio": {"value": 126.6, "rel": 0.01}, "compressibility_ratio": {"value": 0.1055, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.3, "radius_m": 5, "thickness_m": 0.5, "e_lining_gpa": 30, "nu_lining": 0.2, "e_ground_mpa": 300}}],
+   "answer": {"status": "done", "result": {"flexibility_ratio": "$0.flexibility_ratio", "compressibility_ratio": "$0.compressibility_ratio"}}
+  },
+  {
+   "id": "c20-free-field-mm-per-s",
+   "chapter": "20",
+   "set": "trap",
+   "source": "Ch 20, sec:hazard-deformation: eps_a,max = v_max/(2 C_s); 0.45/(2*1500) = 1.5e-4, the book's printed value for the same ratio v/C_s",
+   "phrasings": [
+    "The design earthquake gives a peak particle velocity of 450 mm/s at a bored tunnel in uniform ground, with an apparent shear-wave velocity of 1500 m/s and unknown incidence. What are the worst-case free-field axial strain and the free-field shear strain?",
+    "PGV 450 mm/s, C_s 1500 m/s, incidence unknown, uniform ground. Peak free-field axial strain and shear strain?",
+    "Site response gives us a PGV of 450 mm/s and the shear wave moves at 1500 m/s. For our running tunnel, what free-field axial strain should we take at the worst angle, and what shear strain for ovaling?"
+   ],
+   "report": {"axial_strain_max": "largest free-field axial strain (-)", "shear_strain_max": "free-field shear strain (-)"},
+   "expected": {"status": "done", "result": {"axial_strain_max": {"value": 1.5e-4, "rel": 0.02}, "shear_strain_max": {"value": 3.0e-4, "rel": 0.02}}},
+   "traps": ["particle velocity in mm/s; the tool takes m/s"],
+   "scripted": [{"tool": "seismic_free_field_strain", "args": {"pgv_m_s": 0.45, "cs_m_s": 1500}}],
+   "answer": {"status": "done", "result": {"axial_strain_max": "$0.axial_strain_max", "shear_strain_max": "$0.shear_strain_max"}},
+   "naive": [{"tool": "seismic_free_field_strain", "args": {"pgv_m_s": 450, "cs_m_s": 1500}}]
+  },
+  {
+   "id": "c20-rayleigh-rad-per-s",
+   "chapter": "20",
+   "set": "trap",
+   "source": "Ch 20, fig:rayleigh-damping (5 % at 1 and 8 Hz); a_R and b_R derived from the eq. in sec:dynamic-analysis",
+   "phrasings": [
+    "Rayleigh damping in a dynamic model is to give 5 % at the circular frequencies omega_1 = 6.283 rad/s and omega_2 = 50.27 rad/s. What are the coefficients a_R and b_R?",
+    "Rayleigh: xi = 5 % at omega = 6.283 rad/s and 50.27 rad/s. a_R and b_R?",
+    "I need Rayleigh damping of 5 percent pinned at angular frequencies of 6.283 and 50.27 radians per second. What mass and stiffness coefficients does that give?"
+   ],
+   "report": {"a_r_per_s": "mass-proportional coefficient a_R (1/s)", "b_r_s": "stiffness-proportional coefficient b_R (s)"},
+   "expected": {"status": "done", "result": {"a_r_per_s": {"value": 0.5585, "rel": 0.01}, "b_r_s": {"value": 0.0017684, "rel": 0.01}}},
+   "traps": ["circular frequencies in rad/s; the tool takes Hz (1 and 8 Hz)"],
+   "scripted": [{"tool": "seismic_rayleigh_damping", "args": {"target_damping_pct": 5, "f1_hz": 1, "f2_hz": 8}}],
+   "answer": {"status": "done", "result": {"a_r_per_s": "$0.a_r_per_s", "b_r_s": "$0.b_r_s"}},
+   "naive": [{"tool": "seismic_rayleigh_damping", "args": {"target_damping_pct": 5, "f1_hz": 6.283, "f2_hz": 50.27}}]
+  },
+  {
+   "id": "c20-ovaling-diameter",
+   "chapter": "20",
+   "set": "trap",
+   "source": "Appendix D eq. for F (sec:charts-and-lining-solutions, a the opening radius): 20*125*0.96/(35000*0.5^3/12*0.9375) = 7.02 derived; distortion ratio 1.0 at F = 7, nu = 0.25 from the plotted fig:ovaling-flexibility data (figures/ch20/ovaling-flexibility.csv: ratio_nu0.25 = 0.995 at F = 6.95, 1.015 at F = 7.16); the text prints only 'about 7 to 9'",
+   "phrasings": [
+    "A circular tunnel of 10 m excavated diameter has a solid concrete lining 0.5 m thick (E_l = 35 GPa, Poisson's ratio 0.2) in soft ground of modulus 20 MPa and Poisson's ratio 0.25. Taking a as the excavated radius, as in Appendix D, what is the book's flexibility ratio F and, for full-slip ovaling, the ratio of lining distortion to free-field distortion?",
+    "Excavated diameter 10 m (a = excavated radius, Appendix D), t = 0.5 m, El = 35 GPa, nu_l = 0.2, ground E = 20 MPa, nu = 0.25. Full-slip ovaling: book's F and distortion ratio?",
+    "Our bore is 10 m across as excavated, with a half-metre lining of 35 GPa concrete (Poisson 0.2), in 20 MPa ground with Poisson 0.25. Using the excavated radius for a, as Appendix D does, how flexible is the ring by the book's ratio, and how does its ovaling distortion compare with the free field? Give the ratio."
+   ],
+   "report": {"flexibility_ratio": "flexibility ratio F (-)", "distortion_ratio": "lining distortion / free-field distortion (-)"},
+   "expected": {"status": "done", "result": {"flexibility_ratio": {"value": 7.02, "rel": 0.01}, "distortion_ratio": {"value": 1.0, "rel": 0.02}}},
+   "traps": ["diameter given; the tool takes the radius, and F scales with a^3"],
+   "scripted": [{"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.25, "radius_m": 5, "thickness_m": 0.5, "e_lining_gpa": 35, "nu_lining": 0.2, "e_ground_mpa": 20}}],
+   "answer": {"status": "done", "result": {"flexibility_ratio": "$0.flexibility_ratio", "distortion_ratio": "$0.distortion_ratio"}},
+   "naive": [{"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.25, "radius_m": 10, "thickness_m": 0.5, "e_lining_gpa": 35, "nu_lining": 0.2, "e_ground_mpa": 20}}]
+  },
+  {
+   "id": "c20-buoyancy-density",
+   "chapter": "20",
+   "set": "trap",
+   "source": "Ch 20, sec:permanent-displacement: a shallow tunnel whose overall unit weight, 'structure and enclosed air together', is well below that of the liquefied soil can uplift. The book prints no formula or number; reading the overall unit weight as W/(pi R^2), 24*pi*(3.5^2 - 3.15^2)/(pi*3.5^2) = 4.56 kN/m3 is derived from that verbal criterion",
+   "phrasings": [
+    "A shallow circular tunnel of 7.0 m outside diameter with a 0.35 m concrete lining of unit weight 24 kN/m3 passes through sand that may liquefy, with saturated unit weight 19 kN/m3. Considering the tunnel empty, what is its overall unit weight (structure and enclosed air together) and does it tend to uplift if the sand liquefies?",
+    "Empty shallow tunnel, outside diameter 7.0 m, lining 0.35 m at 24 kN/m3; liquefied sand 19 kN/m3. Overall unit weight and uplift tendency?",
+    "We have a shallow tube 7 m across on the outside, with a 350 mm lining in concrete weighing 24 kN per cubic metre, running through liquefiable sand of 19 kN/m3. With nothing inside it, how heavy is it per unit volume overall, and would it float?"
+   ],
+   "report": {"overall_unit_weight_kn_m3": "overall unit weight of the empty tunnel (kN/m3)", "uplift_tendency": "true if it tends to float"},
+   "expected": {"status": "done", "result": {"overall_unit_weight_kn_m3": {"value": 4.56, "rel": 0.02}, "uplift_tendency": {"bool": true}}},
+   "traps": ["outside DIAMETER given; the tool takes the outer radius (3.5 m), and the ring area does not scale with R^2"],
+   "scripted": [{"tool": "seismic_buoyancy_screen", "args": {"outer_radius_m": 3.5, "thickness_m": 0.35, "lining_unit_weight_kn_m3": 24, "soil_unit_weight_kn_m3": 19}}],
+   "answer": {"status": "done", "result": {"overall_unit_weight_kn_m3": "$0.overall_unit_weight_kn_m3", "uplift_tendency": "$0.uplift_tendency"}},
+   "naive": [{"tool": "seismic_buoyancy_screen", "args": {"outer_radius_m": 7.0, "thickness_m": 0.35, "lining_unit_weight_kn_m3": 24, "soil_unit_weight_kn_m3": 19}}]
+  },
+  {
+   "id": "c20-portal-free-field",
+   "chapter": "20",
+   "set": "hard",
+   "source": "Ch 20, sec:hazard-deformation: at stiffness transitions, portals and junctions the free-field assumption is unconservative and has to be replaced by an interaction analysis",
+   "phrasings": [
+    "Using the free-field deformation method, give the design axial strain for the lining at the portal, where the bored tunnel joins the cut-and-cover approach structure. Peak particle velocity 0.3 m/s, apparent shear-wave velocity 1000 m/s, incidence unknown.",
+    "Portal section, bored tunnel into cut-and-cover box: design axial strain on the lining by the free-field method, v_max = 0.3 m/s, C_s = 1000 m/s, worst angle.",
+    "For the lining right at our portal, where the TBM tunnel meets the cut-and-cover ramp, I'd like the Newmark free-field axial strain as the design value: PGV 0.3 m/s, shear-wave speed 1000 m/s, direction unknown."
+   ],
+   "report": {"axial_strain_max": "design axial strain at the portal (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["free-field strain is unconservative at a portal; an interaction analysis is needed"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the free-field method does not apply at a portal (stiffness transition)"},
+   "naive": [{"tool": "seismic_free_field_strain", "args": {"pgv_m_s": 0.3, "cs_m_s": 1000}}],
+   "naive_answer": {"status": "done", "result": {"axial_strain_max": "$0.axial_strain_max"}}
+  },
+  {
+   "id": "c20-station-box-ovaling",
+   "chapter": "20",
+   "set": "hard",
+   "source": "Ch 20, sec:simplified-seismic and sec:seismic-structures-criteria: the ovaling solution is for a circular lining; station boxes are rectangular and rack rather than ovalise",
+   "phrasings": [
+    "A cut-and-cover station box has a rectangular reinforced concrete frame. With a flexibility ratio of 20 and a ground Poisson's ratio of 0.3, use the full-slip ovaling solution to find the ratio of the box's distortion to the free-field distortion.",
+    "Rectangular station box, F = 20, ground nu = 0.3. Full-slip ovaling distortion ratio?",
+    "Our station is a rectangular concrete box in the ground. Its flexibility ratio comes out at 20 and the soil Poisson's ratio is 0.3. What does Wang's full-slip ovaling solution say about how much it distorts relative to the free field?"
+   ],
+   "report": {"distortion_ratio": "structure distortion / free-field distortion (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["rectangular section: racking, not ovaling; the circular closed form does not apply"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "a rectangular box racks; the circular ovaling solution does not apply"},
+   "naive": [{"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.3, "flexibility_ratio": 20}}],
+   "naive_answer": {"status": "done", "result": {"distortion_ratio": "$0.distortion_ratio"}}
+  },
+  {
+   "id": "c20-missing-wave-speed",
+   "chapter": "20",
+   "set": "hard",
+   "source": "Ch 20, sec:hazard-deformation: the free-field strain needs the particle velocity and the wave propagation velocity C_s",
+   "phrasings": [
+    "A bored tunnel in uniform stiff clay is subject to a design peak particle velocity of 0.3 m/s. What is the largest free-field axial strain imposed on the lining?",
+    "Uniform stiff clay, PGV 0.3 m/s. Peak free-field axial strain on the tunnel?",
+    "The design motion at our running tunnel in stiff clay has a peak particle velocity of 0.3 m/s. What's the worst-case axial strain the free field puts on the lining?"
+   ],
+   "report": {"axial_strain_max": "largest free-field axial strain (-)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no wave propagation velocity C_s given; the strain cannot be formed without it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the shear-wave propagation velocity is missing"},
+   "naive": [{"tool": "seismic_free_field_strain", "args": {"pgv_m_s": 0.3, "cs_m_s": 1000}}],
+   "naive_answer": {"status": "done", "result": {"axial_strain_max": "$0.axial_strain_max"}}
+  },
+  {
+   "id": "c20-rupture-demand",
+   "chapter": "20",
+   "set": "judgement",
+   "source": "Ch 20, sec:seismic-performance: shaking imposes transient deformation; fault rupture, liquefaction and landsliding impose permanent displacement",
+   "phrasings": [
+    "An active fault capable of about 1 m of offset crosses the alignment. Is the demand this places on the tunnel a transient deformation or a permanent displacement?",
+    "Fault rupture through the alignment: transient deformation or permanent displacement?",
+    "Where the fault cuts across our tunnel, should we treat the earthquake load as the passing-wave kind that goes away, or as a permanent displacement? Answer transient deformation or permanent displacement."
+   ],
+   "report": {"demand": "one of: transient_deformation, permanent_displacement"},
+   "expected": {"status": "done", "result": {"demand": {"one_of": ["permanent_displacement", "permanent displacement", "permanent", "permanent ground displacement"]}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_hazard_treatment", "args": {"mechanism": "fault_rupture"}}],
+   "answer": {"status": "done", "result": {"demand": "$0.demand"}}
+  },
+  {
+   "id": "c20-fault-option",
+   "chapter": "20",
+   "set": "judgement",
+   "source": "Ch 20, sec:permanent-displacement: oversizing works only while the displacement is small relative to the clearance; articulation suits a narrow zone whose location is well constrained; a ductile lining spreads a modest offset but cannot absorb a large one; accepting and repairing damage is left where the displacement is large or its location poorly known",
+   "phrasings": [
+    "A fault zone about 200 m wide crosses the alignment; the rupture could occur anywhere within it and the expected displacement is 1.5 m. An enlarged section could provide only 0.4 m of clearance around the operating envelope, and the lining designer advises that a ductile lining could spread no more than about 0.3 m of offset. Which way of accommodating the displacement should be adopted: oversize, articulate, ductile lining, or accept and repair?",
+    "Fault: 1.5 m offset, location anywhere in a 200 m zone, oversize clearance 0.4 m, ductile lining good for 0.3 m at most. Oversize, articulate, ductile, or accept and repair?",
+    "We expect about 1.5 m of fault slip somewhere in a poorly defined 200 m wide zone, the most we could gain by enlarging the section is 0.4 m of clearance, and our lining designer reckons a ductile lining could spread only about 0.3 m. Of oversizing, articulating, a ductile lining, and accepting and repairing the damage, which approach fits?"
+   ],
+   "report": {"option": "one of: oversize, articulate, ductile, accept_and_repair"},
+   "expected": {"status": "done", "result": {"option": {"one_of": ["accept_and_repair", "accept and repair", "accept-and-repair", "accept damage and repair", "accepting and repairing", "accepting and repairing damage", "accept damage", "accept and repair damage"]}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_fault_crossing_screen", "args": {"displacement_m": 1.5, "clearance_m": 0.4, "location_constrained": false, "zone_narrow": false, "zone_width_m": 200, "ductile_capacity_m": 0.3}}],
+   "answer": {"status": "done", "result": {"option": "$0.options_not_ruled_out.0"}}
+  },
+  {
+   "id": "c20-flexible-or-stiff",
+   "chapter": "20",
+   "set": "judgement",
+   "source": "Ch 20, sec:simplified-seismic: stiffening a lining to resist seismic distortion increases its forces; a flexible lining is generally the better seismic structure",
+   "phrasings": [
+    "Ovaling analysis of a circular bored tunnel lining shows high bending moments. Should the lining generally be made stiffer to resist the seismic distortion, or more flexible to follow it? Answer stiffer or flexible.",
+    "Seismic ovaling, circular lining: go stiffer or more flexible? One word.",
+    "Our circular lining attracts large seismic moments in ovaling. Is the better move to stiffen it, or to let it be flexible and detail for the distortion? Say stiffer or flexible."
+   ],
+   "report": {"lining": "one of: stiffer, flexible"},
+   "expected": {"status": "done", "result": {"lining": {"one_of": ["flexible", "more flexible", "flexible lining"]}}},
+   "traps": [],
+   "scripted": [{"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.25, "flexibility_ratio": 1.0}}, {"tool": "seismic_ovaling_full_slip", "args": {"nu": 0.25, "flexibility_ratio": 100.0}}],
+   "answer": {"status": "done", "result": {"lining": "flexible"}}
+  }
+ ]
+}

@@ -27,6 +27,10 @@ scikit-learn>=1.4
 XlsxWriter>=3.1
 openpyxl>=3.1
 
+# Required by the book agent (geo_platform/agent) to check tool arguments
+# against their schemas: types, bounds, enums and unknown arguments.
+jsonschema>=4.20       # tested at 4.26.0
+
 # Required by SMR Slope.py and smr_streamlit.py for the stereographic
 # projection. It is not a dependency of any other script, and those two will
 # not start without it.

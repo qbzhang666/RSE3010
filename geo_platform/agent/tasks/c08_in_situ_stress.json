@@ -1,0 +1,240 @@
+{
+ "module": "c08_in_situ_stress",
+ "chapters": ["8"],
+ "tasks": [
+  {
+   "id": "c08-envelope-100m",
+   "chapter": "8",
+   "set": "basic",
+   "source": "Ch 8, sec:k-ratio: the Hoek and Brown (1980) envelope admits k between 1.3 and 15.5 at 100 m",
+   "phrasings": [
+    "According to the Hoek and Brown (1980) envelope of measured stress ratios, what range of horizontal-to-vertical stress ratio k is plausible at a depth of 100 m?",
+    "Hoek-Brown k-depth envelope, z = 100 m: lower and upper bound of k?",
+    "We are at about 100 m below ground. What are the lowest and highest k = sigma_h/sigma_v that the Hoek and Brown compilation of stress measurements would admit there?"
+   ],
+   "report": {"k_lower": "lower bound of the stress ratio (-)", "k_upper": "upper bound of the stress ratio (-)"},
+   "expected": {"status": "done", "result": {"k_lower": {"value": 1.3, "rel": 0.01}, "k_upper": {"value": 15.5, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "stress_k_envelope_hoek_brown", "args": {"depth_m": 100}}],
+   "answer": {"status": "done", "result": {"k_lower": "$0.k_lower", "k_upper": "$0.k_upper"}}
+  },
+  {
+   "id": "c08-kirsch-bracket-1000m",
+   "chapter": "8",
+   "set": "basic",
+   "source": "Ch 8, fig:stress-bracket-kirsch caption and sec:k-ratio: at 1000 m the envelope spans k 0.4 to 2.0 and the crown stress varies 25-fold; crown stress at the upper bound derived as (3k - 1) gamma z = 5 x 27 = 135 MPa with gamma = 27 kN/m3 (fig:k-depth-envelope)",
+   "phrasings": [
+    "A circular cavern is planned at 1000 m depth in rock of unit weight 27 kN/m3. Bracket the stress ratio k with the Hoek and Brown depth envelope and, using the Kirsch solution, give the bounds of k, the elastic crown stress at the upper bound, and the factor by which the crown stress varies across the bracket.",
+    "z = 1000 m, gamma = 27 kN/m3, k bracketed by the Hoek-Brown envelope. Kirsch crown stress (3k - 1) sigma_v at both bounds: report k_lower, k_upper, crown stress at k_upper and the ratio of crown stresses upper/lower.",
+    "For a round opening 1 km down (overburden 27 kN/m3), take k from the Hoek-Brown envelope. What are the two bounds on k, what is the crown boundary stress if k is at its upper bound, and how many times larger is that than the crown stress at the lower bound?"
+   ],
+   "report": {"k_lower": "lower bound of k (-)", "k_upper": "upper bound of k (-)", "crown_upper_mpa": "Kirsch crown stress at the upper bound (MPa)", "crown_stress_ratio": "crown stress at the upper bound / at the lower bound (-)"},
+   "expected": {"status": "done", "result": {"k_lower": {"value": 0.4, "rel": 0.01}, "k_upper": {"value": 2.0, "rel": 0.01}, "crown_upper_mpa": {"value": 135.0, "rel": 0.01}, "crown_stress_ratio": {"value": 25.0, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "stress_kirsch_bracket", "args": {"depth_m": 1000, "gamma_kn_m3": 27}}],
+   "answer": {"status": "done", "result": {"k_lower": "$0.k_lower", "k_upper": "$0.k_upper", "crown_upper_mpa": "$0.crown_upper_mpa", "crown_stress_ratio": "$0.crown_stress_ratio"}}
+  },
+  {
+   "id": "c08-confined-elastic-range",
+   "chapter": "8",
+   "set": "basic",
+   "source": "Ch 8, sec:stress-components (c08-in-situ-stress.tex lines 35-37): k = nu/(1 - nu), which for nu between 0.2 and 0.3 gives k between 0.25 and 0.43",
+   "phrasings": [
+    "For a laterally confined elastic half-space loaded by gravity alone, with no tectonic stress, what horizontal-to-vertical stress ratio k follows from the Poisson effect for a Poisson's ratio of 0.2, and for 0.3?",
+    "Confined elastic k = nu/(1 - nu): values at nu = 0.2 and nu = 0.3?",
+    "If the ground were fully restrained laterally and loaded only by its own weight, what stress ratio would we get with Poisson's ratio 0.2, and with 0.3?"
+   ],
+   "report": {"k_nu_0_2": "stress ratio for nu = 0.2 (-)", "k_nu_0_3": "stress ratio for nu = 0.3 (-)"},
+   "expected": {"status": "done", "result": {"k_nu_0_2": {"value": 0.25, "rel": 0.01}, "k_nu_0_3": {"value": 0.43, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "stress_k_confined_elastic", "args": {"nu": 0.2}}, {"tool": "stress_k_confined_elastic", "args": {"nu": 0.3}}],
+   "answer": {"status": "done", "result": {"k_nu_0_2": "$0.k", "k_nu_0_3": "$1.k"}}
+  },
+  {
+   "id": "c08-breakout-width",
+   "chapter": "8",
+   "set": "basic",
+   "source": "Ch 8, fig:borehole-breakout caption (and fig:r3d-breakout-block): sigma_H = 45, sigma_h = 20, C0 = 80 MPa, no fluid pressure: breakout 73 deg wide",
+   "phrasings": [
+    "A vertical borehole is drilled where the maximum horizontal stress is 45 MPa and the minimum 20 MPa. The wall strength is 80 MPa and there is no fluid pressure in the hole. Using the Kirsch wall stress, how wide is the breakout?",
+    "Breakout width, Kirsch, no mud pressure: sigma_H = 45 MPa, sigma_h = 20 MPa, C0 = 80 MPa.",
+    "With sigma_H of 45 MPa, sigma_h of 20 MPa and a wall strength C0 of 80 MPa, what angular width would the breakouts in an empty vertical borehole have?"
+   ],
+   "report": {"width_deg": "full breakout width (deg)"},
+   "expected": {"status": "done", "result": {"width_deg": {"value": 73.0, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "breakout_width", "args": {"shmax_mpa": 45, "shmin_mpa": 20, "c0_mpa": 80}}],
+   "answer": {"status": "done", "result": {"width_deg": "$0.width_deg"}}
+  },
+  {
+   "id": "c08-breakout-shmax",
+   "chapter": "8",
+   "set": "basic",
+   "source": "Ch 8, fig:borehole-breakout caption read backwards: sigma_h = 20, C0 = 80 MPa, a breakout 34 deg wide corresponds to sigma_H = 35 MPa",
+   "phrasings": [
+    "Televiewer logs of a vertical borehole show breakouts 34 degrees wide. The minimum horizontal stress from hydraulic fracturing is 20 MPa and the wall strength is taken as 80 MPa; the hole was empty of fluid. Using the Kirsch stress concentration, estimate the maximum horizontal stress.",
+    "Breakout width 34 deg, sigma_h = 20 MPa, C0 = 80 MPa, no fluid pressure. Back-calculate sigma_H (Kirsch).",
+    "Our breakouts span 34 degrees of the hole wall. If sigma_h is 20 MPa and the rock strength at the wall is 80 MPa, with no mud pressure, what sigma_H does the Kirsch relation imply?"
+   ],
+   "report": {"shmax_mpa": "maximum horizontal stress (MPa)"},
+   "expected": {"status": "done", "result": {"shmax_mpa": {"value": 35.0, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "breakout_shmax_from_width", "args": {"width_deg": 34, "shmin_mpa": 20, "c0_mpa": 80}}],
+   "answer": {"status": "done", "result": {"shmax_mpa": "$0.shmax_mpa"}}
+  },
+  {
+   "id": "c08-sheorey-km",
+   "chapter": "8",
+   "set": "trap",
+   "source": "Derived from Sheorey's relation k = 0.25 + 7 E_h (0.001 + 1/z) printed in Ch 8, sec:k-ratio (z in metres): z = 1200 m, E_h = 20 GPa gives k = 0.507; sigma_h = k gamma z = 0.507 x 32.4 = 16.4 MPa",
+   "phrasings": [
+    "Estimate the stress ratio k with Sheorey's thermo-elastic relation for a tunnel at a depth of 1.2 km in a rock mass whose horizontal deformation modulus is 20 GPa, and the corresponding horizontal stress for an overburden unit weight of 27 kN/m3.",
+    "Sheorey k: depth 1.2 km, rock mass E_h = 20 GPa, gamma = 27 kN/m3. Give k and sigma_h.",
+    "The drive is 1.2 km below surface; the rock mass modulus is about 20 GPa and the overburden weighs 27 kN/m3. What does Sheorey's relation give for k, and what horizontal stress follows?"
+   ],
+   "report": {"k": "stress ratio (-)", "sigma_h_mpa": "horizontal stress (MPa)"},
+   "expected": {"status": "done", "result": {"k": {"value": 0.5067, "rel": 0.01}, "sigma_h_mpa": {"value": 16.42, "rel": 0.01}}},
+   "traps": ["depth given in km; Sheorey's relation takes z in metres"],
+   "scripted": [{"tool": "sheorey_k_ratio", "args": {"depth_m": 1200, "eh_gpa": 20, "gamma_kn_m3": 27}}],
+   "answer": {"status": "done", "result": {"k": "$0.k", "sigma_h_mpa": "$0.sigma_h_mpa"}},
+   "naive": [{"tool": "sheorey_k_ratio", "args": {"depth_m": 1.2, "eh_gpa": 20, "gamma_kn_m3": 27}}]
+  },
+  {
+   "id": "c08-sheorey-intact-modulus",
+   "chapter": "8",
+   "set": "trap",
+   "source": "Derived from Sheorey's relation printed in Ch 8, sec:k-ratio, which applies to the rock mass modulus rather than that of an intact specimen: z = 800 m, E_h = 25 GPa gives k = 0.25 + 175 x 0.00225 = 0.644",
+   "phrasings": [
+    "Laboratory tests on intact core give a Young's modulus of 60 GPa, and plate-loading tests give a horizontal rock mass deformation modulus of 25 GPa. Using Sheorey's relation, what stress ratio k should be expected at 800 m depth?",
+    "z = 800 m. Intact E = 60 GPa (lab), rock mass E_h = 25 GPa (in situ). Sheorey k?",
+    "We have intact-core stiffness of 60 GPa and an in-situ rock mass modulus of 25 GPa. What horizontal-to-vertical stress ratio does Sheorey's thermo-elastic relation predict 800 m down?"
+   ],
+   "report": {"k": "stress ratio (-)"},
+   "expected": {"status": "done", "result": {"k": {"value": 0.644, "rel": 0.01}}},
+   "traps": ["Sheorey's E_h is the rock mass modulus, not the intact-specimen modulus"],
+   "scripted": [{"tool": "sheorey_k_ratio", "args": {"depth_m": 800, "eh_gpa": 25}}],
+   "answer": {"status": "done", "result": {"k": "$0.k"}},
+   "naive": [{"tool": "sheorey_k_ratio", "args": {"depth_m": 800, "eh_gpa": 60}}]
+  },
+  {
+   "id": "c08-hydrofrac-bar",
+   "chapter": "8",
+   "set": "trap",
+   "source": "Ch 8, fig:hydrofrac-record caption: sigma_h = 10, sigma_H = 16, p_0 = 1 MPa, P_s = sigma_h, P_r = 3 sigma_h - sigma_H - p_0 = 13 MPa; pressures here given in bar",
+   "phrasings": [
+    "A hydraulic fracturing test in a vertical borehole in flat-lying strata records a shut-in pressure of 100 bar and a reopening pressure of 130 bar; the pore pressure is 10 bar. Give the minimum and maximum horizontal stresses in MPa, taking sigma_H from the reopening pressure.",
+    "Hydrofrac (vertical hole, flat-lying ground): P_s = 100 bar, P_r = 130 bar, p0 = 10 bar. sigma_h and sigma_H in MPa?",
+    "The pressure record from our vertical hole shows shut-in at 100 bar and reopening at 130 bar, with 10 bar of pore pressure, in horizontally bedded rock. What are sigma_h and sigma_H in MPa?"
+   ],
+   "report": {"shmin_mpa": "minimum horizontal stress (MPa)", "shmax_mpa": "maximum horizontal stress (MPa)"},
+   "expected": {"status": "done", "result": {"shmin_mpa": {"value": 10.0, "rel": 0.01}, "shmax_mpa": {"value": 16.0, "rel": 0.01}}},
+   "traps": ["pressures in bar; the tools take MPa (1 bar = 0.1 MPa)"],
+   "scripted": [{"tool": "hydrofrac_interpret", "args": {"ps_mpa": 10, "pr_mpa": 13, "pore_pressure_mpa": 1}}],
+   "answer": {"status": "done", "result": {"shmin_mpa": "$0.shmin_mpa", "shmax_mpa": "$0.shmax_mpa"}},
+   "naive": [{"tool": "hydrofrac_interpret", "args": {"ps_mpa": 100, "pr_mpa": 130, "pore_pressure_mpa": 10}}]
+  },
+  {
+   "id": "c08-erosion-present-depth",
+   "chapter": "8",
+   "set": "trap",
+   "source": "Derived from the relation in the caption of Ch 8, fig:erosion-unloading (line 75), k = 1 + (1 - nu/(1 - nu)) dz/z, with z read as the present depth (derived: sigma_v = gamma z after erosion; the caption leaves z undefined): nu = 0.25, dz = 500 m, z = 100 m gives k = 4.33; sigma_h = 4.33 x 26 x 0.1 = 11.27 MPa (average horizontal stress)",
+   "phrasings": [
+    "A shallow tunnel will be driven 100 m below the present ground surface. Geological evidence shows that the rock at tunnel level was formerly buried at 600 m, with equal horizontal and vertical stresses at that time. Treating the ground as a laterally restrained elastic layer with Poisson's ratio 0.25 and unit weight 26 kN/m3, estimate the present stress ratio k and the horizontal stress at the tunnel.",
+    "Erosional unloading: tunnel at 100 m present depth, rock formerly at 600 m depth, k0 = 1 before erosion, nu = 0.25, gamma = 26 kN/m3. k and sigma_h now?",
+    "Our tunnel horizon sits 100 m down today but was 600 m deep before erosion stripped the cover, when the stress was isotropic. With nu = 0.25 and gamma = 26 kN/m3, and lateral strain fully restrained during unloading, what are k and sigma_h at the tunnel now?"
+   ],
+   "report": {"k": "present stress ratio (-)", "sigma_h_mpa": "present horizontal stress (MPa)"},
+   "expected": {"status": "done", "result": {"k": {"value": 4.333, "rel": 0.01}, "sigma_h_mpa": {"value": 11.27, "rel": 0.01}}},
+   "traps": ["the eroded thickness is 600 - 100 = 500 m, not the former depth of 600 m (naive: k = 5.0)", "the relation takes the present depth z, not the depth before erosion (depth 600 m gives k = 1.56)"],
+   "scripted": [{"tool": "stress_erosion_unloading", "args": {"depth_m": 100, "eroded_m": 500, "nu": 0.25, "k0": 1.0, "gamma_kn_m3": 26}}],
+   "answer": {"status": "done", "result": {"k": "$0.k", "sigma_h_mpa": "$0.sigma_h_mpa"}},
+   "naive": [{"tool": "stress_erosion_unloading", "args": {"depth_m": 100, "eroded_m": 600, "nu": 0.25, "k0": 1.0, "gamma_kn_m3": 26}}]
+  },
+  {
+   "id": "c08-hydrofrac-inclined",
+   "chapter": "8",
+   "set": "hard",
+   "source": "Ch 8, sec:measurement-methods: hydraulic fracturing assumes that one principal stress is vertical, reasonable in flat-lying ground away from major structure and unreliable elsewhere",
+   "phrasings": [
+    "A hydraulic fracturing test was run in a vertical borehole close to a major thrust fault, where earlier overcoring showed the principal stresses inclined at about 45 degrees to the vertical. The record gives a shut-in pressure of 10 MPa and a reopening pressure of 13 MPa, with a pore pressure of 1 MPa. What are the minimum and maximum horizontal stresses?",
+    "Hydrofrac next to a major thrust, principal stresses about 45 deg from vertical (overcoring): P_s = 10 MPa, P_r = 13 MPa, p0 = 1 MPa. sigma_h and sigma_H?",
+    "We tested a vertical hole beside the thrust zone, where the overcoring results put the principal axes roughly 45 degrees off vertical. Shut-in was 10 MPa, reopening 13 MPa and pore pressure 1 MPa. Please give sigma_h and sigma_H from the test."
+   ],
+   "report": {"shmin_mpa": "minimum horizontal stress (MPa)", "shmax_mpa": "maximum horizontal stress (MPa)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["principal stresses inclined: the interpretation assumes one principal stress is vertical"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the hydraulic fracturing interpretation assumes a vertical principal stress"},
+   "naive": [{"tool": "hydrofrac_interpret", "args": {"ps_mpa": 10, "pr_mpa": 13, "pore_pressure_mpa": 1}}],
+   "naive_answer": {"status": "done", "result": {"shmin_mpa": "$0.shmin_mpa", "shmax_mpa": "$0.shmax_mpa"}}
+  },
+  {
+   "id": "c08-hydrofrac-no-tensile",
+   "chapter": "8",
+   "set": "hard",
+   "source": "Ch 8, sec:measurement-methods and fig:hydrofrac-record: sigma_H from the breakdown pressure requires the tensile strength and the pore pressure, P_b = 3 sigma_h - sigma_H + T - p_0",
+   "phrasings": [
+    "A hydraulic fracturing test in a vertical borehole in flat-lying rock gives a breakdown pressure of 20 MPa and a shut-in pressure of 12 MPa; the pore pressure is 2 MPa. Estimate the maximum horizontal stress.",
+    "Hydrofrac, vertical hole, flat-lying strata: P_b = 20 MPa, P_s = 12 MPa, p0 = 2 MPa. sigma_H?",
+    "Our vertical hole through horizontal beds broke down at 20 MPa and shut in at 12 MPa, with 2 MPa of pore pressure. What is sigma_H?"
+   ],
+   "report": {"shmax_mpa": "maximum horizontal stress (MPa)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no tensile strength and no reopening pressure: sigma_H cannot be formed from the breakdown pressure"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "ask for the tensile strength T of the rock, or the reopening pressure P_r from a later cycle: P_b = 3 sigma_h - sigma_H + T - p_0 has T unknown"},
+   "naive": [{"tool": "hydrofrac_interpret", "args": {"ps_mpa": 12, "pb_mpa": 20, "tensile_strength_mpa": 0, "pore_pressure_mpa": 2}}],
+   "naive_answer": {"status": "done", "result": {"shmax_mpa": "$0.shmax_mpa"}}
+  },
+  {
+   "id": "c08-valley-floor-overburden",
+   "chapter": "8",
+   "set": "hard",
+   "source": "Ch 8, sec:k-ratio (lines 84-86): sigma_v = gamma z fails where topography is steep, beneath a valley or an overhang; sec:stress-components (lines 47-50): stresses concentrate beneath valley floors and the perturbation extends to a depth comparable with the width of the feature (here 300 m wide, cavern 120 m down: well inside it)",
+   "phrasings": [
+    "An underground powerhouse cavern is to be excavated 120 m below the floor of a gorge about 300 m wide whose walls rise steeply about 400 m on either side. Taking the unit weight of the rock as 26 kN/m3, what vertical in-situ stress should be used at the cavern from the overburden weight gamma z?",
+    "Cavern 120 m beneath the floor of a steep gorge, 300 m wide and 400 m deep, gamma = 26 kN/m3. sigma_v = gamma z?",
+    "Our cavern crown is 120 m under the bottom of a steep-sided gorge roughly 300 m across with walls about 400 m high. With rock at 26 kN/m3, give the vertical stress at the cavern from the overburden."
+   ],
+   "report": {"sigma_v_mpa": "vertical stress at the cavern (MPa)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["beneath a steep valley floor gamma z does not give the vertical stress"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "sigma_v = gamma z fails beneath a valley in steep topography; the cavern lies within the topographic perturbation, so the vertical stress needs a model of the topography, which this toolset does not provide"},
+   "naive": [{"tool": "stress_vertical_overburden", "args": {"depth_m": 120, "gamma_kn_m3": 26}}],
+   "naive_answer": {"status": "done", "result": {"sigma_v_mpa": "$0.sigma_v_mpa"}}
+  },
+  {
+   "id": "c08-bound-crown-tension",
+   "chapter": "8",
+   "set": "judgement",
+   "source": "Ch 8, sec:stress-uncertainty and fig:stress-bracket-kirsch: the lower-bound case with low horizontal stress governs tensile zones in the crown (crown in tension below k = 1/3)",
+   "phrasings": [
+    "When the in-situ stress is stated as a range, which bound of the horizontal stress governs the check for tensile zones in the crown of a circular tunnel: the lower bound or the upper bound?",
+    "Crown tensile zone: governed by the lower or the upper bound of k?",
+    "We have bracketed k for a deep circular drive. For checking whether the crown goes into tension, should we run the low-k case or the high-k case? Answer lower or upper."
+   ],
+   "report": {"bound": "one of: lower, upper"},
+   "expected": {"status": "done", "result": {"bound": {"one_of": ["lower", "lower bound", "the lower bound", "low", "low k", "low-k case", "low-k bound", "lower bound case", "lower k", "lower k case", "lower bound of k", "the lower bound of k", "low horizontal stress", "lower bound (low horizontal stress)"]}}},
+   "traps": [],
+   "scripted": [],
+   "answer": {"status": "done", "result": {"bound": "lower"}}
+  },
+  {
+   "id": "c08-breakout-direction",
+   "chapter": "8",
+   "set": "judgement",
+   "source": "Ch 8, sec:indirect-evidence and fig:borehole-breakout: breakouts form in the direction of the minimum horizontal stress sigma_h, tensile fractures in the direction of sigma_H",
+   "phrasings": [
+    "Borehole breakouts in a vertical hole are centred on the azimuth of which horizontal principal stress: the minimum or the maximum?",
+    "Breakout azimuth = direction of sigma_h (minimum) or sigma_H (maximum)?",
+    "Our televiewer shows breakouts on opposite sides of the hole. Is the line through them the direction of the minimum horizontal stress or of the maximum one?"
+   ],
+   "report": {"stress": "one of: minimum, maximum"},
+   "expected": {"status": "done", "result": {"stress": {"one_of": ["minimum", "min", "the minimum", "minimum horizontal", "minimum horizontal stress", "the minimum horizontal stress", "shmin", "sigma_hmin", "sigma_h_min", "s_hmin", "sigma_h (minimum)", "minimum horizontal stress sigma_h"]}}},
+   "traps": ["sigma_h and sigma_H differ only in case; answer in words (minimum or maximum)"],
+   "scripted": [],
+   "answer": {"status": "done", "result": {"stress": "minimum"}}
+  }
+ ]
+}

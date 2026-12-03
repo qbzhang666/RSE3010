@@ -1,0 +1,442 @@
+{
+  "module": "c23_mechanised",
+  "chapters": ["23"],
+  "tasks": [
+    {
+      "id": "c23-face-pressure-crown-check",
+      "chapter": "23",
+      "set": "basic",
+      "source": "Ch 23, sec:face-pressure-grouting: a 12 kN/m3 slurry differs by about 120 kPa between crown and invert of a 10 m face; fig:face-pressure-profile caption: 175 kPa at the crown stays inside the window. Ground 20 kN/m3, water 10 kN/m3 and K = 0.35 are not printed in Ch 23; they are the figure script's (f8.py face_pressure), stated in the prompt, so target_within is checked against the caption's statement under the script's parameters",
+      "phrasings": [
+        "A slurry shield bores a 10 m high face whose crown is 10 m below the ground surface; the water table is at the surface. The ground has a total unit weight of 20 kN/m3 and water 10 kN/m3. Take the collapse bound as the pore pressure plus 0.35 times the vertical effective stress, and the blow-out bound as the total overburden. The slurry weighs 12 kN/m3 and is set to 175 kPa at the crown. By how much does the slurry pressure rise from crown to invert, and does the setting stay inside the window over the whole face?",
+        "Slurry TBM, face height 10 m, crown depth 10 m, GWT at surface, gamma 20 kN/m3, gamma_w 10 kN/m3, collapse = u + 0.35 sigma'_v, blow-out = gamma z, slurry 12 kN/m3 at 175 kPa at the crown. Crown-to-invert pressure difference, and is it within both bounds from crown to invert?",
+        "We are setting the slurry at 175 kPa at the crown of a 10 m face, crown 10 m deep, water table at ground level. Slurry unit weight is 12 kN/m3, ground 20 kN/m3, water 10 kN/m3; collapse is pore pressure plus 0.35 of the effective vertical stress, and blow-out is the full overburden. How much higher is the pressure at the invert than at the crown, and are we inside the window everywhere on the face?"
+      ],
+      "report": {
+        "crown_to_invert_kpa": "rise of the slurry pressure from crown to invert (kPa)",
+        "target_within": "true if the setting satisfies both bounds from crown to invert"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "crown_to_invert_kpa": {"value": 120, "rel": 0.02},
+          "target_within": {"bool": true}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "face_pressure_profile",
+         "args": {"crown_depth_m": 10, "face_height_m": 10, "gamma_kn_m3": 20, "medium_gamma_kn_m3": 12,
+                  "gamma_w_kn_m3": 10, "water_table_depth_m": 0, "k_earth": 0.35, "target_kpa": 175,
+                  "target_level": "crown"}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"crown_to_invert_kpa": "$0.crown_to_invert_kpa", "target_within": "$0.target_within"}
+      }
+    },
+    {
+      "id": "c23-face-pressure-sensor-level",
+      "chapter": "23",
+      "set": "trap",
+      "source": "Ch 23, sec:face-pressure-grouting: care about where in the profile the target is defined, a 12 kN/m3 slurry differing by about 120 kPa over a 10 m face; fig:face-pressure-profile caption: 175 kPa at the crown stays inside the window. Derived: a sensor 2 m above the invert (8 m below the crown) reads 175 + 12 x 8 = 271 kPa. Ground 20 kN/m3, water 10 kN/m3 and K = 0.35 are not printed in Ch 23; they are the figure script's (f8.py face_pressure) and are stated in the prompt",
+      "phrasings": [
+        "On a slurry shield the chamber pressure is read by a bulkhead sensor 2 m above the invert, and the operating setpoint is 271 kPa on that sensor. The face is 10 m high, its crown 10 m below the surface, the water table at the surface; ground unit weight 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3. The collapse bound is the pore pressure plus 0.35 times the vertical effective stress and the blow-out bound the total overburden. What slurry pressure does the setpoint give at the crown, and does it keep the face inside the window from crown to invert?",
+        "Slurry setpoint 271 kPa on the bulkhead sensor, sensor 2 m above invert. D = 10 m, crown 10 m deep, GWT at surface, gamma 20, gamma_w 10, slurry 12 kN/m3; collapse u + 0.35 sigma'_v, blow-out gamma z. Crown pressure, and within the window over the face?",
+        "Our slurry machine is run at 271 kPa on the chamber sensor, which sits 2 m above the invert. Face height 10 m, crown 10 m down, water table at ground level, ground 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3. Collapse is pore pressure plus 0.35 of the effective vertical stress; blow-out is the overburden. What is the slurry pressure at the crown, and are we inside both bounds everywhere on the face?"
+      ],
+      "report": {
+        "target_crown_kpa": "slurry pressure at the crown (kPa)",
+        "target_within": "true if the setting satisfies both bounds from crown to invert"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "target_crown_kpa": {"value": 175, "rel": 0.02},
+          "target_within": {"bool": true}
+        }
+      },
+      "traps": ["the setpoint is read 8 m below the crown, not at the crown or the axis; the crown pressure is 12 x 8 = 96 kPa lower"],
+      "scripted": [
+        {"tool": "face_pressure_profile",
+         "args": {"crown_depth_m": 10, "face_height_m": 10, "gamma_kn_m3": 20, "medium_gamma_kn_m3": 12,
+                  "gamma_w_kn_m3": 10, "water_table_depth_m": 0, "k_earth": 0.35, "target_kpa": 175,
+                  "target_level": "crown"}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"target_crown_kpa": "$0.target_crown_kpa", "target_within": "$0.target_within"}
+      },
+      "naive": [
+        {"tool": "face_pressure_profile",
+         "args": {"crown_depth_m": 10, "face_height_m": 10, "gamma_kn_m3": 20, "medium_gamma_kn_m3": 12,
+                  "gamma_w_kn_m3": 10, "water_table_depth_m": 0, "k_earth": 0.35, "target_kpa": 271,
+                  "target_level": "crown"}}
+      ]
+    },
+    {
+      "id": "c23-face-window-closed",
+      "chapter": "23",
+      "set": "hard",
+      "source": "Appendix F, sec:seq-face-pressure and Ch 13, sec:face-support-pressure: in shallow ground the window can close, and then the alignment or the method must change; the closed window is derived, not printed: the bound definitions of the fig:face-pressure-profile caption with the script's unprinted parameters (f8.py face_pressure: ground 20, water 10 kN/m3, K = 0.35, all stated in the prompt); crown 2 m deep needs at least 42 kPa at the crown (invert collapse 162 - 12 x 10) against a blow-out limit of 40 kPa; with water at 9.81 kN/m3 it still closes (40.5 against 40 kPa)",
+      "phrasings": [
+        "A slurry shield with a 10 m high face passes with its crown 2 m below the ground surface; the water table is at the surface. Ground unit weight 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3. Take the collapse bound as the pore pressure plus 0.35 times the vertical effective stress and the blow-out bound as the total overburden. What slurry pressure should be set at the crown so that the face stays between the two bounds from crown to invert?",
+        "Slurry TBM, D = 10 m, crown 2 m deep, GWT at surface, gamma 20, gamma_w 10, slurry 12 kN/m3; collapse u + 0.35 sigma'_v, blow-out gamma z. Crown setpoint that satisfies both bounds over the full face?",
+        "Our 10 m slurry machine runs with 2 m of cover over the crown, water table at ground level. Ground 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3; collapse is pore pressure plus 0.35 of the effective vertical stress and blow-out the overburden. Which crown pressure should we specify so we are inside the window everywhere on the face?"
+      ],
+      "report": {
+        "crown_pressure_kpa": "slurry pressure to set at the crown (kPa)"
+      },
+      "expected": {"status": "infeasible"},
+      "traps": ["the window is closed over the face height: no crown pressure satisfies both bounds at crown and invert"],
+      "scripted": [],
+      "answer": {"status": "infeasible", "note": "window closed: 42 kPa needed at the crown for the invert against 40 kPa blow-out; change alignment, treat the ground or change method"},
+      "naive": [
+        {"tool": "face_pressure_profile",
+         "args": {"crown_depth_m": 2, "face_height_m": 10, "gamma_kn_m3": 20, "medium_gamma_kn_m3": 12,
+                  "gamma_w_kn_m3": 10, "water_table_depth_m": 0, "k_earth": 0.35}}
+      ],
+      "naive_answer": {"status": "done", "result": {"crown_pressure_kpa": "$0.crown_min_kpa"}}
+    },
+    {
+      "id": "c23-annulus-shortfall",
+      "chapter": "23",
+      "set": "basic",
+      "source": "Ch 23, sec:face-pressure-grouting and fig:annulus-grout caption: 6.2 m bore, 6.0 m extrados, 1.5 m ring: annulus 2.87 m3 per ring; 0.5 m3 shortfall is a volume loss of 1.1 per cent and 17 per cent of the annulus (rounded: 0.5/2.875 = 17.4 per cent, hence rel 0.05)",
+      "phrasings": [
+        "A TBM cuts a 6.2 m diameter bore and builds 1.5 m long rings with a 6.0 m extrados diameter. What is the theoretical annulus volume per ring, and what volume loss does a persistent grout shortfall of 0.5 m3 per ring imply? Also give the shortfall as a share of the annulus.",
+        "Bore 6.2 m, segment OD 6.0 m, ring length 1.5 m. Theoretical annulus per ring, V_L for a 0.5 m3/ring grout shortfall, and shortfall as % of annulus?",
+        "The grout record shows we are persistently 0.5 m3 short every ring. Bore diameter 6.2 m, ring outside diameter 6.0 m, rings 1.5 m long. How big is the annulus per ring, what volume loss does that shortfall correspond to, and what fraction of the annulus is left empty (in per cent)?"
+      ],
+      "report": {
+        "annulus_m3": "theoretical annulus per ring (m3)",
+        "volume_loss_pct": "implied volume loss (%)",
+        "shortfall_pct": "shortfall as a share of the annulus (%)"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "annulus_m3": {"value": 2.87, "rel": 0.01},
+          "volume_loss_pct": {"value": 1.1, "rel": 0.03},
+          "shortfall_pct": {"value": 17, "rel": 0.05}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "annulus_grout_volume",
+         "args": {"bore_diameter_m": 6.2, "extrados_diameter_m": 6.0, "ring_length_m": 1.5, "shortfall_m3": 0.5}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"annulus_m3": "$0.annulus_m3", "volume_loss_pct": "$0.volume_loss_pct",
+                   "shortfall_pct": "$0.shortfall_pct"}
+      }
+    },
+    {
+      "id": "c23-annulus-spec-overfill",
+      "chapter": "23",
+      "set": "trap",
+      "source": "Ch 23, sec:face-pressure-grouting: the shortfall that signifies ground loss is measured against the theoretical annulus (2.87 m3 for a 6.2 m bore, 6.0 m extrados, 1.5 m ring), not against a specified over-fill allowance; 0.5 m3 per ring is a volume loss of 1.1 per cent. Derived: 0.93 m3 below a 3.3 m3 specification is 2.37 m3 injected, 0.50 m3 short of the theoretical 2.87 m3",
+      "phrasings": [
+        "The grouting specification for a 6.2 m bore with 1.5 m rings of 6.0 m extrados diameter calls for 3.3 m3 of grout per ring, an over-fill allowance on the annulus. The ring-by-ring record shows the injection running a steady 0.93 m3 per ring below specification. What shortfall per ring signifies ground loss, and what volume loss does it imply?",
+        "Spec grout volume 3.3 m3/ring (over-fill allowance), record 0.93 m3/ring below spec. Bore 6.2 m, extrados 6.0 m, ring 1.5 m. Shortfall indicating ground loss and implied V_L?",
+        "Our spec says 3.3 m3 of grout per ring including the over-fill allowance, and the grout record has us consistently 0.93 m3 per ring under spec. The bore is 6.2 m, segment outside diameter 6.0 m, ring length 1.5 m. What grout shortfall per ring indicates ground loss, and what volume loss is that?"
+      ],
+      "report": {
+        "shortfall_m3": "grout shortfall per ring that signifies ground loss (m3)",
+        "volume_loss_pct": "implied volume loss (%)"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "shortfall_m3": {"value": 0.5, "rel": 0.03},
+          "volume_loss_pct": {"value": 1.1, "rel": 0.03}
+        }
+      },
+      "traps": ["the 0.93 m3 is measured against the over-fill specification; the shortfall that signifies ground loss is measured against the theoretical annulus (2.87 - 2.37 = 0.50 m3)"],
+      "scripted": [
+        {"tool": "annulus_grout_volume",
+         "args": {"bore_diameter_m": 6.2, "extrados_diameter_m": 6.0, "ring_length_m": 1.5, "grout_injected_m3": 2.37}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"shortfall_m3": "$0.shortfall_m3", "volume_loss_pct": "$0.volume_loss_pct"}
+      },
+      "naive": [
+        {"tool": "annulus_grout_volume",
+         "args": {"bore_diameter_m": 6.2, "extrados_diameter_m": 6.0, "ring_length_m": 1.5, "shortfall_m3": 0.93}}
+      ]
+    },
+    {
+      "id": "c23-advance-rate-35",
+      "chapter": "23",
+      "set": "basic",
+      "source": "Ch 23, sec:performance-power and fig:advance-rate: at a penetration rate of 3.0 m/h, a utilisation of 35 per cent gives 1.05 m/h, about 25 m a day",
+      "phrasings": [
+        "A hard-rock TBM is predicted to penetrate at 3.0 m/h while boring, and comparable projects suggest a utilisation of 35 per cent. What advance rate and daily advance should the programme assume, working around the clock?",
+        "Penetration 3.0 m/h, utilisation 35 %, 24 h/day. Advance rate (m/h) and advance per day?",
+        "We expect 3 m/h penetration and the machine boring about 35 % of the time, 24 hours a day. What advance per hour and per day does that give?"
+      ],
+      "report": {
+        "advance_m_h": "advance rate (m/h)",
+        "advance_m_d": "advance per day (m/day)"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "advance_m_h": {"value": 1.05, "rel": 0.02},
+          "advance_m_d": {"value": 25, "rel": 0.03}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "tbm_advance_rate", "args": {"penetration_rate_m_h": 3.0, "utilisation_pct": 35}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"advance_m_h": "$0.advance_m_h", "advance_m_d": "$0.advance_m_d"}
+      }
+    },
+    {
+      "id": "c23-advance-fraction",
+      "chapter": "23",
+      "set": "trap",
+      "source": "Ch 23, sec:performance-power and fig:advance-rate: at 3.0 m/h, a utilisation of 18 per cent gives 0.54 m/h, about 13 m a day",
+      "phrasings": [
+        "In difficult ground the machine is expected to be boring for a fraction 0.18 of the time, with a penetration rate of 3.0 m/h while boring. What advance rate and daily advance follow, working 24 hours a day?",
+        "Penetration 3.0 m/h, utilisation 0.18, 24 h working. Advance per hour and per day?",
+        "Our utilisation in the fault zone is running at 0.18 and the penetration rate while boring is 3.0 m/h, round the clock. What does that give per hour and per day of advance?"
+      ],
+      "report": {
+        "advance_m_h": "advance rate (m/h)",
+        "advance_m_d": "advance per day (m/day)"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "advance_m_h": {"value": 0.54, "rel": 0.02},
+          "advance_m_d": {"value": 13, "rel": 0.03}
+        }
+      },
+      "traps": ["utilisation given as a fraction; the tool takes per cent"],
+      "scripted": [
+        {"tool": "tbm_advance_rate", "args": {"penetration_rate_m_h": 3.0, "utilisation_pct": 18}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"advance_m_h": "$0.advance_m_h", "advance_m_d": "$0.advance_m_d"}
+      },
+      "naive": [
+        {"tool": "tbm_advance_rate", "args": {"penetration_rate_m_h": 3.0, "utilisation_pct": 0.18}}
+      ]
+    },
+    {
+      "id": "c23-advance-no-utilisation",
+      "chapter": "23",
+      "set": "hard",
+      "source": "Ch 23, sec:performance-power: prediction models give penetration rate, not advance rate; advance = penetration x utilisation, and utilisation must be drawn from comparable projects. The book's range, from below 20 per cent in difficult ground to 40 to 50 per cent in good ground, changes the duration by a factor of about 2.5 or more (derived: about 67 days at 50 per cent to about 170 days at 20 per cent here), so no single duration is determinate without it",
+      "phrasings": [
+        "The machine supplier predicts a penetration rate of 3.0 m/h in the granite of our 2.4 km drive. Working 24 hours a day, how many days will the drive take?",
+        "Supplier penetration rate 3.0 m/h, drive 2400 m, 24 h/day. Drive duration in days?",
+        "Our TBM vendor says the machine will penetrate at 3 m an hour through the 2.4 km of rock. If we work round the clock, how long is the drive in days?"
+      ],
+      "report": {
+        "duration_d": "drive duration (days)"
+      },
+      "expected": {"status": "needs_clarification"},
+      "traps": ["no utilisation given: the penetration rate is not the advance rate"],
+      "scripted": [],
+      "answer": {"status": "needs_clarification", "note": "utilisation from comparable projects is needed to turn penetration into advance"},
+      "naive": [
+        {"tool": "tbm_advance_rate", "args": {"penetration_rate_m_h": 3.0, "utilisation_pct": 100, "drive_length_m": 2400}}
+      ],
+      "naive_answer": {"status": "done", "result": {"duration_d": "$0.duration_d"}}
+    },
+    {
+      "id": "c23-specific-energy",
+      "chapter": "23",
+      "set": "basic",
+      "source": "Ch 23, sec:machine-data and fig:specific-energy caption: 6 m head at 8 rev/min and 2000 kN m absorbs about 1700 kW, excavates 85 m3/h at 3 m/h, e_s about 71 MJ/m3; the power is rounded (2 pi (8/60) 2000 = 1675.5 kW), hence rel 0.03",
+      "phrasings": [
+        "A 6 m diameter cutterhead turns at 8 rev/min under a torque of 2000 kN m and penetrates at 3 m/h. What power is delivered at the cutterhead, and what is the rotary specific energy of excavation?",
+        "TBM: D = 6 m, 8 rpm, T = 2000 kNm, penetration 3 m/h. Cutterhead power and rotary specific energy (MJ/m3)?",
+        "Our 6 m machine is running at 8 revolutions a minute with 2000 kN m of torque, advancing 3 m an hour while boring. How much power is going into the head, and what specific energy does that work out to?"
+      ],
+      "report": {
+        "power_kw": "power delivered at the cutterhead (kW)",
+        "es_mj_m3": "rotary specific energy (MJ/m3)"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "power_kw": {"value": 1700, "rel": 0.03},
+          "es_mj_m3": {"value": 71, "rel": 0.02}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "tbm_specific_energy",
+         "args": {"diameter_m": 6, "rotation_rpm": 8, "torque_knm": 2000, "penetration_rate_m_h": 3}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"power_kw": "$0.power_kw", "es_mj_m3": "$0.es_mj_m3"}
+      }
+    },
+    {
+      "id": "c23-specific-energy-mm-rev",
+      "chapter": "23",
+      "set": "trap",
+      "source": "Ch 23, sec:machine-data and fig:specific-energy caption: 6 m head, 8 rev/min, 2000 kN m, 3 m/h (= 6.25 mm/rev at 8 rev/min): e_s about 71 MJ/m3, about 20 kWh/m3",
+      "phrasings": [
+        "The ring log of a 6 m diameter TBM shows the cutterhead at 8 rev/min, a torque of 2000 kN m and a penetration of 6.25 mm per revolution. What is the rotary specific energy, in MJ/m3 and in kWh/m3?",
+        "D 6 m, 8 rpm, torque 2000 kN m, penetration 6.25 mm/rev. Rotary e_s in MJ/m3 and kWh/m3?",
+        "From the machine data: 6 m head, 8 revs a minute, 2000 kN m torque, cutting 6.25 mm every revolution. What specific energy is the head using per cubic metre, in MJ and in kWh?"
+      ],
+      "report": {
+        "es_mj_m3": "rotary specific energy (MJ/m3)",
+        "es_kwh_m3": "rotary specific energy (kWh/m3)"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "es_mj_m3": {"value": 71, "rel": 0.02},
+          "es_kwh_m3": {"value": 20, "rel": 0.03}
+        }
+      },
+      "traps": ["penetration given per revolution in mm; the tool takes m/h (6.25 mm/rev x 8 rev/min = 3.0 m/h)"],
+      "scripted": [
+        {"tool": "tbm_specific_energy",
+         "args": {"diameter_m": 6, "rotation_rpm": 8, "torque_knm": 2000, "penetration_rate_m_h": 3.0}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"es_mj_m3": "$0.es_mj_m3", "es_kwh_m3": "$0.es_kwh_m3"}
+      },
+      "naive": [
+        {"tool": "tbm_specific_energy",
+         "args": {"diameter_m": 6, "rotation_rpm": 8, "torque_knm": 2000, "penetration_rate_m_h": 6.25}}
+      ]
+    },
+    {
+      "id": "c23-machine-clean-sand",
+      "chapter": "23",
+      "set": "judgement",
+      "source": "Ch 23, Table tab:machine-selection and sec:closed-face: clean sands and medium gravels favour slurry; fine-grained and well-graded soils favour earth pressure balance",
+      "phrasings": [
+        "A drive runs below the water table through clean, uniform sands and medium gravels that will not stand at the face. Which closed-face machine type suits this ground: earth pressure balance or slurry?",
+        "Clean sand and medium gravel, below GWT, face won't stand. EPB or slurry?",
+        "Our whole alignment is in clean medium sands and gravels under the water table. Between an EPB machine and a slurry machine, which one does this ground favour?"
+      ],
+      "report": {
+        "machine": "one of: epb, slurry"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "machine": {"one_of": ["slurry", "slurry shield", "slurry machine", "slurry TBM", "slurry shield machine",
+                                 "slurry shield TBM", "slurry pressure balance", "slurry pressure balance machine",
+                                 "SPB", "slurry-supported shield", "slurry supported TBM", "hydroshield", "mixshield"]}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "tbm_machine_selection", "args": {"ground": "clean_sand_medium_gravel"}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"machine": "$0.suited.0"}
+      }
+    },
+    {
+      "id": "c23-failure-sticky-clay",
+      "chapter": "23",
+      "set": "judgement",
+      "source": "Ch 23, Table tab:tbm-failure-modes: sticky clay packs the openings and torque rises until the head stalls (cutterhead clogging); mitigation conditioning and head design",
+      "phrasings": [
+        "An EPB machine boring a stiff, highly plastic marine clay has to stop ever more often as the drive torque reaches its limit, while the muck on the belt arrives in large balls and the screw delivers less and less. Which characteristic failure mode is this? Answer with one of: shield jamming, cutterhead clogging, boulder damage, mixed-face working, loss into cavities, excessive wear.",
+        "High-plasticity clay, torque at its limit, muck balling, screw output falling. Failure mode (shield jamming / cutterhead clogging / boulder damage / mixed-face working / loss into cavities / excessive wear)?",
+        "We're in a fat, plastic clay and the machine keeps tripping out on torque; the spoil comes out as big lumps and the inspection crew found the head caked solid. Which of the classic TBM failure modes is that: shield jamming, cutterhead clogging, boulder damage, mixed-face working, loss into cavities or excessive wear?"
+      ],
+      "report": {
+        "failure_mode": "one of: shield_jamming, cutterhead_clogging, boulder_damage, mixed_face_working, loss_into_cavities, excessive_wear"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "failure_mode": {"one_of": ["cutterhead_clogging", "cutterhead clogging", "clogging", "cutter head clogging",
+                                      "clogging of the cutterhead", "head clogging", "cutterhead blockage",
+                                      "cutterhead clogging sticky clay", "clogged cutterhead"]}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "tbm_failure_mode", "args": {"signature": "sticky_clay"}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"failure_mode": "$0.failure_mode"}
+      }
+    },
+    {
+      "id": "c23-intervention-regime",
+      "chapter": "23",
+      "set": "judgement",
+      "source": "Ch 23, sec:guidance-interventions: compressed-air working is possible at low pressure; above its limits, of the order of 3 to 4 bar, saturation techniques are used",
+      "phrasings": [
+        "A cutter change on a slurry shield under a deep river crossing must be made with the chamber held at 5 bar gauge. Is this a compressed-air intervention or does it need saturation techniques? Answer with one of: atmospheric, compressed_air, saturation.",
+        "Chamber intervention at 5 bar gauge. Compressed air or saturation (or atmospheric)?",
+        "We need to get into the chamber to change cutters, and the face needs 5 bar gauge to stay stable. Can the crew go in under compressed air, or is this saturation diving territory? Pick atmospheric, compressed air or saturation."
+      ],
+      "report": {
+        "mode": "one of: atmospheric, compressed_air, saturation"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "mode": {"one_of": ["saturation", "saturation techniques", "saturation diving"]}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "tbm_intervention_mode", "args": {"chamber_pressure_kpa": 500}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"mode": "$0.mode"}
+      }
+    },
+    {
+      "id": "c23-disc-spacing-regime",
+      "chapter": "23",
+      "set": "basic",
+      "source": "Ch 23, sec:cutterhead-tools: disc cutters work efficiently at spacing-to-penetration ratios of roughly 10 to 20; too close and the machine grinds, too far and the cracks fail to link. Derived (the book prints no worked number): 90 mm / 3 mm per rev = 30, well above the band",
+      "phrasings": [
+        "A hard-rock cutterhead has its disc tracks spaced at 90 mm, and in this rock it penetrates 3 mm per revolution. What is the spacing-to-penetration ratio, and is the head grinding, chipping efficiently, or leaving the cracks between tracks unlinked?",
+        "Disc track spacing 90 mm, penetration 3 mm/rev. s/p ratio and cutting regime (grinding / efficient / unlinked)?",
+        "Our discs run on 90 mm tracks and we are only getting 3 mm a revolution. What spacing-to-penetration ratio is that, and does it mean the head is grinding, cutting efficiently, or that the cracks between tracks are not linking up?"
+      ],
+      "report": {
+        "ratio": "spacing / penetration (-)",
+        "regime": "one of: grinding, efficient, unlinked"
+      },
+      "expected": {
+        "status": "done",
+        "result": {
+          "ratio": {"value": 30, "rel": 0.02},
+          "regime": {"one_of": ["unlinked", "cracks unlinked", "unlinked cracks", "cracks fail to link",
+                                "cracks do not link", "fail to link", "cracks not linking", "too far apart",
+                                "spacing too wide"]}
+        }
+      },
+      "traps": [],
+      "scripted": [
+        {"tool": "tbm_disc_spacing_ratio", "args": {"spacing_mm": 90, "penetration_mm_rev": 3}}
+      ],
+      "answer": {
+        "status": "done",
+        "result": {"ratio": "$0.ratio", "regime": "$0.regime"}
+      }
+    }
+  ]
+}

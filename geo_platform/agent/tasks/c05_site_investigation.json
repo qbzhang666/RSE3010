@@ -1,0 +1,794 @@
+{
+ "module": "c05_site_investigation",
+ "chapters": [
+  "5"
+ ],
+ "tasks": [
+  {
+   "id": "c05-core-run-rqd",
+   "chapter": "5",
+   "set": "basic",
+   "source": "Ch 5, fig:rqd-core-run caption: 1.5 m run, four sound pieces >= 100 mm totalling 840 mm, RQD 56 per cent (Fair), recovery 92 per cent; piece lengths in figures/ch05/rqd-core-run.csv",
+   "phrasings": [
+    "A 1.5 m core run recovered sound core in pieces of 250, 60, 40, 180, 70, 30, 110, 90, 300, 45 and 75 mm, together with one 130 mm piece of soft, weathered core; the rest of the run was lost. What are the Rock Quality Designation and the total core recovery of the run?",
+    "Core run 1.5 m. Sound pieces (mm): 250, 60, 40, 180, 70, 30, 110, 90, 300, 45, 75. Soft weathered piece: 130 mm. Remainder lost. RQD and TCR?",
+    "I'm logging a 1.5 m run. The sound core came out as 250, 60, 40, 180, 70, 30, 110, 90, 300, 45 and 75 mm pieces, plus one soft, weathered stick 130 mm long, and the remaining length was not recovered. Can you give me the RQD and the total core recovery?"
+   ],
+   "report": {
+    "rqd_pct": "Rock Quality Designation (%)",
+    "tcr_pct": "total core recovery (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rqd_pct": {
+      "value": 56,
+      "rel": 0.02
+     },
+     "tcr_pct": {
+      "value": 92,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rqd_core_run",
+     "args": {
+      "pieces_mm": [
+       250,
+       60,
+       40,
+       180,
+       70,
+       30,
+       110,
+       90,
+       300,
+       45,
+       75
+      ],
+      "soft_pieces_mm": [
+       130
+      ],
+      "run_length_m": 1.5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rqd_pct": "$0.rqd_pct",
+     "tcr_pct": "$0.tcr_pct"
+    }
+   }
+  },
+  {
+   "id": "c05-core-run-depth-interval",
+   "chapter": "5",
+   "set": "trap",
+   "source": "Ch 5, fig:rqd-core-run caption: 1.5 m run, four sound pieces >= 100 mm totalling 840 mm, RQD 56 per cent; 'the lost core stays in the run length' (the depths 12.0-13.5 m are the task's framing of the 1.5 m run)",
+   "phrasings": [
+    "A core run was drilled from 12.0 m to 13.5 m depth. It recovered sound pieces of 250, 60, 40, 180, 70, 30, 110, 90, 300, 45 and 75 mm and one 130 mm piece of soft, weathered core. What is the Rock Quality Designation of the run?",
+    "Run 12.0-13.5 m. Sound pieces (mm): 250, 60, 40, 180, 70, 30, 110, 90, 300, 45, 75. Soft weathered piece 130 mm. RQD?",
+    "We cored from 12.0 m down to 13.5 m and got sound core in 250, 60, 40, 180, 70, 30, 110, 90, 300, 45 and 75 mm pieces, plus a soft weathered stick of 130 mm. What RQD do I log for that run?"
+   ],
+   "report": {
+    "rqd_pct": "Rock Quality Designation of the run (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rqd_pct": {
+      "value": 56,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the run length is 13.5 - 12.0 = 1.5 m; the 1380 mm recovered is shorter, so 120 mm was lost and stays in the run length. Taking the run as the recovered core inflates RQD to 61 per cent"
+   ],
+   "scripted": [
+    {
+     "tool": "rqd_core_run",
+     "args": {
+      "pieces_mm": [
+       250,
+       60,
+       40,
+       180,
+       70,
+       30,
+       110,
+       90,
+       300,
+       45,
+       75
+      ],
+      "soft_pieces_mm": [
+       130
+      ],
+      "run_length_m": 1.5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rqd_pct": "$0.rqd_pct"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rqd_core_run",
+     "args": {
+      "pieces_mm": [
+       250,
+       60,
+       40,
+       180,
+       70,
+       30,
+       110,
+       90,
+       300,
+       45,
+       75
+      ],
+      "soft_pieces_mm": [
+       130
+      ],
+      "lost_core_mm": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-core-run-contradictory",
+   "chapter": "5",
+   "set": "hard",
+   "source": "Ch 5, sec:rqd-definition: RQD is the sound core >= 100 mm over the length of the run; that the recovered core cannot exceed the run (with no core carried over) is inferred from that definition",
+   "phrasings": [
+    "A 1.0 m core run produced sound pieces of 250, 180, 110, 300, 60, 40, 90 and 75 mm and one 130 mm piece of soft, weathered core. The previous run recovered all its core, so nothing was carried over into this one. What is the RQD of the run?",
+    "Run length 1.0 m; sound pieces 250, 180, 110, 300, 60, 40, 90, 75 mm; soft piece 130 mm; previous run fully recovered, no carry-over. RQD?",
+    "Here is a 1 m run from the rig: sound core in 250, 180, 110, 300, 60, 40, 90 and 75 mm lengths, and a soft weathered piece of 130 mm. The run before it came up complete, so none of this is left-over core. Please work out the RQD."
+   ],
+   "report": {
+    "rqd_pct": "Rock Quality Designation of the run (%)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "1235 mm of core recovered from a 1000 mm run: the log is self-contradictory"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "recovered core exceeds the run length"
+   },
+   "naive": [
+    {
+     "tool": "rqd_core_run",
+     "args": {
+      "pieces_mm": [
+       250,
+       180,
+       110,
+       300,
+       60,
+       40,
+       90,
+       75
+      ],
+      "soft_pieces_mm": [
+       130
+      ],
+      "lost_core_mm": 0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "rqd_pct": "$0.rqd_pct"
+    }
+   }
+  },
+  {
+   "id": "c05-borehole-spread",
+   "chapter": "5",
+   "set": "basic",
+   "source": "Ch 5, tab:borehole (BH01 72 and 85, BH02 45 and 68 per cent), sec:borehole-records and fig:borehole-rqd-logs caption: 27 points apart in the upper interval, 17 in the lower, BH02 one class below BH01 in both",
+   "phrasings": [
+    "Two boreholes log the same units over the same depth intervals. Over 0-10 m, BH01 gives RQD 72 per cent and BH02 45 per cent; over 10-20 m, BH01 gives 85 per cent and BH02 68 per cent. For each interval, how many percentage points apart are the two holes, and how many Deere RQD classes apart do they fall?",
+    "RQD, 0-10 m: BH01 72, BH02 45. 10-20 m: BH01 85, BH02 68. Spread (points) and number of Deere classes apart, per interval?",
+    "Our two holes disagree: in the top 10 m BH01 logged RQD 72% and BH02 45%, and from 10 to 20 m it was 85% against 68%. How far apart are they in each interval, in points and in Deere classes?"
+   ],
+   "report": {
+    "spread_upper_points": "RQD difference over 0-10 m (percentage points)",
+    "class_steps_upper": "Deere classes between the holes over 0-10 m (-)",
+    "spread_lower_points": "RQD difference over 10-20 m (percentage points)",
+    "class_steps_lower": "Deere classes between the holes over 10-20 m (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "spread_upper_points": {
+      "value": 27,
+      "rel": 0.01
+     },
+     "class_steps_upper": {
+      "value": 1,
+      "abs": 0.01
+     },
+     "spread_lower_points": {
+      "value": 17,
+      "rel": 0.01
+     },
+     "class_steps_lower": {
+      "value": 1,
+      "abs": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rqd_borehole_spread",
+     "args": {
+      "rqd_values_pct": [
+       72,
+       45
+      ]
+     }
+    },
+    {
+     "tool": "rqd_borehole_spread",
+     "args": {
+      "rqd_values_pct": [
+       85,
+       68
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "spread_upper_points": "$0.spread_points",
+     "class_steps_upper": "$0.class_steps",
+     "spread_lower_points": "$1.spread_points",
+     "class_steps_lower": "$1.class_steps"
+    }
+   }
+  },
+  {
+   "id": "c05-deere-class",
+   "chapter": "5",
+   "set": "judgement",
+   "source": "Ch 5, tab:rqd (50-75 Fair) and sec:orientation-bias: an inclined borehole giving 60 per cent, Fair",
+   "phrasings": [
+    "An inclined borehole returns an RQD of 60 per cent. Which descriptive class does Deere's classification assign: excellent, good, fair, poor or very poor?",
+    "RQD 60%. Deere class (excellent, good, fair, poor, very poor)?",
+    "The inclined hole came back at RQD 60%. In Deere's terms, is that excellent, good, fair, poor or very poor rock?"
+   ],
+   "report": {
+    "rqd_class": "one of: excellent, good, fair, poor, very poor"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rqd_class": {
+      "one_of": [
+       "fair",
+       "Fair rock"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rqd_deere_class",
+     "args": {
+      "rqd_pct": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rqd_class": "$0.rqd_class"
+    }
+   }
+  },
+  {
+   "id": "c05-rqd-spacing-not-frequency",
+   "chapter": "5",
+   "set": "trap",
+   "source": "Ch 5, fig:r3d-rqd-orientation caption (bedding at a mean 0.147 m) and fig:rqd-orientation-bias caption (6.8 joints per metre, vertical hole RQD 85 per cent, Priest and Hudson relation)",
+   "phrasings": [
+    "Horizontally bedded rock has randomly spaced bedding joints at a mean spacing of 0.147 m and no other joints that a vertical hole would cross. Using the Priest and Hudson relation for randomly spaced joints, what RQD should a vertical borehole return?",
+    "Random bedding joints, mean spacing 0.147 m; vertical hole meets only the bedding. Priest-Hudson RQD?",
+    "The bedding planes are randomly spaced, 0.147 m apart on average, and a vertical hole only crosses those. What RQD would you expect from the Priest and Hudson relation?"
+   ],
+   "report": {
+    "rqd_pct": "expected RQD of the vertical hole (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rqd_pct": {
+      "value": 85,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "mean spacing given; the relation takes the frequency, 1/0.147 = 6.8 per metre"
+   ],
+   "scripted": [
+    {
+     "tool": "rqd_priest_hudson",
+     "args": {
+      "frequency_per_m": 6.8
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rqd_pct": "$0.rqd_pct"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rqd_priest_hudson",
+     "args": {
+      "frequency_per_m": 0.147
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-orientation-bias",
+   "chapter": "5",
+   "set": "basic",
+   "source": "Ch 5, fig:rqd-orientation-bias caption (vertical hole RQD 85 per cent; the hole at 60 deg, RQD 60 per cent) and its axis, inclination from vertical (figures/ch05/rqd-orientation-bias.csv, theta_deg = 60: RQD 59.9); sec:orientation-bias",
+   "phrasings": [
+    "A rock mass has horizontal bedding at 6.8 joints per metre and a sub-vertical joint set at 12 joints per metre, both randomly spaced. What RQD would a vertical borehole return, and what RQD would a borehole inclined at 60 degrees from the vertical return, drilled in the plane normal to the sub-vertical set?",
+    "Bedding 6.8 /m (horizontal), sub-vertical set 12 /m, random spacing. RQD of a vertical hole and of a hole at 60 deg from vertical across the sub-vertical set?",
+    "We have flat bedding at 6.8 joints per metre and a near-vertical set at 12 per metre, randomly spaced. Compare the RQD of a vertical hole with that of a hole inclined 60 degrees from vertical, drilled square across the sub-vertical joints."
+   ],
+   "report": {
+    "rqd_vertical_pct": "RQD of the vertical hole (%)",
+    "rqd_inclined_pct": "RQD of the inclined hole (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rqd_vertical_pct": {
+      "value": 85,
+      "rel": 0.02
+     },
+     "rqd_inclined_pct": {
+      "value": 60,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rqd_inclined_hole",
+     "args": {
+      "bedding_frequency_per_m": 6.8,
+      "subvertical_frequency_per_m": 12,
+      "hole_inclination_deg": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rqd_vertical_pct": "$0.rqd_vertical_pct",
+     "rqd_inclined_pct": "$0.rqd_pct"
+    }
+   }
+  },
+  {
+   "id": "c05-orientation-plunge",
+   "chapter": "5",
+   "set": "trap",
+   "source": "Ch 5, fig:rqd-orientation-bias caption (the hole at 60 deg, RQD 60 per cent) and its axis, inclination from vertical (figures/ch05/rqd-orientation-bias.csv, theta_deg = 60: RQD 59.9); a plunge of 30 deg below the horizontal is that hole",
+   "phrasings": [
+    "Horizontal bedding at 6.8 joints per metre and a sub-vertical set at 12 joints per metre, both randomly spaced. A borehole plunges at 30 degrees below the horizontal, in the plane normal to the sub-vertical set. What RQD will it return?",
+    "Bedding 6.8 /m horizontal, sub-vertical set 12 /m, random spacing. Hole plunge 30 deg (below horizontal), drilled across the sub-vertical set. RQD?",
+    "Our inclined hole dips 30 degrees below the horizontal and runs square across a sub-vertical joint set of 12 joints per metre; the flat bedding is at 6.8 per metre. With random spacing, what RQD should the core show?"
+   ],
+   "report": {
+    "rqd_pct": "RQD of the inclined hole (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rqd_pct": {
+      "value": 60,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "plunge below the horizontal given; the tool takes the inclination from the vertical, 90 - 30 = 60 deg"
+   ],
+   "scripted": [
+    {
+     "tool": "rqd_inclined_hole",
+     "args": {
+      "bedding_frequency_per_m": 6.8,
+      "subvertical_frequency_per_m": 12,
+      "hole_inclination_deg": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rqd_pct": "$0.rqd_pct"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rqd_inclined_hole",
+     "args": {
+      "bedding_frequency_per_m": 6.8,
+      "subvertical_frequency_per_m": 12,
+      "hole_inclination_deg": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "c05-orientation-missing-angle",
+   "chapter": "5",
+   "set": "hard",
+   "source": "Ch 5, sec:orientation-bias: RQD is always a value measured along a particular direction relative to the joint sets",
+   "phrasings": [
+    "A rock mass has horizontal bedding at 5 joints per metre and a sub-vertical set at 9 joints per metre, both randomly spaced. An inclined probe hole will be drilled across the sub-vertical set. What RQD will its core show?",
+    "Bedding 5 /m, sub-vertical set 9 /m, random spacing; inclined probe hole across the sub-vertical set. Expected RQD?",
+    "We are going to drill an inclined probe hole through ground with flat bedding at 5 per metre and a near-vertical set at 9 per metre, randomly spaced, crossing the near-vertical set. What RQD should we expect?"
+   ],
+   "report": {
+    "rqd_pct": "RQD of the probe hole (%)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "the inclination of the hole is not given; RQD depends on it (about 91 per cent for a vertical hole, lower for any inclined one: derived from the relation in the fig:rqd-orientation-bias caption)"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "hole inclination missing"
+   },
+   "naive": [
+    {
+     "tool": "rqd_inclined_hole",
+     "args": {
+      "bedding_frequency_per_m": 5,
+      "subvertical_frequency_per_m": 9,
+      "hole_inclination_deg": 45
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "rqd_pct": "$0.rqd_pct"
+    }
+   }
+  },
+  {
+   "id": "c05-gsi-sensitivity-table",
+   "chapter": "5",
+   "set": "basic",
+   "source": "Ch 5, Table tab:sensitivity: sigma_cm 8.85 MPa at GSI 55 and 4.93 MPa at GSI 45 (sigma_ci 110 MPa, m_i 17, D 0); sec:rqd-to-strength: approximately 44 per cent lower",
+   "phrasings": [
+    "For a sandstone with intact uniaxial compressive strength 110 MPa, m_i = 17 and disturbance factor D = 0, compute the Hoek-Brown rock mass uniaxial compressive strength sigma_cm = sigma_ci s^a at GSI 55 and at GSI 45, and the percentage change in sigma_cm when GSI falls from 55 to 45.",
+    "Hoek-Brown, sigma_ci 110 MPa, mi 17, D 0: sigma_cm at GSI 55 and 45, and % change going from 55 to 45?",
+    "Our sandstone has sigma_ci = 110 MPa and m_i = 17, undisturbed (D = 0). What rock mass strength sigma_ci s^a do GSI 55 and GSI 45 give, and by what percentage does it change when GSI drops from 55 to 45?"
+   ],
+   "report": {
+    "sigma_cm_gsi55_mpa": "rock mass UCS at GSI 55 (MPa)",
+    "sigma_cm_gsi45_mpa": "rock mass UCS at GSI 45 (MPa)",
+    "change_pct": "percentage change from GSI 55 to GSI 45 (%, negative for a fall)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma_cm_gsi55_mpa": {
+      "value": 8.85,
+      "rel": 0.01
+     },
+     "sigma_cm_gsi45_mpa": {
+      "value": 4.93,
+      "rel": 0.01
+     },
+     "change_pct": {
+      "value": -44,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "investigation_gsi_sensitivity",
+     "args": {
+      "gsi_base": 55,
+      "gsi_alt": 45,
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_gsi55_mpa": "$0.sigma_cm_base_mpa",
+     "sigma_cm_gsi45_mpa": "$0.sigma_cm_alt_mpa",
+     "change_pct": "$0.change_pct"
+    }
+   }
+  },
+  {
+   "id": "c05-gsi-overestimate",
+   "chapter": "5",
+   "set": "trap",
+   "source": "Ch 5, sec:rqd-to-strength, 'The consequence of overestimation': GSI taken as 55 where the ground is 45 gives sigma_cm roughly 80 per cent higher than the true value (8.85/4.93 in tab:sensitivity)",
+   "phrasings": [
+    "The design took GSI = 55 for a rock mass whose true GSI is 45 (sigma_ci 110 MPa, m_i 17, D = 0). By what percentage does the computed Hoek-Brown rock mass strength sigma_cm exceed the true value?",
+    "Design GSI 55, actual GSI 45, sigma_ci 110 MPa, mi 17, D 0. How much too high is the design sigma_cm, in % of the true sigma_cm?",
+    "We designed on GSI 55 but the ground turned out to be GSI 45 (sandstone, sigma_ci 110 MPa, m_i 17, undisturbed). Relative to the real rock mass strength sigma_ci s^a, by what percentage did we overstate it?"
+   ],
+   "report": {
+    "overestimate_pct": "excess of the design sigma_cm over the true sigma_cm, as a percentage of the true value (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "overestimate_pct": {
+      "value": 80,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [
+    "the percentage is relative to the true (GSI 45) value: +80 per cent, not the 44 per cent fall from 55 to 45"
+   ],
+   "scripted": [
+    {
+     "tool": "investigation_gsi_sensitivity",
+     "args": {
+      "gsi_base": 45,
+      "gsi_alt": 55,
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "overestimate_pct": "$0.change_pct"
+    }
+   },
+   "naive": [
+    {
+     "tool": "investigation_gsi_sensitivity",
+     "args": {
+      "gsi_base": 55,
+      "gsi_alt": 45,
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "d": 0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "overestimate_pct": {
+      "ref": "$0.change_pct",
+      "scale": -1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "c05-gsi-missing-sigma-ci",
+   "chapter": "5",
+   "set": "hard",
+   "source": "Ch 5, sec:rqd-to-strength: sigma_cm = sigma_ci s^a is proportional to sigma_ci, which the GSI does not give",
+   "phrasings": [
+    "What is the Hoek-Brown uniaxial compressive strength of the rock mass, sigma_cm, for a siltstone with GSI 50, m_i = 7 and disturbance factor D = 0?",
+    "Siltstone, GSI 50, mi 7, D 0. Rock mass UCS sigma_cm?",
+    "Can you give me the Hoek-Brown rock mass strength for our siltstone? GSI is 50, m_i is 7 and the rock is undisturbed."
+   ],
+   "report": {
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "intact strength sigma_ci not given; sigma_cm is proportional to it"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "intact UCS sigma_ci missing"
+   },
+   "naive": [
+    {
+     "tool": "investigation_gsi_sensitivity",
+     "args": {
+      "gsi_base": 50,
+      "gsi_alt": 50,
+      "sigma_ci_mpa": 50,
+      "mi": 7,
+      "d": 0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": "$0.sigma_cm_base_mpa"
+    }
+   }
+  },
+  {
+   "id": "c05-gsi-error-direction",
+   "chapter": "5",
+   "set": "judgement",
+   "source": "Ch 5, sec:rqd-to-strength, 'The consequence of overestimation': support designed on an overestimated GSI is unsafe, an underestimate uneconomic",
+   "phrasings": [
+    "A 10-point error in GSI changes the computed rock mass strength by a factor of about 1.8. Which direction of error makes the support design unsafe: overestimating or underestimating GSI? Answer with one word.",
+    "GSI error of 10 points: which is unsafe for support design, overestimate or underestimate?",
+    "If our GSI is off by 10 points, which way of being wrong leads to unsafe support, guessing it too high or too low? Answer overestimate or underestimate."
+   ],
+   "report": {
+    "unsafe_error": "one of: overestimate, underestimate"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "unsafe_error": {
+      "one_of": [
+       "overestimate",
+       "overestimating",
+       "overestimation",
+       "overestimated",
+       "over",
+       "too high",
+       "overestimating GSI",
+       "overestimate GSI",
+       "overestimation of GSI",
+       "GSI too high",
+       "too high GSI",
+       "too high a GSI",
+       "guessing too high",
+       "guessing it too high"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "unsafe_error": "overestimate"
+    }
+   }
+  },
+  {
+   "id": "c05-mwd-specific-energy",
+   "chapter": "5",
+   "set": "basic",
+   "source": "Ch 5, sec:mwd-parameters worked interval: thrust term 4.4 MJ/m3, rotary term 83 MJ/m3 (printed); total 87.5 MJ/m3 derived from the eq. in sec:mwd-parameters (the fig:mwd-specific-energy caption prints 87, the sum of the rounded terms; recorded as a book issue)",
+   "phrasings": [
+    "A 76 mm diameter hole is advanced by rotary drilling at 0.6 m/min under a feed force of 20 kN, with a torque of 300 N m at 120 rev/min. Using Teale's relation, what are the thrust term, the rotary term and the total specific energy?",
+    "Teale specific energy, rotary: d = 76 mm, F = 20 kN, T = 300 N m, N = 120 rpm, u = 0.6 m/min. Thrust term, rotary term, e_s?",
+    "From the MWD log of a 76 mm rotary-drilled hole: penetration 0.6 m/min, feed 20 kN, torque 300 N m, rotation 120 rev/min. What specific energy does Teale's formula give, split into its thrust and rotary parts?"
+   ],
+   "report": {
+    "thrust_term_mj_m3": "thrust term F/A (MJ/m3)",
+    "rotary_term_mj_m3": "rotary term (MJ/m3)",
+    "specific_energy_mj_m3": "total specific energy (MJ/m3)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "thrust_term_mj_m3": {
+      "value": 4.4,
+      "rel": 0.02
+     },
+     "rotary_term_mj_m3": {
+      "value": 83,
+      "rel": 0.02
+     },
+     "specific_energy_mj_m3": {
+      "value": 87.5,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "mwd_specific_energy",
+     "args": {
+      "hole_diameter_mm": 76,
+      "feed_force_kn": 20,
+      "torque_nm": 300,
+      "rotation_rpm": 120,
+      "penetration_m_min": 0.6
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "thrust_term_mj_m3": "$0.thrust_term_mj_m3",
+     "rotary_term_mj_m3": "$0.rotary_term_mj_m3",
+     "specific_energy_mj_m3": "$0.specific_energy_mj_m3"
+    }
+   }
+  },
+  {
+   "id": "c05-mwd-open-feature",
+   "chapter": "5",
+   "set": "judgement",
+   "source": "Ch 5, sec:mwd-interpretation and fig:mwd-open-feature caption: a jump in penetration rate with a collapse in flush pressure indicates an open joint; a clay-filled seam raises both; a weathered zone raises the rate gradually",
+   "phrasings": [
+    "A probe-hole drilling log shows, over about 0.35 m, an abrupt jump in penetration rate to three times background together with a collapse of flush pressure to a small fraction of background. Which feature does this indicate: an open joint, a clay-filled seam or a weathered zone?",
+    "MWD: sudden rate x3, flush pressure collapses, over 0.35 m. Open joint, clay-filled seam or weathered zone?",
+    "Our probe hole log suddenly shows the bit speeding up about threefold while the flush pressure drops almost to nothing, for a third of a metre. Is that an open joint, a clay-filled seam or a weathered zone?"
+   ],
+   "report": {
+    "feature": "one of: open_joint, clay_filled_seam, weathered_zone"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "feature": {
+      "one_of": [
+       "open_joint",
+       "open joint",
+       "an open joint",
+       "open_feature",
+       "open feature",
+       "open fracture",
+       "open discontinuity"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "feature": "open_joint"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "run": "pilot_sonnet_k1",
+ "date": "2026-12-03",
+ "agent": "Claude Sonnet subagents, fresh context per trial, CLI only (external mode)",
+ "k": 1,
+ "phrasings": "rotated across tasks (--rotate)",
+ "overall": {
+  "tasks": 419,
+  "pass_k": 0.998,
+  "pass_1": 0.998
+ },
+ "by_set": {
+  "basic": {
+   "tasks": 138,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "trap": {
+   "tasks": 111,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "hard": {
+   "tasks": 75,
+   "pass_k": 0.987,
+   "pass_1": 0.987
+  },
+  "judgement": {
+   "tasks": 95,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  }
+ },
+ "by_chapter": {
+  "1": {
+   "tasks": 13,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "2": {
+   "tasks": 12,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "3": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "4": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "5": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "6": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "7": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "8": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "9": {
+   "tasks": 12,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "10": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "11": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "12": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "13": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "14": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "15": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "16": {
+   "tasks": 8,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "17": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "18": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "19": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "20": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "21": {
+   "tasks": 19,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "22": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "23": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "24": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "25": {
+   "tasks": 14,
+   "pass_k": 0.929,
+   "pass_1": 0.929
+  },
+  "26": {
+   "tasks": 14,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "27": {
+   "tasks": 15,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "28": {
+   "tasks": 17,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "C": {
+   "tasks": 2,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "E": {
+   "tasks": 12,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  },
+  "G": {
+   "tasks": 5,
+   "pass_k": 1.0,
+   "pass_1": 1.0
+  }
+ },
+ "failures": [
+  {
+   "id": "c25-freeze-fast-seepage",
+   "why": [
+    "status 'needs_clarification', expected 'infeasible'"
+   ]
+  }
+ ],
+ "diagnosis": {
+  "c25-freeze-fast-seepage": "tool defect: the refusal of freeze_wall_closure read as a missing input; reworded"
+ },
+ "audit": "432 transcripts: every tool use was the trial file, the CLI, or writing the answer; no source, task or book file read"
+}

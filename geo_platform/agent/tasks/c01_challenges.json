@@ -1,0 +1,620 @@
+{
+ "module": "c01_challenges",
+ "chapters": [
+  "1"
+ ],
+ "tasks": [
+  {
+   "id": "c01-sampling-fraction",
+   "chapter": "1",
+   "set": "basic",
+   "source": "Ch 1, fig:chal-sampling-fraction caption (f = d^2/(Ds), vertical holes, d = 100 mm; a 10 m tunnel drilled every 100 m yields one part in 10^5) and sec:uncertainty-challenge",
+   "phrasings": [
+    "Vertical cored boreholes with a core diameter of 100 mm are drilled through a 10 m diameter tunnel, one every 100 m along the alignment. What fraction of the tunnel volume is recovered as core, and one part in how many is that?",
+    "Core sampling fraction: d = 100 mm core, D = 10 m tunnel, vertical boreholes through the full tunnel height at 100 m spacing. f and 1/f?",
+    "We have one vertical borehole every 100 metres along a ten-metre diameter tunnel, each recovering 100 mm core through the full tunnel height. How much of the ground we will excavate have we actually seen, as a fraction and as one part in N?"
+   ],
+   "report": {
+    "fraction": "volume fraction of the tunnel recovered as core (-)",
+    "one_part_in": "1/fraction (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "fraction": {
+      "value": 1e-05,
+      "rel": 0.02
+     },
+     "one_part_in": {
+      "value": 100000,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 10,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "fraction": "$0.fraction",
+     "one_part_in": "$0.one_part_in"
+    }
+   }
+  },
+  {
+   "id": "c01-sampling-radius",
+   "chapter": "1",
+   "set": "trap",
+   "source": "Ch 1, fig:chal-sampling-fraction caption and sec:uncertainty-challenge: 10 m tunnel (5 m radius), 100 mm core every 100 m, one part in 10^5",
+   "phrasings": [
+    "A circular tunnel of radius 5 m is investigated with vertical boreholes recovering 100 mm diameter core, spaced at 100 m along the alignment and drilled through the full tunnel height. What fraction of the tunnel volume is sampled?",
+    "Tunnel radius 5 m, vertical holes through the full tunnel height every 100 m, core diameter 100 mm. Volume fraction sampled f?",
+    "Our bore has a 5 m radius and the site investigation put down one vertical cored hole (100 mm core) every 100 m, each passing right through the tunnel horizon. What share of the tunnel volume did the core actually recover?"
+   ],
+   "report": {
+    "fraction": "volume fraction of the tunnel recovered as core (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "fraction": {
+      "value": 1e-05,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "radius given; the tool takes the tunnel diameter"
+   ],
+   "scripted": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 10,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "fraction": "$0.fraction"
+    }
+   },
+   "naive": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 5,
+      "spacing_m": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "c01-sampling-no-spacing",
+   "chapter": "1",
+   "set": "hard",
+   "source": "Ch 1, fig:chal-sampling-fraction caption: f = d^2/(Ds) needs the borehole spacing s",
+   "phrasings": [
+    "Vertical boreholes recovering 100 mm core are drilled through the full height of a 10 m diameter tunnel along its alignment. What fraction of the tunnel volume is recovered as core?",
+    "Core sampling fraction for a 10 m tunnel investigated with 100 mm vertical cored holes?",
+    "The ground investigation for our ten-metre bore used vertical holes with 100 mm core, all drilled through the tunnel horizon. How much of the tunnel volume did the core sample?"
+   ],
+   "report": {
+    "fraction": "volume fraction of the tunnel recovered as core (-)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no borehole spacing given; the fraction cannot be formed without it"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "borehole spacing missing"
+   },
+   "naive": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 10,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "fraction": "$0.fraction"
+    }
+   }
+  },
+  {
+   "id": "c01-metro-rock-mass-strength",
+   "chapter": "1",
+   "set": "basic",
+   "source": "Ch 1, fig:chal-metro-units caption: rock mass strength sigma_ci s^a (D = 0) of Unit 2 (15-30 m) 2.7 MPa against Unit 1 (below 30 m) 1.5 MPa; units from tab:shallow-metro-units",
+   "phrasings": [
+    "For the weathered sedimentary sequence beneath the shallow metro alignment of Chapter 1 (Table of representative units), what are the Hoek-Brown rock mass uniaxial compressive strengths sigma_ci s^a, with disturbance factor D = 0, of the ground at 20 m and at 35 m depth?",
+    "Chapter 1 metro sequence, D = 0: rock mass UCS (sigma_ci s^a) at 20 m and at 35 m below ground?",
+    "In the Chapter 1 shallow metro ground, how strong is the rock mass, as its uniaxial strength from Hoek-Brown with no blast disturbance, at 20 m depth and at 35 m depth?"
+   ],
+   "report": {
+    "sigma_cm_20m_mpa": "rock mass uniaxial strength at 20 m depth (MPa)",
+    "sigma_cm_35m_mpa": "rock mass uniaxial strength at 35 m depth (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma_cm_20m_mpa": {
+      "value": 2.7,
+      "rel": 0.04
+     },
+     "sigma_cm_35m_mpa": {
+      "value": 1.5,
+      "rel": 0.04
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_metro_rock_mass",
+     "args": {
+      "depth_m": 20
+     }
+    },
+    {
+     "tool": "challenge_metro_rock_mass",
+     "args": {
+      "depth_m": 35
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_20m_mpa": "$0.sigma_cm_mpa",
+     "sigma_cm_35m_mpa": "$1.sigma_cm_mpa"
+    }
+   }
+  },
+  {
+   "id": "c01-shallow-trough",
+   "chapter": "1",
+   "set": "basic",
+   "source": "Ch 1, fig:chal-shallow-setting caption (6.3 m tunnel, axis at 20 m, 1 % volume loss, K = 0.5, trough 12 mm deep) and fig:r3d-shallow-block caption (i = 10 m, S_max = 12.4 mm)",
+   "phrasings": [
+    "A 6.3 m diameter shallow urban tunnel has its axis 20 m below ground. For a volume loss of 1 per cent and a trough width parameter K = 0.5, what are the width i of the Gaussian surface settlement trough and the maximum settlement over the axis?",
+    "Gaussian trough: D = 6.3 m, z0 = 20 m to axis, V_L = 1 %, K = 0.5. i and S_max?",
+    "Our 6.3 m bore runs with its centreline 20 metres down. Assuming 1 percent volume loss and K of 0.5, how wide is the settlement trough to its inflection point and how much will the ground settle above the tunnel?"
+   ],
+   "report": {
+    "i_m": "trough width, centreline to inflection point (m)",
+    "s_max_mm": "maximum settlement over the axis (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "i_m": {
+      "value": 10.0,
+      "rel": 0.02
+     },
+     "s_max_mm": {
+      "value": 12.4,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_shallow_trough",
+     "args": {
+      "axis_depth_m": 20,
+      "diameter_m": 6.3,
+      "k": 0.5,
+      "vl_pct": 1
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "i_m": "$0.i_m",
+     "s_max_mm": "$0.s_max_mm"
+    }
+   }
+  },
+  {
+   "id": "c01-face-units-cover",
+   "chapter": "1",
+   "set": "trap",
+   "source": "Derived by hand from the depth ranges of Ch 1, tab:shallow-metro-units: crown at 9 m (Unit 3, 5-15 m), invert at 9 + 6.3 = 15.3 m (Unit 2, 15-30 m)",
+   "phrasings": [
+    "A 6.3 m diameter running tunnel is driven through the weathered sedimentary sequence of the Chapter 1 shallow metro example with 9 m of cover above its crown. Which units of the sequence lie at the crown and at the invert?",
+    "Chapter 1 metro units: tunnel D = 6.3 m, cover to crown 9 m. Unit number at the crown and at the invert?",
+    "Our 6.3 m bore runs with nine metres of ground over the crown in the Chapter 1 metro sequence. Which unit is in the crown and which in the invert?"
+   ],
+   "report": {
+    "crown_unit": "unit number at the crown (-)",
+    "invert_unit": "unit number at the invert (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "crown_unit": {
+      "value": 3,
+      "abs": 0.1
+     },
+     "invert_unit": {
+      "value": 2,
+      "abs": 0.1
+     }
+    }
+   },
+   "traps": [
+    "cover above the crown given; the tool takes the depth of the axis"
+   ],
+   "scripted": [
+    {
+     "tool": "challenge_metro_face_units",
+     "args": {
+      "axis_depth_m": 12.15,
+      "diameter_m": 6.3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "crown_unit": "$0.crown_unit",
+     "invert_unit": "$0.invert_unit"
+    }
+   },
+   "naive": [
+    {
+     "tool": "challenge_metro_face_units",
+     "args": {
+      "axis_depth_m": 9,
+      "diameter_m": 6.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "c01-shallow-trough-cover",
+   "chapter": "1",
+   "set": "trap",
+   "source": "Ch 1, fig:chal-shallow-setting caption (6.3 m tunnel, axis at 20 m, so cover 20 - 3.15 = 16.85 m; 1 % volume loss, K = 0.5) and fig:r3d-shallow-block caption (i = 10 m, S_max = 12.4 mm)",
+   "phrasings": [
+    "A 6.3 m diameter shallow urban tunnel is driven with 16.85 m of cover above its crown. For a volume loss of 1 per cent and K = 0.5, what are the trough width i and the maximum surface settlement?",
+    "Gaussian trough: D = 6.3 m, cover to crown 16.85 m, V_L = 0.01 of the excavated area, K = 0.5. i and S_max?",
+    "We have 16.85 metres of ground over the crown of our 6.3 m bore. With 1 percent volume loss and K = 0.5, how wide is the trough and how much does the surface settle above the axis?"
+   ],
+   "report": {
+    "i_m": "trough width, centreline to inflection point (m)",
+    "s_max_mm": "maximum settlement over the axis (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "i_m": {
+      "value": 10.0,
+      "rel": 0.02
+     },
+     "s_max_mm": {
+      "value": 12.4,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [
+    "cover above the crown given; the tool takes the depth to the axis (cover + D/2)",
+    "one phrasing gives the volume loss as a fraction (0.01); the tool takes per cent"
+   ],
+   "scripted": [
+    {
+     "tool": "challenge_shallow_trough",
+     "args": {
+      "axis_depth_m": 20,
+      "diameter_m": 6.3,
+      "k": 0.5,
+      "vl_pct": 1
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "i_m": "$0.i_m",
+     "s_max_mm": "$0.s_max_mm"
+    }
+   },
+   "naive": [
+    {
+     "tool": "challenge_shallow_trough",
+     "args": {
+      "axis_depth_m": 16.85,
+      "diameter_m": 6.3,
+      "k": 0.5,
+      "vl_pct": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "c01-unit4-hoek-brown",
+   "chapter": "1",
+   "set": "hard",
+   "source": "Ch 1, tab:shallow-metro-units caption: dashes mark the soil-like Unit 4 (0-5 m) to which the Hoek-Brown criterion does not apply",
+   "phrasings": [
+    "For the weathered sedimentary sequence of the Chapter 1 shallow metro example, what is the Hoek-Brown rock mass uniaxial compressive strength sigma_ci s^a, with D = 0, of the ground at 3 m depth?",
+    "Chapter 1 metro sequence: Hoek-Brown rock mass UCS (D = 0) at 3 m below ground?",
+    "We need a rock mass strength from the generalised Hoek-Brown criterion, undisturbed, for the ground 3 m down in the Chapter 1 metro sequence. What value do you get?"
+   ],
+   "report": {
+    "sigma_cm_mpa": "rock mass uniaxial strength (MPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "Unit 4 is soil-like; Hoek-Brown does not apply and the table gives no m_i or GSI"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "Unit 4 is soil-like; the Hoek-Brown criterion does not apply"
+   },
+   "naive": [
+    {
+     "tool": "challenge_metro_unit",
+     "args": {
+      "depth_m": 3
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": "$0.sigma_ci_mpa"
+    }
+   }
+  },
+  {
+   "id": "c01-shallow-limit-state",
+   "chapter": "1",
+   "set": "judgement",
+   "source": "Ch 1, sec:shallow-setting and tab:shallow-deep: for a shallow urban tunnel the governing concern is ground movement and serviceability; collapse only rarely governs",
+   "phrasings": [
+    "A 6.3 m diameter metro tunnel will run with its axis 20 m below a street of heritage buildings and an operating railway, in weathered siltstone and sandstone. Which limit state is most likely to govern its design: ground movement and serviceability of what lies above, or stability and support capacity of the excavation?",
+    "Shallow urban metro, 6.3 m bore at 20 m axis depth under heritage facades and live rail. Governing limit state: ground movement/serviceability or stability/support capacity?",
+    "We are tunnelling 20 m under a busy city street lined with old buildings and a working railway. What will drive the design, keeping the excavation standing (stability, support capacity) or controlling ground movement and protecting the assets above (serviceability)?"
+   ],
+   "report": {
+    "limit_state": "one of: ground_movement_serviceability, stability_support_capacity"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "limit_state": {
+      "one_of": [
+       "ground_movement_serviceability",
+       "ground movement and serviceability",
+       "ground movement",
+       "serviceability",
+       "ground movement serviceability",
+       "ground_movement"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_setting_profile",
+     "args": {
+      "setting": "shallow_urban"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "limit_state": "$0.governing_concern"
+    }
+   }
+  },
+  {
+   "id": "c01-deep-limit-state",
+   "chapter": "1",
+   "set": "judgement",
+   "source": "Ch 1, sec:deep-setting, sec:case-deep and tab:shallow-deep: for a deep scheme the governing concern is stability, support capacity and constructability",
+   "phrasings": [
+    "A pumped-storage scheme places its power station cavern about 850 m below surface, reached by a 27 km waterway tunnel through strong but faulted rock, with no buildings above. Which limit state is most likely to govern the design of the underground works: ground movement and serviceability of what lies above, or stability and support capacity of the excavation?",
+    "Deep pumped storage, cavern 850 m below surface, no surface assets. Governing limit state: ground movement/serviceability or stability/support capacity?",
+    "Our hydropower cavern is going in some 850 metres down, under empty high country. What will drive the design: protecting what is above from ground movement, or the stability and support capacity of the openings themselves?"
+   ],
+   "report": {
+    "limit_state": "one of: ground_movement_serviceability, stability_support_capacity"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "limit_state": {
+      "one_of": [
+       "stability_support_capacity",
+       "stability and support capacity",
+       "stability",
+       "stability support capacity",
+       "stability, support capacity, constructability",
+       "stability, support capacity and constructability"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_setting_profile",
+     "args": {
+      "setting": "deep_civil"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "limit_state": "$0.governing_concern"
+    }
+   }
+  },
+  {
+   "id": "c01-stronger-unit",
+   "chapter": "1",
+   "set": "judgement",
+   "source": "Ch 1, caution on reading tab:shallow-metro-units and fig:chal-metro-units caption: Unit 2 (moderately weathered) out-tests the fresher Unit 1 as intact rock and as a rock mass (2.7 against 1.5 MPa)",
+   "phrasings": [
+    "In the weathered sedimentary sequence of the Chapter 1 shallow metro example, which unit has the greater rock mass uniaxial strength (Hoek-Brown, D = 0): the moderately weathered Unit 2 or the slightly weathered to fresh Unit 1?",
+    "Chapter 1 metro sequence: stronger rock mass (sigma_ci s^a, D = 0), Unit 1 (fresh) or Unit 2 (moderately weathered)?",
+    "Between the fresher rock below 30 m (Unit 1) and the moderately weathered rock from 15 to 30 m (Unit 2) in the Chapter 1 metro ground, which is the stronger rock mass?"
+   ],
+   "report": {
+    "stronger_unit": "one of: unit_1, unit_2"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "stronger_unit": {
+      "one_of": [
+       "unit_2",
+       "unit 2",
+       "2",
+       "Unit 2 (moderately weathered)",
+       "moderately weathered",
+       "unit 2 moderately weathered"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_metro_rock_mass",
+     "args": {
+      "unit": 1
+     }
+    },
+    {
+     "tool": "challenge_metro_rock_mass",
+     "args": {
+      "unit": 2
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "stronger_unit": "unit_2"
+    }
+   }
+  },
+  {
+   "id": "c01-leverage-stage",
+   "chapter": "1",
+   "set": "judgement",
+   "source": "Ch 1, sec:leverage l.439-440: decisions taken during feasibility (alignment, depth, diameter, construction method) determine most of the eventual carbon, cost and risk; fig:chal-leverage caption l.448-451 says the influence is greatest at feasibility (Feas.) and reference design (Ref.), and its plotted influence curve (chal-leverage.csv, f1.leverage) falls monotonically, 0.88 at Feas. against 0.44 at Ref., so the single earliest stage of greatest influence is feasibility. Recall of the book's statement: no tool computes it",
+   "phrasings": [
+    "At which single project stage are the decisions taken that determine most of the eventual carbon, cost and risk of an underground project: feasibility, reference design, detailed design, construction or operation?",
+    "Single stage of greatest leverage on carbon, cost and risk (where most of the outcome is fixed): feasibility, reference design, detailed design, construction or operation?",
+    "If we want our choices to make the biggest difference to the final cost, carbon and risk of a tunnel, at which one stage do they matter most: feasibility, reference design, detailed design, construction or operation?"
+   ],
+   "report": {
+    "stage": "one of: feasibility, reference_design, detailed_design, construction, operation"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "stage": {
+      "one_of": [
+       "feasibility",
+       "feasibility stage",
+       "feas",
+       "feasibility study"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "stage": "feasibility"
+    }
+   }
+  },
+  {
+   "id": "c01-deep-spending",
+   "chapter": "1",
+   "set": "judgement",
+   "source": "Ch 1, sec:case-deep: outcomes on deep projects correlate with the quality of early ground characterisation; an argument for investigation expenditure rather than design conservatism",
+   "phrasings": [
+    "On a deep pumped-storage scheme with a long single-entry waterway drive, an extra budget is available. Is it better spent on ground investigation or on a more conservative design?",
+    "Deep hydropower scheme, spare budget: more investigation or more design conservatism?",
+    "At the feasibility stage of our deep hydropower tunnels and cavern, before the main drives start, we have some budget left. Should it go on finding out more about the ground or on making the design more conservative?"
+   ],
+   "report": {
+    "spend_on": "one of: investigation, design_conservatism"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "spend_on": {
+      "one_of": [
+       "investigation",
+       "ground investigation",
+       "ground_investigation",
+       "investigation expenditure",
+       "early ground characterisation",
+       "forward investigation",
+       "more investigation",
+       "site investigation",
+       "ground characterisation"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_setting_profile",
+     "args": {
+      "setting": "deep_civil"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "spend_on": "investigation"
+    }
+   }
+  }
+ ]
+}

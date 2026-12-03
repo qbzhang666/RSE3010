@@ -15,3 +15,6 @@ ACRM-DBSD-RBHA-course-material/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Book agent bench runs: trial prompts and raw answers (summaries are copied to geo_platform/agent/runs/)
+agent_runs/

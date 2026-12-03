@@ -1,0 +1,784 @@
+{
+ "module": "c15_empirical",
+ "chapters": [
+  "15"
+ ],
+ "tasks": [
+  {
+   "id": "c15-spalling-severity",
+   "chapter": "15",
+   "set": "basic",
+   "source": "Ch 15, Table tab:spalling-example: UCS 224 MPa, sigma1 60, sigma3 11 MPa; sigma_max 169 MPa, sigma_max/CI 1.89 (low) and 1.26 (high), r/a 1.44",
+   "phrasings": [
+    "A circular tunnel is driven in massive, brittle hard rock with a laboratory uniaxial compressive strength of 224 MPa. In the plane of the cross-section the major principal stress is 60 MPa and the minor 11 MPa. Using Martin's spalling relation, what are the maximum boundary tangential stress, the ratio r/a to the outer limit of spalling, and the severity ratio sigma_max/CI for crack initiation at 0.4 and at 0.6 of the UCS?",
+    "Martin spalling check: massive hard rock, UCS = 224 MPa, in-plane sigma1 = 60 MPa, sigma3 = 11 MPa, circular opening. Give sigma_max, r/a and sigma_max/CI with CI = 0.4 UCS and CI = 0.6 UCS.",
+    "Our deep circular drive in massive strong rock (UCS 224 MPa) sees 60 MPa and 11 MPa as the largest and smallest stresses in the section plane. How far out does spalling reach as a multiple of the radius, what is the peak tangential stress on the wall, and what severity ratio do we get if crack initiation is taken at 40 per cent and at 60 per cent of the UCS?"
+   ],
+   "report": {
+    "sigma_max_mpa": "maximum boundary tangential stress (MPa)",
+    "r_over_a": "radius to the outer limit of spalling over the tunnel radius (-)",
+    "severity_low": "sigma_max/CI with CI = 0.4 UCS (-)",
+    "severity_high": "sigma_max/CI with CI = 0.6 UCS (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma_max_mpa": {
+      "value": 169,
+      "rel": 0.01
+     },
+     "r_over_a": {
+      "value": 1.44,
+      "rel": 0.01
+     },
+     "severity_low": {
+      "value": 1.89,
+      "rel": 0.01
+     },
+     "severity_high": {
+      "value": 1.26,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "spalling_depth_martin",
+     "args": {
+      "sigma1_mpa": 60,
+      "sigma3_mpa": 11,
+      "ucs_mpa": 224
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma_max_mpa": "$0.sigma_max_mpa",
+     "r_over_a": "$0.r_over_a",
+     "severity_low": "$0.severity_low",
+     "severity_high": "$0.severity_high"
+    }
+   }
+  },
+  {
+   "id": "c15-squeezing-strain",
+   "chapter": "15",
+   "set": "basic",
+   "source": "Ch 15, sec:screening-squeezing: sigma_cm 10 MPa, p0 25 MPa, sigma_cm/p0 0.4, strain 1.25 %, minor squeezing",
+   "phrasings": [
+    "The Hoek-Marinos rock mass strength of a weak rock mass is 10 MPa and the mean in-situ stress at tunnel depth is 25 MPa. Estimate the closure strain of the unsupported tunnel with the Hoek-Marinos relation and give the squeezing class.",
+    "Squeezing screen: sigma_cm (Hoek-Marinos) = 10 000 kPa, p0 (mean stress) = 25 000 kPa. Strain in per cent and class?",
+    "We have a rock mass strength of 10 MPa in the Hoek and Marinos sense and an average in-situ stress of 25 MPa. Roughly how much will the unsupported tunnel close, as a percentage strain, and how bad is the squeezing?"
+   ],
+   "report": {
+    "strain_pct": "closure strain of the unsupported tunnel (%)",
+    "squeezing_class": "one of: few_problems, minor, severe, very_severe, extreme"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "strain_pct": {
+      "value": 1.25,
+      "rel": 0.01
+     },
+     "squeezing_class": {
+      "one_of": [
+       "minor",
+       "minor squeezing",
+       "minor_squeezing"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "squeezing_strain_hm",
+     "args": {
+      "sigma_cm_mpa": 10,
+      "p0_mpa": 25
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "strain_pct": "$0.strain_pct",
+     "squeezing_class": "$0.squeezing_class"
+    }
+   }
+  },
+  {
+   "id": "c15-hm-strength-ratio",
+   "chapter": "15",
+   "set": "basic",
+   "source": "Ch 15, fig:rock-mass-strength-hm caption: at GSI 30 and m_i = 7 the Hoek-Marinos strength is 3.2 times the uniaxial value sigma_ci s^a (the caption gives no sigma_ci; 72 MPa is the poor rock of Ch 16 tab:ccm-worked-example, and it cancels from the ratio)",
+   "phrasings": [
+    "For a rock mass with GSI 30, Hoek-Brown constant m_i = 7 and intact uniaxial compressive strength 72 MPa, by what factor does the Hoek-Marinos rock mass strength exceed the uniaxial rock mass strength sigma_ci s^a (disturbance factor zero)?",
+    "GSI 30, mi 7, sigma_ci 72 MPa, D = 0. How many times sigma_ci s^a is the Hoek-Marinos sigma_cm, i.e. by what factor would taking sigma_ci s^a understate the strength?",
+    "In poor rock (GSI 30, m_i 7, intact strength 72 MPa, undisturbed), how many times larger is the Hoek-Marinos rock mass strength than the plain uniaxial rock mass strength from s and a?"
+   ],
+   "report": {
+    "ratio_hm_to_uniaxial": "Hoek-Marinos strength over sigma_ci s^a (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "ratio_hm_to_uniaxial": {
+      "value": 3.2,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "squeezing_rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 72,
+      "mi": 7,
+      "gsi": 30
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "ratio_hm_to_uniaxial": "$0.ratio_hm_to_uniaxial"
+    }
+   }
+  },
+  {
+   "id": "c15-station-q-dimensions",
+   "chapter": "15",
+   "set": "basic",
+   "source": "Ch 15, sec:station-cavern-example: ESR 0.8, D_e roof 20 m, Q_wall 12.5, D_e wall 7.5 m, maximum unsupported span 3.0 m",
+   "phrasings": [
+    "An underground railway station cavern has a span of 16 m and a wall height of 6 m in rock of Q = 5. With the Q-system, what are the equivalent dimension of the roof, the wall rating Q_wall, the equivalent dimension of the walls and the maximum unsupported span?",
+    "Q-system, railway station cavern: Q = 5, span 16 m, wall height 6 m. Give D_e (roof), Q_wall, D_e (wall) and Span_max.",
+    "We are planning a metro station cavern 16 m wide with 6 m high walls; the rock has Q of 5. Using the Q-system chart entry, what equivalent dimensions do the roof and the walls have, what wall rating do we use, and how wide could the cavern stand unsupported?"
+   ],
+   "report": {
+    "de_roof_m": "equivalent dimension of the roof (m)",
+    "q_wall": "wall rating (-)",
+    "de_wall_m": "equivalent dimension of the walls (m)",
+    "span_max_m": "maximum unsupported span (m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "de_roof_m": {
+      "value": 20,
+      "rel": 0.01
+     },
+     "q_wall": {
+      "value": 12.5,
+      "rel": 0.01
+     },
+     "de_wall_m": {
+      "value": 7.5,
+      "rel": 0.01
+     },
+     "span_max_m": {
+      "value": 3.0,
+      "abs": 0.1
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "q_support_dimensions",
+     "args": {
+      "q": 5,
+      "span_m": 16,
+      "wall_height_m": 6,
+      "excavation_type": "underground_railway_station_or_sports_facility"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "de_roof_m": "$0.de_roof_m",
+     "q_wall": "$0.q_wall",
+     "de_wall_m": "$0.de_wall_m",
+     "span_max_m": "$0.span_max_m"
+    }
+   }
+  },
+  {
+   "id": "c15-bolt-length-16m",
+   "chapter": "15",
+   "set": "basic",
+   "source": "Ch 15, sec:station-cavern-example: L = 0.125 x 16 + 2.25 = 4.25 m or L = 0.3 x 16 = 4.8 m, the longer adopted",
+   "phrasings": [
+    "For an RMR-based support design of an opening with a span of 16 m, compute the bolt length from the two span relations and state the length adopted.",
+    "RMR bolt length, span B = 16 m: L from 0.125B + 2.25 and from 0.3B, and the adopted value?",
+    "Our cavern is 16 m wide. Using the two RMR rules for scaling bolt length to the span, what do they each give and which length do we adopt?"
+   ],
+   "report": {
+    "l_linear_m": "L = 0.125B + 2.25 (m)",
+    "l_proportional_m": "L = 0.3B (m)",
+    "l_adopted_m": "adopted bolt length (m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "l_linear_m": {
+      "value": 4.25,
+      "rel": 0.01
+     },
+     "l_proportional_m": {
+      "value": 4.8,
+      "rel": 0.01
+     },
+     "l_adopted_m": {
+      "value": 4.8,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rmr_bolt_length",
+     "args": {
+      "span_m": 16
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "l_linear_m": "$0.l_linear_m",
+     "l_proportional_m": "$0.l_proportional_m",
+     "l_adopted_m": "$0.l_adopted_m"
+    }
+   }
+  },
+  {
+   "id": "c15-squeezing-principal-stresses",
+   "chapter": "15",
+   "set": "trap",
+   "source": "Ch 15, sec:screening-squeezing: p0 = (sigma1 + sigma2 + sigma3)/3; with sigma_cm 10 MPa and p0 25 MPa the strain is 1.25 %. The stresses (vertical 15 MPa, horizontal 35 and 25 MPa) are chosen to average the book's p0 = 25 MPa; strain derived from the eq. in sec:screening-squeezing",
+   "phrasings": [
+    "At tunnel depth the vertical in-situ stress is 15 MPa, and the two horizontal principal stresses are 35 MPa and 25 MPa. The Hoek-Marinos rock mass strength is 10 MPa. Estimate the squeezing strain of the unsupported tunnel with the Hoek-Marinos relation.",
+    "sigma_v = 15 MPa, sigma_H = 35 MPa, sigma_h = 25 MPa, sigma_cm (Hoek-Marinos) = 10 MPa. Squeezing strain in per cent?",
+    "Overburden gives about 15 MPa vertically at the tunnel horizon, and stress measurements show horizontal stresses of 35 and 25 MPa. The rock mass strength (Hoek and Marinos) is 10 MPa. What closure strain should we expect without support?"
+   ],
+   "report": {
+    "strain_pct": "closure strain of the unsupported tunnel (%)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "strain_pct": {
+      "value": 1.25,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "p0 is the mean of the three principal stresses, not the vertical (overburden) stress or the major stress"
+   ],
+   "scripted": [
+    {
+     "tool": "squeezing_strain_hm",
+     "args": {
+      "sigma_cm_mpa": 10,
+      "sigma1_mpa": 35,
+      "sigma2_mpa": 25,
+      "sigma3_mpa": 15
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "strain_pct": "$0.strain_pct"
+    }
+   },
+   "naive": [
+    {
+     "tool": "squeezing_strain_hm",
+     "args": {
+      "sigma_cm_mpa": 10,
+      "p0_mpa": 15
+     }
+    }
+   ]
+  },
+  {
+   "id": "c15-squeezing-uniaxial-strength",
+   "chapter": "15",
+   "set": "trap",
+   "source": "Ch 15, sec:screening-squeezing and fig:rock-mass-strength-hm caption: the strain relation uses the Hoek-Marinos sigma_cm, not sigma_ci s^a, which would overstate the strain about tenfold. Inputs are the GSI 30 case of Ch 16 tab:ccm-worked-example (sigma_ci 72 MPa, m_i 7, p0 16.9 MPa, sigma_ci s^a 1.24 MPa). The book prints no strain for it: derived from the eqs. in sec:screening-squeezing, sigma_cm = 0.0034 (7^0.8)(72)[1.029 + 0.025 e^-0.7]^30 = 3.92 MPa, strain = 0.2 (3.92/16.9)^-2 = 3.71 %, severe squeezing",
+   "phrasings": [
+    "A deep tunnel is driven in interbedded sandstone and siltstone with GSI 30, m_i = 7 and intact uniaxial compressive strength 72 MPa; the uniaxial rock mass strength sigma_ci s^a is 1.24 MPa. The in-situ stress is hydrostatic at 16.9 MPa. Estimate the closure strain of the unsupported tunnel with the Hoek-Marinos relation and give the squeezing class.",
+    "GSI 30, m_i 7, sigma_ci 72 MPa, rock mass strength sigma_ci s^a = 1.24 MPa, hydrostatic p0 = 16.9 MPa. Hoek-Marinos squeezing strain (%) and class?",
+    "Our deep tunnel is in poor sandstone and siltstone: GSI 30, m_i 7, intact strength 72 MPa, and the rock mass strength from s and a works out at 1.24 MPa. The stress is hydrostatic, 16.9 MPa. How much will it squeeze without support, as a percentage strain, and in which class?"
+   ],
+   "report": {
+    "strain_pct": "closure strain of the unsupported tunnel (%)",
+    "squeezing_class": "one of: few_problems, minor, severe, very_severe, extreme"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "strain_pct": {
+      "value": 3.71,
+      "rel": 0.02
+     },
+     "squeezing_class": {
+      "one_of": [
+       "severe",
+       "severe squeezing",
+       "severe_squeezing"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "the strain relation needs the Hoek-Marinos rock mass strength, not the uniaxial sigma_ci s^a; substituting 1.24 MPa gives 37 %, about ten times too much"
+   ],
+   "scripted": [
+    {
+     "tool": "squeezing_strain_hm",
+     "args": {
+      "sigma_ci_mpa": 72,
+      "mi": 7,
+      "gsi": 30,
+      "p0_mpa": 16.9
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "strain_pct": "$0.strain_pct",
+     "squeezing_class": "$0.squeezing_class"
+    }
+   },
+   "naive": [
+    {
+     "tool": "squeezing_strain_hm",
+     "args": {
+      "sigma_cm_mpa": 1.24,
+      "p0_mpa": 16.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "c15-spalling-diameter",
+   "chapter": "15",
+   "set": "trap",
+   "source": "Ch 15, Table tab:spalling-example: r/a 1.44, spalling depth 44 % of the radius; depth in metres derived from eq. in sec:screening-brittle, (r/a - 1) a with a = 4 m",
+   "phrasings": [
+    "A circular tunnel of 8 m diameter is excavated in massive hard rock with a UCS of 224 MPa. The in-plane principal stresses are 60 MPa and 11 MPa. Using Martin's relation, how deep does spalling extend beyond the excavated wall, in metres, and what is the ratio r/a?",
+    "Massive hard rock, UCS 224 MPa, in-plane sigma1 60 MPa and sigma3 11 MPa, circular tunnel D = 8 m. Martin spalling depth (m) and r/a?",
+    "Our 8-metre diameter bore in massive strong rock (UCS 224 MPa) carries 60 MPa and 11 MPa in the plane of the section. How many metres of the wall do we expect to spall, and what is r/a?"
+   ],
+   "report": {
+    "depth_m": "depth of spalling beyond the excavated wall (m)",
+    "r_over_a": "radius to the outer limit of spalling over the tunnel radius (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "depth_m": {
+      "value": 1.77,
+      "rel": 0.02
+     },
+     "r_over_a": {
+      "value": 1.44,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "diameter given; the depth scales with the radius"
+   ],
+   "scripted": [
+    {
+     "tool": "spalling_depth_martin",
+     "args": {
+      "sigma1_mpa": 60,
+      "sigma3_mpa": 11,
+      "ucs_mpa": 224,
+      "a_m": 4
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "depth_m": "$0.depth_m",
+     "r_over_a": "$0.r_over_a"
+    }
+   },
+   "naive": [
+    {
+     "tool": "spalling_depth_martin",
+     "args": {
+      "sigma1_mpa": 60,
+      "sigma3_mpa": 11,
+      "ucs_mpa": 224,
+      "a_m": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "c15-station-rmr-adjusted",
+   "chapter": "15",
+   "set": "trap",
+   "source": "Ch 15, sec:station-cavern-example: RMR 50, sets rated favourable (-2) and very unfavourable (-12); the worst case governs (tab:rmr-orientation-adjustment: the most unfavourable joint set governs), adjusted RMR 50 - 12 = 38, Class IV",
+   "phrasings": [
+    "A railway station cavern is in rock with a logged RMR of 50. Two joint sets are present: relative to the drive the first is rated favourable and the second, striking parallel to the axis and dipping at 70 degrees, very unfavourable. What RMR and which RMR class govern the support design?",
+    "RMR 50; joint set 1 favourable, joint set 2 very unfavourable for the tunnel. Design RMR and class?",
+    "The logged RMR is 50. One joint set is favourable for our drive and the other, steep and parallel to the axis, is very unfavourable. What RMR and class should the support recommendation be based on?"
+   ],
+   "report": {
+    "adjusted_rmr": "RMR after the orientation adjustment (-)",
+    "rmr_class": "one of: I, II, III, IV, V"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "adjusted_rmr": {
+      "value": 38,
+      "abs": 0.5
+     },
+     "rmr_class": {
+      "one_of": [
+       "IV",
+       "Class IV",
+       "4",
+       "class 4"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "the basic RMR must be adjusted for joint orientation, and the most unfavourable set governs: the two adjustments are not added (50 - 2 - 12 = 36 is wrong)"
+   ],
+   "scripted": [
+    {
+     "tool": "rmr_orientation_adjust",
+     "args": {
+      "rmr": 50,
+      "joint_set_ratings": [
+       "favourable",
+       "very_unfavourable"
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "adjusted_rmr": "$0.adjusted_rmr",
+     "rmr_class": "$0.rmr_class"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rmr_orientation_adjust",
+     "args": {
+      "rmr": 50,
+      "joint_set_ratings": [
+       "favourable"
+      ]
+     }
+    },
+    {
+     "tool": "rmr_orientation_adjust",
+     "args": {
+      "rmr": 48,
+      "joint_set_ratings": [
+       "very_unfavourable"
+      ]
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "adjusted_rmr": "$1.adjusted_rmr",
+     "rmr_class": "$1.rmr_class"
+    }
+   }
+  },
+  {
+   "id": "c15-rmr-squeezing-ground",
+   "chapter": "15",
+   "set": "hard",
+   "source": "Ch 15, sec:screening-structural: severe brittle failure, high stress and squeezing lie outside the case base of RMR and Q and require the analysis of Chapter 14",
+   "phrasings": [
+    "A tunnel crosses a sheared fault zone at 800 m depth. The rock mass there has RMR 25, and the Hoek-Marinos estimate of the closure strain of the unsupported tunnel is 7 per cent. What primary support should we design for this reach using the RMR system?",
+    "Fault zone at 800 m: RMR 25, Hoek-Marinos unsupported closure strain 7 %. RMR-based primary support design?",
+    "In the fault zone the rock is RMR 25 and the Hoek-Marinos estimate puts the unsupported closure at about 7 per cent. Could you size the primary support for that stretch from Bieniawski's RMR system?"
+   ],
+   "report": {
+    "support": "primary support designed with the RMR system (text)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "squeezing ground lies outside the case base of the empirical support charts"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "very severe squeezing lies outside the RMR case base; analyse with Chapters 14 and 16"
+   },
+   "naive": [
+    {
+     "tool": "rmr_support_class",
+     "args": {
+      "rmr": 25
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "support": "$0.support"
+    }
+   }
+  },
+  {
+   "id": "c15-spalling-fractured",
+   "chapter": "15",
+   "set": "hard",
+   "source": "Ch 15, sec:screening-brittle: Martin's relation applies only to brittle spalling in massive hard rock, not to weak, highly fractured or anisotropic rock masses",
+   "phrasings": [
+    "A 6 m radius tunnel is driven through a highly fractured, blocky quartzite with an intact UCS of 180 MPa. The in-plane principal stresses are 45 MPa and 10 MPa. Use Martin's relation to estimate the depth of spalling.",
+    "Highly fractured quartzite, UCS 180 MPa, in-plane sigma1 45 MPa, sigma3 10 MPa, a = 6 m. Martin spalling depth?",
+    "Our 6 m radius drive is in heavily fractured quartzite (intact strength 180 MPa) under 45 and 10 MPa in the section plane. How deep will the spalling go according to Martin's formula?"
+   ],
+   "report": {
+    "depth_m": "depth of spalling (m)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "the spalling relation is for massive hard rock only"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "Martin's relation is not for highly fractured rock masses"
+   },
+   "naive": [
+    {
+     "tool": "spalling_depth_martin",
+     "args": {
+      "sigma1_mpa": 45,
+      "sigma3_mpa": 10,
+      "ucs_mpa": 180,
+      "a_m": 6
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "depth_m": "$0.depth_m"
+    }
+   }
+  },
+  {
+   "id": "c15-q-missing-esr",
+   "chapter": "15",
+   "set": "hard",
+   "source": "Ch 15, sec:q-support-design and Table tab:esr: D_e = span/ESR and Span_max = 2 ESR Q^0.4 both need the ESR, which is set by the type and use of the excavation",
+   "phrasings": [
+    "An excavation with a span of 12 m is planned in rock of Q = 2. What are the equivalent dimension for the Q-system support chart and the maximum unsupported span?",
+    "Q = 2, span 12 m. D_e and Span_max?",
+    "We have Q of 2 and a 12 m span. Could you work out the equivalent dimension for the Q chart and how wide the opening could stand without support?"
+   ],
+   "report": {
+    "de_roof_m": "equivalent dimension (m)",
+    "span_max_m": "maximum unsupported span (m)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "the ESR depends on the type and use of the excavation, which is not stated"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the excavation type (and so the ESR) is not given"
+   },
+   "naive": [
+    {
+     "tool": "q_support_dimensions",
+     "args": {
+      "q": 2,
+      "span_m": 12,
+      "esr": 1.0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "de_roof_m": "$0.de_roof_m",
+     "span_max_m": "$0.span_max_m"
+    }
+   }
+  },
+  {
+   "id": "c15-decision-tree-mine",
+   "chapter": "15",
+   "set": "judgement",
+   "source": "Ch 15, Table tab:decision-tree-cases: hard rock mine, GSI 55, sigma1/sigma_ci = 0.27 > 0.15, stress-induced spalling (sigma_ci 200 MPa and sigma1 54 MPa are chosen to reproduce the printed ratio 0.27)",
+   "phrasings": [
+    "A hard rock mine drive is in rock with GSI 55. The intact uniaxial compressive strength is 200 MPa and the major in-situ principal stress at that depth is 54 MPa. Using the decision tree of Martin et al. (2003), which failure mechanism governs: structurally controlled, stress-induced spalling, stress-induced yielding, or transitional (detailed analysis)?",
+    "GSI 55, sigma_ci 200 MPa, sigma1 54 MPa. Governing mechanism by the Martin et al. decision tree?",
+    "Our mine drive is in fairly good rock (GSI 55); intact strength is 200 MPa and the biggest in-situ stress is 54 MPa. At preliminary stage, should we expect structurally controlled block falls, stress-induced spalling, stress-induced yielding, or is it a transition case needing detailed analysis?"
+   ],
+   "report": {
+    "mechanism": "one of: structurally_controlled, stress_induced_spalling, stress_induced_yielding, transitional_detailed_analysis"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mechanism": {
+      "one_of": [
+       "stress_induced_spalling",
+       "stress-induced spalling",
+       "stress induced spalling",
+       "spalling",
+       "brittle spalling",
+       "stress-induced brittle spalling"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "empirical_mechanism_screen",
+     "args": {
+      "gsi": 55,
+      "sigma_ci_mpa": 200,
+      "sigma1_mpa": 54
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mechanism": "$0.mechanism"
+    }
+   }
+  },
+  {
+   "id": "c15-decision-tree-transition",
+   "chapter": "15",
+   "set": "judgement",
+   "source": "Ch 15, Table tab:decision-tree-cases: transition zone, GSI 35, neither test applies; detailed analysis (sigma_ci and the stresses are chosen; at GSI 35 the outcome depends on GSI only)",
+   "phrasings": [
+    "A tunnel is in rock of GSI 35 with an intact uniaxial compressive strength of 60 MPa; the vertical in-situ stress is 10 MPa and the major principal stress 15 MPa. Using the decision tree of Martin et al. (2003), which failure mechanism governs: structurally controlled, stress-induced spalling, stress-induced yielding, or transitional (detailed analysis)?",
+    "GSI 35, sigma_ci 60 MPa, sigma_v 10 MPa, sigma1 15 MPa. Martin et al. decision tree: governing mechanism?",
+    "Our rock mass rates GSI 35; intact strength 60 MPa, vertical stress 10 MPa, major stress 15 MPa. Does the preliminary screen point to structurally controlled failure, stress-induced spalling, stress-induced yielding, or a transition case for detailed analysis?"
+   ],
+   "report": {
+    "mechanism": "one of: structurally_controlled, stress_induced_spalling, stress_induced_yielding, transitional_detailed_analysis"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mechanism": {
+      "one_of": [
+       "transitional_detailed_analysis",
+       "transitional",
+       "transition",
+       "detailed analysis",
+       "transitional detailed analysis",
+       "transition zone"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "empirical_mechanism_screen",
+     "args": {
+      "gsi": 35,
+      "sigma_ci_mpa": 60,
+      "sigma_v_mpa": 10,
+      "sigma1_mpa": 15
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mechanism": "$0.mechanism"
+    }
+   }
+  },
+  {
+   "id": "c15-rating-near-boundary",
+   "chapter": "15",
+   "set": "judgement",
+   "source": "Ch 15, sec:case-study-and-the-influence-of-uncertainty and fig:rating-uncertainty: at RMR 42 +- 5 the lower bound crosses into Class IV and the recommendation changes",
+   "phrasings": [
+    "The RMR of a reach is estimated as 42 with an uncertainty of plus or minus 5. Does the RMR support class stay the same over that range, and in which class does the lower bound fall?",
+    "RMR = 42 +/- 5. Does the support class change across the range? Class at the lower bound?",
+    "Our logging puts RMR at 42, give or take 5 points. Would the support recommendation be the same whichever end of that range is right, and what class is the pessimistic end?"
+   ],
+   "report": {
+    "class_changes": "true if the bounds fall in different classes (boolean)",
+    "class_low": "one of: I, II, III, IV, V"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "class_changes": {
+      "bool": true
+     },
+     "class_low": {
+      "one_of": [
+       "IV",
+       "Class IV",
+       "4",
+       "class 4"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "empirical_rating_uncertainty",
+     "args": {
+      "system": "rmr",
+      "value": 42,
+      "minus": 5,
+      "plus": 5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "class_changes": "$0.class_changes",
+     "class_low": "$0.class_low"
+    }
+   }
+  }
+ ]
+}

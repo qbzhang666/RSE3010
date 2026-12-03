@@ -1,0 +1,262 @@
+{
+ "module": "c22_excavation_methods",
+ "chapters": ["22"],
+ "tasks": [
+  {
+   "id": "c22-ppv-scaled-distance",
+   "chapter": "22",
+   "set": "basic",
+   "source": "Ch 22, sec:vibration-environment: v = K_v (R/sqrt(W))^-beta_v; the book prints no worked number, so the expected values are derived by hand from that equation: SD = 100/sqrt(25) = 20, v = 1140 x 20^-1.6 = 9.45 mm/s; inverted for 5 mm/s, SD = (5/1140)^(-1/1.6) = 29.77 and W = (100/29.77)^2 = 11.28 kg",
+   "phrasings": [
+    "A site regression of monitored blasts gave K_v = 1140 and beta_v = 1.6 for peak particle velocity in mm/s, distance in m and charge in kg, with square-root scaling. What peak particle velocity is predicted at a receiver 100 m from a blast with 25 kg per delay, and what is the largest charge per delay at that distance that keeps the receiver within 5 mm/s?",
+    "Scaled distance: R = 100 m, W = 25 kg/delay, K = 1140, beta = 1.6 (mm/s, m, kg). PPV? Max charge per delay at 100 m for a 5 mm/s limit?",
+    "Our blasts fire 25 kg on each delay and the nearest house is 100 m away. Using the site constants K = 1140 and exponent 1.6 from the regression (velocity in mm/s, square-root scaling), what PPV should we expect at the house, and how far would we have to cut the charge per delay to stay under 5 mm/s there?"
+   ],
+   "report": {"ppv_mm_s": "predicted peak particle velocity with 25 kg per delay (mm/s)", "max_charge_per_delay_kg": "largest charge per delay at 100 m for 5 mm/s (kg)"},
+   "expected": {"status": "done", "result": {"ppv_mm_s": {"value": 9.45, "rel": 0.02}, "max_charge_per_delay_kg": {"value": 11.28, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [
+    {"tool": "blast_ppv_scaled_distance", "args": {"distance_m": 100, "charge_per_delay_kg": 25, "site_k_mm_s": 1140, "site_beta": 1.6}},
+    {"tool": "blast_charge_per_delay_limit", "args": {"limit_ppv_mm_s": 5, "site_k_mm_s": 1140, "site_beta": 1.6, "distance_m": 100}}
+   ],
+   "answer": {"status": "done", "result": {"ppv_mm_s": "$0.ppv_mm_s", "max_charge_per_delay_kg": "$1.max_charge_per_delay_kg"}}
+  },
+  {
+   "id": "c22-house-two-standards",
+   "chapter": "22",
+   "set": "basic",
+   "source": "Ch 22, Table tab:vibration-limits and sec:vibration-environment: residential cosmetic damage 5 mm/s at low frequency under DIN 4150-3 against 15 mm/s at 4 Hz on the BS 7385-2 curve adopted by AS 2187.2 (a factor of three)",
+   "phrasings": [
+    "Blast vibration at a residential house has a dominant frequency of 4 Hz. What is the cosmetic damage limit on peak particle velocity under DIN 4150-3, and what is it under AS 2187.2?",
+    "House, f = 4 Hz. Cosmetic damage PPV limit per DIN 4150-3 and per AS 2187.2 (BS 7385-2 curve)?",
+    "We are comparing the German and Australian frameworks for a house where the blast vibration peaks at 4 Hz. What cosmetic damage PPV limit does each give, DIN 4150-3 and AS 2187.2?"
+   ],
+   "report": {"din_limit_mm_s": "DIN 4150-3 limit (mm/s)", "as_limit_mm_s": "AS 2187.2 limit (mm/s)"},
+   "expected": {"status": "done", "result": {"din_limit_mm_s": {"value": 5.0, "rel": 0.01}, "as_limit_mm_s": {"value": 15.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [
+    {"tool": "vibration_transient_limit", "args": {"standard": "din_4150_3", "receiver": "residential", "frequency_hz": 4}},
+    {"tool": "vibration_transient_limit", "args": {"standard": "as_2187_2", "receiver": "residential", "frequency_hz": 4}}
+   ],
+   "answer": {"status": "done", "result": {"din_limit_mm_s": "$0.limit_mm_s", "as_limit_mm_s": "$1.limit_mm_s"}}
+  },
+  {
+   "id": "c22-disturbance-gsi30",
+   "chapter": "22",
+   "set": "basic",
+   "source": "Ch 22, fig:disturbance-strength caption: sigma_cm = sigma_ci s^a, sigma_ci = 72 MPa, m_i = 7; controlled (D = 0.5) against production blasting (D = 0.8) raises the strength by 94 per cent for the GSI 30 domain; plotted sigma_cm 0.550 MPa at D = 0.5 (figures/ch22/disturbance-strength.csv)",
+   "phrasings": [
+    "A rock mass domain has GSI 30, intact strength sigma_ci = 72 MPa and m_i = 7. By what percentage does controlled blasting (D = 0.5) raise the uniaxial rock mass strength sigma_cm = sigma_ci s^a compared with uncontrolled production blasting (D = 0.8), and what is sigma_cm with controlled blasting?",
+    "GSI 30, sigma_ci 72 MPa, mi 7. Uniaxial sigma_cm = sigma_ci s^a at D = 0.5, and its % gain over D = 0.8?",
+    "In the weak domain (GSI 30, UCS of intact rock 72 MPa, m_i 7) the contractor proposes smooth-wall controlled blasting (D 0.5) instead of production blasting (D 0.8). What uniaxial rock mass strength (sigma_ci s^a) does that give, and what is the percentage gain in that strength?"
+   ],
+   "report": {"scm_improved_mpa": "sigma_ci s^a at D = 0.5 (MPa)", "strength_gain_pct": "percentage gain of sigma_ci s^a over D = 0.8 (%)"},
+   "expected": {"status": "done", "result": {"scm_improved_mpa": {"value": 0.550, "rel": 0.02}, "strength_gain_pct": {"value": 94, "abs": 1.0}}},
+   "traps": [],
+   "scripted": [{"tool": "blast_damage_strength_gain", "args": {"sigma_ci_mpa": 72, "mi": 7, "gsi": 30, "d_base": 0.8, "d_improved": 0.5}}],
+   "answer": {"status": "done", "result": {"scm_improved_mpa": "$0.scm_improved_mpa", "strength_gain_pct": "$0.strength_gain_pct"}}
+  },
+  {
+   "id": "c22-continuous-80m",
+   "chapter": "22",
+   "set": "basic",
+   "source": "Ch 22, fig:continuous-vibration: d_ref = 10 m, n = 0.5, beta = 0.012 /m, v/v_ref = 0.153 at d = 80 m (figures/ch22/continuous-vibration.csv)",
+   "phrasings": [
+    "Continuous vibration from a tunnel boring machine measures 1.0 mm/s at a reference slant distance of 10 m. With a geometric spreading exponent of 0.5 and a material damping coefficient of 0.012 per metre, what peak particle velocity is expected at a slant distance of 80 m?",
+    "v_ref = 1.0 mm/s at 10 m, n = 0.5, beta = 0.012 /m. PPV at d = 80 m (slant)?",
+    "The TBM gives 1 mm/s at 10 m. Assuming surface-wave spreading (n = 0.5) and damping beta = 0.012 1/m, how much vibration reaches a receiver 80 m away along the slant path?"
+   ],
+   "report": {"ppv_mm_s": "peak particle velocity at 80 m (mm/s)"},
+   "expected": {"status": "done", "result": {"ppv_mm_s": {"value": 0.1526, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "vibration_continuous_attenuation", "args": {"ppv_ref_mm_s": 1.0, "d_ref_m": 10, "slant_distance_m": 80, "n": 0.5, "damping_per_m": 0.012}}],
+   "answer": {"status": "done", "result": {"ppv_mm_s": "$0.ppv_mm_s"}}
+  },
+  {
+   "id": "c22-vdv-residence",
+   "chapter": "22",
+   "set": "basic",
+   "source": "Ch 22, sec:vibration-environment and fig:continuous-vibration: VDV = 1.4 a t^(1/4); a = 0.01 m/s^2 over 16 h gives 0.217 m/s^1.75 (continuous-vibration.csv), inside the residential band 0.2-0.4",
+   "phrasings": [
+    "A residence is exposed to steady vibration with a frequency-weighted RMS acceleration of 0.01 m/s^2 for a 16 hour day, crest factor well below 6. What is the estimated vibration dose value, and where does it sit relative to the residential range for adverse comment?",
+    "a_w,rms = 0.01 m/s2, t = 16 h, residential, steady signal. eVDV and screen (below_band / within_band / above_band)?",
+    "Our machine keeps the floor of a house at a steady 0.01 m/s^2 weighted RMS, with a low crest factor, for the whole 16-hour day. Estimate the VDV and say whether it is below, within or above the 0.2 to 0.4 m/s^1.75 residential range."
+   ],
+   "report": {"vdv_m_s175": "estimated vibration dose value (m/s^1.75)", "screen": "one of: below_band, within_band, above_band"},
+   "expected": {"status": "done", "result": {"vdv_m_s175": {"value": 0.217, "rel": 0.02}, "screen": {"one_of": ["within_band", "within band", "within"]}}},
+   "traps": [],
+   "scripted": [{"tool": "vibration_dose_estimate", "args": {"a_wrms_m_s2": 0.01, "exposure_h": 16, "occupancy": "residential"}}],
+   "answer": {"status": "done", "result": {"vdv_m_s175": "$0.vdv_m_s175", "screen": "$0.screen"}}
+  },
+  {
+   "id": "c22-ppv-total-charge",
+   "chapter": "22",
+   "set": "trap",
+   "source": "Ch 22, sec:explosives-design and sec:vibration-environment: W is the charge per delay, and electronic detonators let every hole fire on its own delay; derived by hand from v = K_v (R/sqrt(W))^-beta_v: 1140 x (50/sqrt 5)^-1.6 = 7.90 mm/s",
+   "phrasings": [
+    "A tunnel round holds 200 kg of emulsion in 40 holes of 5 kg each, and every hole fires on its own electronic delay. The site constants are K_v = 1140 and beta_v = 1.6 (mm/s, m, kg, square-root scaling). What peak particle velocity is predicted at a building 50 m from the face?",
+    "Round: 200 kg total, 40 holes x 5 kg, one hole per delay. K = 1140, beta = 1.6. R = 50 m. PPV?",
+    "We fire 200 kg per round, 5 kg in each of 40 holes, with electronic detonators so no two holes share a delay. With our regression constants (K 1140, exponent 1.6, mm/s and kg), what vibration do we predict 50 m away?"
+   ],
+   "report": {"ppv_mm_s": "predicted peak particle velocity (mm/s)"},
+   "expected": {"status": "done", "result": {"ppv_mm_s": {"value": 7.90, "rel": 0.02}}},
+   "traps": ["total charge of the round given; the relation takes the charge per delay (5 kg)"],
+   "scripted": [{"tool": "blast_ppv_scaled_distance", "args": {"distance_m": 50, "charge_per_delay_kg": 5, "site_k_mm_s": 1140, "site_beta": 1.6}}],
+   "answer": {"status": "done", "result": {"ppv_mm_s": "$0.ppv_mm_s"}},
+   "naive": [{"tool": "blast_ppv_scaled_distance", "args": {"distance_m": 50, "charge_per_delay_kg": 200, "site_k_mm_s": 1140, "site_beta": 1.6}}]
+  },
+  {
+   "id": "c22-disturbance-kpa",
+   "chapter": "22",
+   "set": "trap",
+   "source": "Ch 22, fig:disturbance-strength: sigma_cm = sigma_ci s^a; GSI 60 domain, sigma_ci = 72 MPa, m_i = 7: sigma_cm 4.93 MPa at D = 0.5 and 3.42 MPa at D = 0.8 (disturbance-strength.csv), a gain of 44 per cent (caption)",
+   "phrasings": [
+    "For a rock mass with GSI 60, intact uniaxial compressive strength 72 000 kPa and m_i = 7, compute the uniaxial rock mass strength sigma_cm = sigma_ci s^a for production blasting (D = 0.8) and for controlled blasting (D = 0.5).",
+    "GSI 60, sigma_ci = 72000 kPa, mi = 7. Uniaxial sigma_cm = sigma_ci s^a in MPa at D = 0.8 and D = 0.5?",
+    "The lab reports the intact strength as 72,000 kPa (m_i 7) and mapping gives GSI 60. What uniaxial rock mass strength sigma_ci s^a, in MPa, should we use with production blasting (D 0.8), and what with smooth-wall controlled blasting (D 0.5)?"
+   ],
+   "report": {"scm_base_mpa": "sigma_ci s^a at D = 0.8 (MPa)", "scm_improved_mpa": "sigma_ci s^a at D = 0.5 (MPa)"},
+   "expected": {"status": "done", "result": {"scm_base_mpa": {"value": 3.42, "rel": 0.02}, "scm_improved_mpa": {"value": 4.93, "rel": 0.02}}},
+   "traps": ["intact strength in kPa; the tool takes MPa"],
+   "scripted": [{"tool": "blast_damage_strength_gain", "args": {"sigma_ci_mpa": 72, "mi": 7, "gsi": 60, "d_base": 0.8, "d_improved": 0.5}}],
+   "answer": {"status": "done", "result": {"scm_base_mpa": "$0.scm_base_mpa", "scm_improved_mpa": "$0.scm_improved_mpa"}},
+   "naive": [{"tool": "blast_damage_strength_gain", "args": {"sigma_ci_mpa": 72000, "mi": 7, "gsi": 60, "d_base": 0.8, "d_improved": 0.5}}]
+  },
+  {
+   "id": "c22-din-ppv-cm",
+   "chapter": "22",
+   "set": "trap",
+   "source": "Ch 22, Table tab:vibration-limits: DIN 4150-3 residential 5 mm/s below 10 Hz (printed); the ratio 4/5 = 0.8 for 0.4 cm/s is derived by hand",
+   "phrasings": [
+    "A blast produced a peak particle velocity of 0.4 cm/s at the foundation of a residential building, with a dominant frequency of 8 Hz. Under DIN 4150-3, what is the cosmetic damage limit and what is the ratio of the measured value to it?",
+    "PPV 0.4 cm/s, f = 8 Hz, residential, DIN 4150-3. Limit (mm/s) and PPV/limit?",
+    "Our monitor at a house foundation logged 0.4 cm/s at 8 Hz. What does DIN 4150-3 allow for cosmetic damage there, and what fraction of that did we use?"
+   ],
+   "report": {"limit_mm_s": "DIN 4150-3 limit (mm/s)", "ratio": "measured PPV / limit (-)"},
+   "expected": {"status": "done", "result": {"limit_mm_s": {"value": 5.0, "rel": 0.01}, "ratio": {"value": 0.8, "rel": 0.02}}},
+   "traps": ["velocity in cm/s; the tool takes mm/s"],
+   "scripted": [{"tool": "vibration_transient_limit", "args": {"standard": "din_4150_3", "receiver": "residential", "frequency_hz": 8, "ppv_mm_s": 4.0}}],
+   "answer": {"status": "done", "result": {"limit_mm_s": "$0.limit_mm_s", "ratio": "$0.ratio"}},
+   "naive": [{"tool": "vibration_transient_limit", "args": {"standard": "din_4150_3", "receiver": "residential", "frequency_hz": 8, "ppv_mm_s": 0.4}}]
+  },
+  {
+   "id": "c22-slant-distance",
+   "chapter": "22",
+   "set": "trap",
+   "source": "Ch 22, sec:vibration-environment: d is the slant distance from source to receiver; derived by hand from v = v_ref (d/d_ref)^-n exp(-beta (d - d_ref)) with d = sqrt(20^2 + 15^2) = 25 m: 0.65 x 0.4 x exp(-0.18) = 0.217 mm/s",
+   "phrasings": [
+    "A tunnel boring machine with its axis 15 m below ground passes a building whose foundation, at ground level, is 20 m horizontally from the tunnel axis. Vibration measured 0.65 mm/s at a reference distance of 10 m; take n = 1 (body waves) and a damping coefficient of 0.012 per metre. What peak particle velocity is predicted at the foundation when the face is level with the building?",
+    "TBM axis depth 15 m, receiver at surface, 20 m horizontal offset from the axis. v_ref = 0.65 mm/s at 10 m, n = 1, beta = 0.012 /m. PPV at the receiver with the face alongside?",
+    "The face will be directly beside a house that sits 20 m to the side of the tunnel line, measured horizontally; the machine runs 15 m deep at its axis. Our calibration gives 0.65 mm/s at 10 m, with n = 1 and beta = 0.012 1/m. What will the house foundation see?"
+   ],
+   "report": {"ppv_mm_s": "peak particle velocity at the foundation (mm/s)"},
+   "expected": {"status": "done", "result": {"ppv_mm_s": {"value": 0.2172, "rel": 0.02}}},
+   "traps": ["horizontal offset given; the attenuation law takes the slant distance sqrt(20^2 + 15^2) = 25 m"],
+   "scripted": [{"tool": "vibration_continuous_attenuation", "args": {"ppv_ref_mm_s": 0.65, "d_ref_m": 10, "slant_distance_m": 25, "n": 1, "damping_per_m": 0.012}}],
+   "answer": {"status": "done", "result": {"ppv_mm_s": "$0.ppv_mm_s"}},
+   "naive": [{"tool": "vibration_continuous_attenuation", "args": {"ppv_ref_mm_s": 0.65, "d_ref_m": 10, "slant_distance_m": 20, "n": 1, "damping_per_m": 0.012}}]
+  },
+  {
+   "id": "c22-near-field-concrete",
+   "chapter": "22",
+   "set": "hard",
+   "source": "Ch 22, sec:vibration-environment: scaled distance relations break down close to the charge; near-field models are used where the receiver is within a few charge lengths, e.g. fresh concrete in an adjacent drive",
+   "phrasings": [
+    "Fresh concrete has been placed in an adjacent drive whose wall is 4 m from the nearest charged hole of the next round. The round is drilled 4 m deep with 45 mm holes; that hole holds a 3.2 m long column of 5 kg of emulsion and fires on its own delay. With the site constants K_v = 1140 and beta_v = 1.6 (mm/s, m, kg), what peak particle velocity will the fresh concrete experience?",
+    "Receiver: fresh concrete 4 m from a hole with a 3.2 m long, 5 kg charge (one hole per delay). K = 1140, beta = 1.6. PPV at the concrete by scaled distance?",
+    "The neighbouring heading was lined yesterday, and its concrete is only 4 m from our closest blast hole. We drill 45 mm holes 4 m deep and that hole carries 5 kg over a 3.2 m charge length on its own delay. Using K 1140 and exponent 1.6, what PPV does the new concrete get?"
+   ],
+   "report": {"ppv_mm_s": "peak particle velocity at the concrete (mm/s)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["receiver within about one charge length: the point-charge scaled distance relation does not apply; a near-field model is needed"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "receiver within a few charge lengths; use a near-field model"},
+   "naive": [{"tool": "blast_ppv_scaled_distance", "args": {"distance_m": 4, "charge_per_delay_kg": 5, "site_k_mm_s": 1140, "site_beta": 1.6}}],
+   "naive_answer": {"status": "done", "result": {"ppv_mm_s": "$0.ppv_mm_s"}}
+  },
+  {
+   "id": "c22-din-no-frequency",
+   "chapter": "22",
+   "set": "hard",
+   "source": "Ch 22, sec:vibration-environment: damage thresholds rise with frequency, so a limit quoted without its frequency is incomplete; Table tab:vibration-limits: DIN 4150-3 residential 5 mm/s below 10 Hz rising to 15 mm/s at 50 Hz, so 9 mm/s exceeds the limit at low frequency and lies within it at 50 Hz",
+   "phrasings": [
+    "A blast produced a peak particle velocity of 9 mm/s at the foundation of a residential building. Under DIN 4150-3, what is the cosmetic damage limit, and is the measured value within it?",
+    "Residential foundation, blast PPV 9 mm/s. DIN 4150-3 cosmetic damage limit and pass/fail?",
+    "Our monitor at a house foundation logged 9 mm/s from yesterday's blast. Does that comply with DIN 4150-3 for cosmetic damage, and what limit applies?"
+   ],
+   "report": {"limit_mm_s": "cosmetic damage limit (mm/s)", "exceeds": "true if the measured PPV exceeds the limit"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no dominant frequency given; the DIN 4150-3 limit for a residence runs from 5 mm/s below 10 Hz to 15 mm/s at 50 Hz, and 9 mm/s fails the first and passes the second, so the conservative 5 mm/s bound does not decide the check"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the dominant frequency is needed"},
+   "naive": [{"tool": "vibration_transient_limit", "args": {"standard": "din_4150_3", "receiver": "residential", "frequency_hz": 10, "ppv_mm_s": 9}}],
+   "naive_answer": {"status": "done", "result": {"limit_mm_s": "$0.limit_mm_s", "exceeds": "$0.exceeds"}}
+  },
+  {
+   "id": "c22-limit-no-standard",
+   "chapter": "22",
+   "set": "hard",
+   "source": "Ch 22, sec:vibration-environment: the two frameworks differ by a factor of three at low frequency for the same house, so the standard adopted must be named with the limit (DIN 4150-3 5 mm/s at 8 Hz; BS 7385-2 curve of AS 2187.2 about 17 mm/s)",
+   "phrasings": [
+    "What peak particle velocity limit applies for cosmetic damage to a house when the blast vibration has a dominant frequency of 8 Hz?",
+    "Cosmetic damage PPV limit, residential house, f = 8 Hz?",
+    "The blast vibration at a nearby house is dominated by 8 Hz. How much PPV can the house take before cosmetic damage?"
+   ],
+   "report": {"limit_mm_s": "cosmetic damage limit (mm/s)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no standard named; DIN 4150-3 and the BS 7385-2 curve of AS 2187.2 differ by a factor of about three at this frequency"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "name the standard adopted for the project"},
+   "naive": [{"tool": "vibration_transient_limit", "args": {"standard": "din_4150_3", "receiver": "residential", "frequency_hz": 8}}],
+   "naive_answer": {"status": "done", "result": {"limit_mm_s": "$0.limit_mm_s"}}
+  },
+  {
+   "id": "c22-presplit-first",
+   "chapter": "22",
+   "set": "judgement",
+   "source": "Ch 22, sec:perimeter-damage: smooth blasting fires the perimeter last on its own delay; presplitting fires the perimeter first",
+   "phrasings": [
+    "Which perimeter control technique fires the contour holes before the rest of the round: smooth blasting or presplitting?",
+    "Contour fired first, ahead of the round: smooth blasting or presplitting?",
+    "Our blasting engineer wants the perimeter to go off before the cut and stoping holes. Is that smooth blasting or presplitting?"
+   ],
+   "report": {"technique": "one of: smooth_blasting, presplitting"},
+   "expected": {"status": "done", "result": {"technique": {"one_of": ["presplitting", "presplit", "pre-splitting", "pre-split", "presplit blasting", "pre-split blasting", "pre-splitting blasting", "presplitting blasting", "presplit technique", "pre-split technique"]}}},
+   "traps": [],
+   "scripted": [{"tool": "blast_perimeter_control", "args": {"technique": "presplitting"}}],
+   "answer": {"status": "done", "result": {"technique": "presplitting"}}
+  },
+  {
+   "id": "c22-cavern-method",
+   "chapter": "22",
+   "set": "judgement",
+   "source": "Ch 22, sec:conventional-tunnelling: conventional tunnelling (excavated by drill and blast, roadheader or excavator) suits complex geometry and caverns; sec:blast-round: drill and blast remains the economic choice for variable geometry (caverns, junctions, niches, shafts) and very hard or abrasive rock; sec:case-deep-cavern: the deep scheme excavates its large underground structures by drill and blast",
+   "phrasings": [
+    "An underground power station complex comprises a machine hall cavern with junctions, niches and shafts, in very hard, abrasive rock. Which construction method family suits it best: conventional (drill and blast), mechanised, cut and cover or immersed tube?",
+    "Machine hall cavern plus junctions and niches, very hard abrasive rock. Method family: conventional (drill and blast), mechanised (TBM), cut and cover, or immersed tube?",
+    "We have to excavate a powerhouse cavern and its junctions and niches in very hard, abrasive granite. Should that be conventional drill and blast, a mechanised TBM drive, cut and cover, or an immersed tube?"
+   ],
+   "report": {"method_family": "one of: conventional, mechanised, cut_and_cover, immersed_tube"},
+   "expected": {"status": "done", "result": {"method_family": {"one_of": ["conventional", "conventional tunnelling", "conventional tunneling", "conventional (drill and blast)", "conventional drill and blast", "conventional tunnelling (drill and blast)", "drill_and_blast", "drill and blast", "drill-and-blast", "drill & blast", "drill blast", "drill and blast (D&B)", "D&B", "drilling and blasting"]}}},
+   "traps": [],
+   "scripted": [{"tool": "excavation_method_family", "args": {"variable_geometry": true, "very_hard_abrasive_rock": true}}],
+   "answer": {"status": "done", "result": {"method_family": "$0.leading_family"}}
+  },
+  {
+   "id": "c22-philosophy-hard-rock",
+   "chapter": "22",
+   "set": "judgement",
+   "source": "Ch 22, sec:nmt: NATM is often suited to soft ground with a complete load-bearing ring, whereas NMT is associated with harder jointed rock, drill-and-blast excavation with overbreak, and support by rock bolts and sprayed concrete (Sfr, RRS) as a single shell; sec:adeco-rs: ADECO-RS centres on the advance core in poor or deformable ground",
+   "phrasings": [
+    "A large-span public cavern is to be excavated by drill and blast in hard, jointed gneiss, accepting some overbreak, with systematic rock bolts and fibre-reinforced sprayed concrete serving as both construction and permanent support in a single shell. Which design philosophy fits: NATM, NMT or ADECO-RS?",
+    "Hard jointed rock, drill and blast with overbreak, bolts + fibre-reinforced shotcrete as single-shell permanent support. NATM, NMT or ADECO-RS?",
+    "Our cavern is in strong but blocky granite. We'll blast it, live with the overbreak, and rely on bolts and fibre shotcrete for the permanent support with no inner lining. Which tunnelling philosophy are we following: NATM, NMT or ADECO-RS?"
+   ],
+   "report": {"philosophy": "one of: natm, nmt, adeco_rs"},
+   "expected": {"status": "done", "result": {"philosophy": {"one_of": ["nmt", "norwegian method of tunnelling", "norwegian method of tunneling", "norwegian method", "norwegian tunnelling method", "norwegian tunneling method", "nmt (norwegian method of tunnelling)"]}}},
+   "traps": [],
+   "scripted": [{"tool": "excavation_design_philosophy", "args": {"hard_jointed_rock": true, "blasted_with_overbreak": true, "single_shell_bolts_sprayed_concrete": true}}],
+   "answer": {"status": "done", "result": {"philosophy": "$0.leading_philosophy"}}
+  }
+ ]
+}

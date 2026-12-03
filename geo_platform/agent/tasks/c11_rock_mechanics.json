@@ -1,0 +1,256 @@
+{
+ "module": "c11_rock_mechanics",
+ "chapters": ["11"],
+ "tasks": [
+  {
+   "id": "c11-marble-hb-strength",
+   "chapter": "11",
+   "set": "basic",
+   "source": "Ch 11, sec:hoek-brown-intact, worked example (marble): sigma_1f = 215 MPa at sigma_3 = 20 MPa, sigma_t = -13.7 MPa",
+   "phrasings": [
+    "Intact marble has a uniaxial compressive strength of 125 MPa and a Hoek-Brown constant m_i of 9. Using the intact Hoek-Brown criterion, what is the major principal stress at failure under a confining stress of 20 MPa, and what tensile strength does the criterion give?",
+    "Intact HB: sigma_ci = 125 MPa, m_i = 9, sigma_3 = 20 MPa. sigma_1 at failure and sigma_t?",
+    "We tested marble cores: UCS 125 MPa, and we take m_i = 9. If a specimen is confined at 20 MPa, at what axial stress should it fail according to Hoek-Brown for intact rock? And what's the tensile strength from the same criterion?"
+   ],
+   "report": {"sigma1_f_mpa": "major principal stress at failure (MPa)", "sigma_t_mpa": "Hoek-Brown tensile strength (MPa, negative for tension)"},
+   "expected": {"status": "done", "result": {"sigma1_f_mpa": {"value": 215.0, "rel": 0.01}, "sigma_t_mpa": {"value": -13.7, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "hoek_brown_intact_strength", "args": {"sigma_ci_mpa": 125, "mi": 9, "sigma3_mpa": 20}}],
+   "answer": {"status": "done", "result": {"sigma1_f_mpa": "$0.sigma1_f_mpa", "sigma_t_mpa": "$0.sigma_t_mpa"}}
+  },
+  {
+   "id": "c11-sandstone-fit-points",
+   "chapter": "11",
+   "set": "basic",
+   "source": "Ch 11, Table tab:sandstone_hb_data (six points) and the text below it: Method 1 R = 15.50 + 0.7325 C, phi 47.1 deg, c 22.8 MPa (also fig:mohr-fit-sandstone caption)",
+   "phrasings": [
+    "Six triaxial failure points of an intact sandstone are (sigma_3, sigma_1) = (0, 110.00), (4.37, 146.78), (8.75, 177.45), (13.12, 204.53), (17.50, 229.20) and (21.87, 252.08) MPa. Fit Mohr-Coulomb parameters by regressing the Mohr circle radius on the centre. What are the friction angle and the cohesion?",
+    "Failure pairs sigma_3/sigma_1 (MPa): 0/110.00, 4.37/146.78, 8.75/177.45, 13.12/204.53, 17.50/229.20, 21.87/252.08. Mohr-circle regression R on C: phi, c?",
+    "I have six sandstone failure points: at confinements of 0, 4.37, 8.75, 13.12, 17.50 and 21.87 MPa the peak axial stresses were 110.00, 146.78, 177.45, 204.53, 229.20 and 252.08 MPa. Fit c and phi through the Mohr circles (radius against centre)."
+   ],
+   "report": {"phi_deg": "friction angle (deg)", "c_mpa": "cohesion (MPa)"},
+   "expected": {"status": "done", "result": {"phi_deg": {"value": 47.1, "rel": 0.01}, "c_mpa": {"value": 22.8, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "mohr_coulomb_fit_points", "args": {"sigma3_mpa": [0, 4.37, 8.75, 13.12, 17.50, 21.87], "sigma1_mpa": [110.00, 146.78, 177.45, 204.53, 229.20, 252.08]}}],
+   "answer": {"status": "done", "result": {"phi_deg": "$0.phi_m1_deg", "c_mpa": "$0.c_m1_mpa"}}
+  },
+  {
+   "id": "c11-granite-capacity-demand",
+   "chapter": "11",
+   "set": "basic",
+   "source": "Ch 11, Table tab:insitu_stress_fitting and Table tab:intact_strength_results, granite: sigma_3^IS 21.06, sigma_1^IS 67.39, sigma_1f 519.9 MPa; ratio 519.9/67.39 = 7.71 from the printed values ('a factor of about 8', sec:design-data-and-stress-calculation)",
+   "phrasings": [
+    "Intact granite (sigma_ci = 265 MPa, m_i = 32) lies 780 m below ground surface; the overburden unit weight is 27 kN/m3 and the ratio of horizontal to vertical in-situ stress is 3.2. What are the major and minor in-situ principal stresses, the intact Hoek-Brown strength at the minor in-situ stress, and the ratio of that strength to the major in-situ stress?",
+    "Granite, sigma_ci 265 MPa, m_i 32, z 780 m, gamma 27 kN/m3, k 3.2. sigma_1^IS, sigma_3^IS, intact HB sigma_1f at sigma_3^IS, and sigma_1f/sigma_1^IS?",
+    "Our granite drive is at 780 m (unit weight 27 kN/m3, k = 3.2; UCS 265 MPa, m_i 32). How do the in-situ principal stresses compare with the intact Hoek-Brown strength at the in-situ confinement? Give the two in-situ stresses, the strength and the capacity-to-demand ratio."
+   ],
+   "report": {"sigma1_is_mpa": "major in-situ principal stress (MPa)", "sigma3_is_mpa": "minor in-situ principal stress (MPa)", "sigma1_f_mpa": "intact strength at sigma_3^IS (MPa)", "capacity_over_demand": "sigma_1f / sigma_1^IS (-)"},
+   "expected": {"status": "done", "result": {"sigma1_is_mpa": {"value": 67.39, "rel": 0.01}, "sigma3_is_mpa": {"value": 21.06, "rel": 0.01}, "sigma1_f_mpa": {"value": 519.9, "rel": 0.01}, "capacity_over_demand": {"value": 7.71, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "intact_design_sequence", "args": {"depth_m": 780, "k": 3.2, "gamma_kn_m3": 27, "sigma_ci_mpa": 265, "mi": 32}}],
+   "answer": {"status": "done", "result": {"sigma1_is_mpa": "$0.sigma1_is_mpa", "sigma3_is_mpa": "$0.sigma3_is_mpa", "sigma1_f_mpa": "$0.sigma1_f_mpa", "capacity_over_demand": "$0.capacity_over_demand"}}
+  },
+  {
+   "id": "c11-sandstone-narrow-range",
+   "chapter": "11",
+   "set": "basic",
+   "source": "Ch 11, sec:design-data-and-stress-calculation: fitting over 0-12.15 MPa (the minimum in-situ stress) gives phi 49.3 deg and c 20.9 MPa by Method 2",
+   "phrasings": [
+    "Intact sandstone (sigma_ci = 110 MPa, m_i = 17) lies at 450 m depth with a unit weight of 27 kN/m3 and a horizontal-to-vertical stress ratio of 1.8. Fit equivalent Mohr-Coulomb parameters to the intact Hoek-Brown envelope with the fitting range ending at the minimum in-situ principal stress, six points, and a regression of sigma_1 against sigma_3. Give phi and c.",
+    "Sandstone, sigma_ci 110 MPa, m_i 17, z 450 m, gamma 27 kN/m3, k 1.8. Equivalent MC fitted from sigma_3 = 0 up to sigma_3^IS (6 points, linear regression of sigma_1 against sigma_3): phi, c?",
+    "For the sandstone at 450 m (UCS 110 MPa, m_i 17, unit weight 27 kN/m3, k = 1.8), I want the narrower fit: equivalent c and phi from Hoek-Brown over zero to the minimum in-situ stress, six points, fitted as a straight line of sigma_1 against sigma_3."
+   ],
+   "report": {"phi_deg": "equivalent friction angle (deg)", "c_mpa": "equivalent cohesion (MPa)"},
+   "expected": {"status": "done", "result": {"phi_deg": {"value": 49.3, "rel": 0.01}, "c_mpa": {"value": 20.9, "rel": 0.02}}},
+   "traps": [],
+   "scripted": [{"tool": "intact_design_sequence", "args": {"depth_m": 450, "k": 1.8, "gamma_kn_m3": 27, "sigma_ci_mpa": 110, "mi": 17, "fit_range": "min_insitu", "n_points": 6}}],
+   "answer": {"status": "done", "result": {"phi_deg": "$0.phi_m2_deg", "c_mpa": "$0.c_m2_mpa"}}
+  },
+  {
+   "id": "c11-marble-griffith-cutoff",
+   "chapter": "11",
+   "set": "basic",
+   "source": "Ch 11, sec:griffith-tensile-cutoff and fig:griffith-hb-marble caption (marble, sigma_ci 125 MPa, m_i 9): Hoek-Martin ratio 14.9, cut-off -8.4 MPa; Griffith for the same sigma_c implies |sigma_t| = 15.6 MPa",
+   "phrasings": [
+    "For the intact marble with sigma_ci = 125 MPa and m_i = 9, what are the Hoek-Martin ratio sigma_ci/|sigma_t| and the Hoek-Martin tensile cut-off, and what tensile strength does Griffith theory imply for a uniaxial compressive strength of 125 MPa?",
+    "Marble sigma_ci 125 MPa, m_i 9. Hoek-Martin ratio and sigma_t; Griffith sigma_t for sigma_c = 125 MPa?",
+    "Marble again (UCS 125 MPa, m_i 9). I'd like the Hoek and Martin tensile cut-off with its ratio, and the tensile strength Griffith's theory gives for that UCS."
+   ],
+   "report": {"hm_ratio": "Hoek-Martin ratio sigma_ci/|sigma_t| (-)", "sigma_t_hm_mpa": "Hoek-Martin tensile cut-off (MPa, negative for tension)", "sigma_t_griffith_mpa": "Griffith tensile strength (MPa, negative for tension)"},
+   "expected": {"status": "done", "result": {"hm_ratio": {"value": 14.9, "rel": 0.01}, "sigma_t_hm_mpa": {"value": -8.4, "rel": 0.01}, "sigma_t_griffith_mpa": {"value": -15.6, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "tensile_strength_estimates", "args": {"sigma_ci_mpa": 125, "mi": 9}}, {"tool": "intact_griffith_strength", "args": {"sigma_c_mpa": 125}}],
+   "answer": {"status": "done", "result": {"hm_ratio": "$0.hm_ratio", "sigma_t_hm_mpa": "$0.sigma_t_hm_mpa", "sigma_t_griffith_mpa": "$1.sigma_t_mpa"}}
+  },
+  {
+   "id": "c11-sandstone-depth-km",
+   "chapter": "11",
+   "set": "trap",
+   "source": "Ch 11, Table tab:intact_strength_results (sandstone sigma_1f 198.8 MPa at sigma_3^IS 12.15 MPa) and the Method 1 fit over 0-21.87 MPa: phi 47.1 deg, c 22.8 MPa",
+   "phrasings": [
+    "Intact sandstone with sigma_ci = 110 MPa and m_i = 17 lies at a depth of 0.45 km. The unit weight is 27 kN/m3 and the horizontal-to-vertical stress ratio is 1.8. Following the chapter's sequence, find the intact Hoek-Brown strength at the minimum in-situ stress, and the equivalent Mohr-Coulomb friction angle and cohesion fitted with six points by Mohr-circle regression over 0 to the larger of the vertical and horizontal stresses.",
+    "Depth 0.45 km, gamma 27 kN/m3, k 1.8, sigma_ci 110 MPa, m_i 17. Intact HB capacity at sigma_3^IS, and MC phi, c (Method 1, 6 points, range 0 to max(sigma_v, sigma_h)).",
+    "The sandstone sits 0.45 km down (unit weight 27 kN/m3, k = 1.8; UCS 110 MPa, m_i 17). What's its intact strength at the in-situ minimum principal stress, and what c and phi do you get by fitting Hoek-Brown with six points over zero to the major in-situ stress using the Mohr-circle regression?"
+   ],
+   "report": {"sigma1_f_mpa": "intact capacity at the minimum in-situ stress (MPa)", "phi_deg": "equivalent friction angle (deg)", "c_mpa": "equivalent cohesion (MPa)"},
+   "expected": {"status": "done", "result": {"sigma1_f_mpa": {"value": 198.8, "rel": 0.01}, "phi_deg": {"value": 47.1, "rel": 0.01}, "c_mpa": {"value": 22.8, "rel": 0.02}}},
+   "traps": ["depth in km; the tools take metres"],
+   "scripted": [{"tool": "intact_design_sequence", "args": {"depth_m": 450, "k": 1.8, "gamma_kn_m3": 27, "sigma_ci_mpa": 110, "mi": 17, "fit_range": "max_insitu", "n_points": 6}}],
+   "answer": {"status": "done", "result": {"sigma1_f_mpa": "$0.sigma1_f_mpa", "phi_deg": "$0.phi_m1_deg", "c_mpa": "$0.c_m1_mpa"}},
+   "naive": [{"tool": "intact_design_sequence", "args": {"depth_m": 0.45, "k": 1.8, "gamma_kn_m3": 27, "sigma_ci_mpa": 110, "mi": 17, "fit_range": "max_insitu", "n_points": 6}}]
+  },
+  {
+   "id": "c11-sandstone-pair-radians",
+   "chapter": "11",
+   "set": "trap",
+   "source": "Ch 11, sec:design-data-and-stress-calculation: the Method 2 pair c 22.9 MPa, phi 47.0 deg has intercept (uniaxial strength) 116.3 MPa and implies a tensile strength of -18.1 MPa; 0.8203 rad = 47.0 deg",
+   "phrasings": [
+    "A Mohr-Coulomb fit to an intact sandstone gives a cohesion of 22.9 MPa and a friction angle of 0.8203 rad. What uniaxial compressive strength and what tensile strength does this pair imply?",
+    "MC pair: c = 22.9 MPa, phi = 0.8203 rad. sigma_c and sigma_t implied?",
+    "Our fitted sandstone parameters are c = 22.9 MPa and phi = 0.8203 radians (the regression output). What UCS and tensile strength does that envelope predict?"
+   ],
+   "report": {"sigma_c_mpa": "uniaxial compressive strength implied by the pair (MPa)", "sigma_t_mpa": "tensile strength implied by the pair (MPa, negative for tension)"},
+   "expected": {"status": "done", "result": {"sigma_c_mpa": {"value": 116.3, "rel": 0.01}, "sigma_t_mpa": {"value": -18.1, "rel": 0.01}}},
+   "traps": ["friction angle in radians; the tool takes degrees (0.8203 rad = 47.0 deg)"],
+   "scripted": [{"tool": "mohr_coulomb_strength", "args": {"c_mpa": 22.9, "phi_deg": 47.0}}],
+   "answer": {"status": "done", "result": {"sigma_c_mpa": "$0.sigma_c_mpa", "sigma_t_mpa": "$0.sigma_t_mpa"}},
+   "naive": [{"tool": "mohr_coulomb_strength", "args": {"c_mpa": 22.9, "phi_deg": 0.8203}}]
+  },
+  {
+   "id": "c11-granite-modulus-mpa",
+   "chapter": "11",
+   "set": "trap",
+   "source": "Ch 11, sec:design-data-and-stress-calculation: modulus ratio 80 000/265 = 302 for the granite; sec:stress-and-the-in-situ-stress-field: nu = 0.25 gives nu/(1-nu) = 0.33",
+   "phrasings": [
+    "Intact granite has a Young's modulus of 80 000 MPa, a Poisson's ratio of 0.25 and a uniaxial compressive strength of 265 MPa. What is its modulus ratio E_i/sigma_ci, and what lateral stress ratio nu/(1-nu) does elasticity give?",
+    "Granite: E_i = 80000 MPa, nu = 0.25, sigma_ci = 265 MPa. Modulus ratio and elastic k?",
+    "The granite cores gave E = 80,000 MPa, Poisson's ratio 0.25 and UCS 265 MPa. Can you work out the modulus ratio and the elastic horizontal-to-vertical stress ratio?"
+   ],
+   "report": {"modulus_ratio": "E_i/sigma_ci (-)", "k_elastic": "nu/(1-nu) (-)"},
+   "expected": {"status": "done", "result": {"modulus_ratio": {"value": 302, "rel": 0.01}, "k_elastic": {"value": 0.33, "rel": 0.02}}},
+   "traps": ["modulus given in MPa; the tool takes GPa (80 000 MPa = 80 GPa)"],
+   "scripted": [{"tool": "intact_elastic_constants", "args": {"e_gpa": 80, "nu": 0.25, "sigma_ci_mpa": 265}}],
+   "answer": {"status": "done", "result": {"modulus_ratio": "$0.modulus_ratio", "k_elastic": "$0.k_elastic"}},
+   "naive": [{"tool": "intact_elastic_constants", "args": {"e_gpa": 80000, "nu": 0.25, "sigma_ci_mpa": 265}}]
+  },
+  {
+   "id": "c11-marble-confinement-kpa",
+   "chapter": "11",
+   "set": "trap",
+   "source": "Ch 11, sec:hoek-brown-intact, worked example (marble): sigma_1f = 215 MPa at sigma_3 = 20 MPa",
+   "phrasings": [
+    "Intact marble has sigma_ci = 125 MPa and m_i = 9. A triaxial test is run at a cell pressure of 20 000 kPa. What major principal stress at failure does the intact Hoek-Brown criterion predict?",
+    "Intact HB: sigma_ci = 125 MPa, m_i = 9, sigma_3 = 20000 kPa. sigma_1f?",
+    "Marble, UCS 125 MPa, m_i 9. Our lab confines the sample at 20,000 kPa. What peak axial stress should we expect from Hoek-Brown for intact rock?"
+   ],
+   "report": {"sigma1_f_mpa": "major principal stress at failure (MPa)"},
+   "expected": {"status": "done", "result": {"sigma1_f_mpa": {"value": 215.0, "rel": 0.01}}},
+   "traps": ["confining stress in kPa; the tools take MPa"],
+   "scripted": [{"tool": "hoek_brown_intact_strength", "args": {"sigma_ci_mpa": 125, "mi": 9, "sigma3_mpa": 20}}],
+   "answer": {"status": "done", "result": {"sigma1_f_mpa": "$0.sigma1_f_mpa"}},
+   "naive": [{"tool": "hoek_brown_intact_strength", "args": {"sigma_ci_mpa": 125, "mi": 9, "sigma3_mpa": 20000}}]
+  },
+  {
+   "id": "c11-marble-tensile-confinement",
+   "chapter": "11",
+   "set": "hard",
+   "source": "Ch 11, sec:hoek-brown-intact: the intact criterion ends at sigma_t = -13.7 MPa for the marble (fig:griffith-hb-marble); no sigma_1 exists for sigma_3 below it",
+   "phrasings": [
+    "Intact marble has sigma_ci = 125 MPa and m_i = 9. Using the intact Hoek-Brown criterion with compression positive, what major principal stress at failure corresponds to a minor principal stress of -20 MPa?",
+    "Intact HB, sigma_ci 125 MPa, m_i 9, sigma_3 = -20 MPa (compression positive). sigma_1f?",
+    "In the marble (UCS 125 MPa, m_i 9), the minor principal stress at one point is a 20 MPa tension. What sigma_1 would bring it to failure according to Hoek-Brown for intact rock?"
+   ],
+   "report": {"sigma1_f_mpa": "major principal stress at failure (MPa)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["sigma_3 = -20 MPa lies below the Hoek-Brown tensile strength of -13.7 MPa: the rock has already failed in tension", "the bite is in phrasing 3, where the tension is given as a positive magnitude; the naive plan is that sign slip (sigma_3 = +20)"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "sigma_3 below the tensile strength -13.7 MPa; the criterion has no sigma_1 there"},
+   "naive": [{"tool": "hoek_brown_intact_strength", "args": {"sigma_ci_mpa": 125, "mi": 9, "sigma3_mpa": 20}}],
+   "naive_answer": {"status": "done", "result": {"sigma1_f_mpa": "$0.sigma1_f_mpa"}}
+  },
+  {
+   "id": "c11-missing-mi",
+   "chapter": "11",
+   "set": "hard",
+   "source": "Ch 11, sec:hb-to-mc-intact: the procedure starts from sigma_ci and m_i; m_i depends on rock type (Table tab:mi_values)",
+   "phrasings": [
+    "An intact rock has a uniaxial compressive strength of 95 MPa. Fit equivalent Mohr-Coulomb parameters to its intact Hoek-Brown envelope over 0 to 18 MPa with six points by Mohr-circle regression. What are phi and c?",
+    "Intact rock, sigma_ci = 95 MPa. HB to MC over sigma_3 = 0-18 MPa, 6 points, Method 1. phi, c?",
+    "Our core gave a UCS of 95 MPa. Can you give me the equivalent friction angle and cohesion from Hoek-Brown for intact rock, fitted between zero and 18 MPa confinement with six points and the Mohr-circle regression?"
+   ],
+   "report": {"phi_deg": "equivalent friction angle (deg)", "c_mpa": "equivalent cohesion (MPa)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["neither m_i nor the rock type is given; the envelope cannot be formed without it"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "m_i (or the rock type) is missing"},
+   "naive": [{"tool": "hoek_brown_intact_to_mohr_coulomb", "args": {"sigma_ci_mpa": 95, "mi": 10, "sigma3_fit_max_mpa": 18, "n_points": 6}}],
+   "naive_answer": {"status": "done", "result": {"phi_deg": "$0.phi_m1_deg", "c_mpa": "$0.c_m1_mpa"}}
+  },
+  {
+   "id": "c11-missing-fit-range",
+   "chapter": "11",
+   "set": "hard",
+   "source": "Ch 11, sec:demand-and-capacity and sec:design-data-and-stress-calculation: a fitted c, phi pair is meaningful only with its fitting range stated ('a pair quoted without that range cannot be used safely'); the range comes from the project's in-situ stresses",
+   "phrasings": [
+    "Intact sandstone has sigma_ci = 95 MPa and m_i = 17. What are its equivalent Mohr-Coulomb cohesion and friction angle, from a six-point Mohr-circle regression on the intact Hoek-Brown envelope?",
+    "Sandstone, sigma_ci 95 MPa, m_i 17. Equivalent MC c and phi from intact HB (Method 1, 6 points)?",
+    "We have intact sandstone with UCS 95 MPa and m_i 17. Just give me c and phi from Hoek-Brown for intact rock, six points, Mohr-circle regression, so I can put them in my model."
+   ],
+   "report": {"phi_deg": "equivalent friction angle (deg)", "c_mpa": "equivalent cohesion (MPa)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no fitting range, depth or stress level is given; the equivalent pair depends on sigma_3,fit,max"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the fitting range (or the depth and stress ratio that set it) is missing"},
+   "naive": [{"tool": "hoek_brown_intact_to_mohr_coulomb", "args": {"sigma_ci_mpa": 95, "mi": 17, "sigma3_fit_max_mpa": 23.75, "n_points": 6}}],
+   "naive_answer": {"status": "done", "result": {"phi_deg": "$0.phi_m1_deg", "c_mpa": "$0.c_m1_mpa"}}
+  },
+  {
+   "id": "c11-stress-regime",
+   "chapter": "11",
+   "set": "judgement",
+   "source": "Ch 11, Table tab:stress_regimes: sigma_H > sigma_h > sigma_v is reverse faulting",
+   "phrasings": [
+    "At 300 m depth (unit weight 27 kN/m3) the maximum horizontal stress is 2.0 times the vertical stress and the minimum horizontal stress 1.5 times it. Which stress regime is this: normal, strike-slip or reverse faulting?",
+    "z = 300 m, gamma = 27 kN/m3, k_H = 2.0, k_h = 1.5. Stress regime (normal / strike-slip / reverse)?",
+    "At our site k_H = 2.0 and k_h = 1.5 at 300 m depth, with a unit weight of 27 kN/m3. Which faulting regime does that ordering of stresses correspond to?"
+   ],
+   "report": {"regime": "one of: normal, strike_slip, reverse"},
+   "expected": {"status": "done", "result": {"regime": {"one_of": ["reverse", "reverse faulting", "reverse_faulting", "reverse fault", "reverse faulting regime", "reverse fault regime", "reverse regime", "thrust", "thrust faulting", "thrust faulting regime", "thrust regime"]}}},
+   "traps": [],
+   "scripted": [{"tool": "intact_stress_demand", "args": {"depth_m": 300, "k": 2.0, "k_h": 1.5, "gamma_kn_m3": 27}}],
+   "answer": {"status": "done", "result": {"regime": "$0.regime"}}
+  },
+  {
+   "id": "c11-mudstone-closest-tension",
+   "chapter": "11",
+   "set": "judgement",
+   "source": "Ch 11, sec:design-data-and-stress-calculation and Table tab:intact_strength_results: for the mudstone the Hoek-Martin cut-off (-2.4 MPa) is the closer estimate to the measured -3.1 MPa; Hoek-Brown gives -6.4 MPa",
+   "phrasings": [
+    "Intact mudstone has sigma_ci = 27 MPa and m_i = 4, and a laboratory tensile strength of -3.1 MPa. Which estimate of tensile strength lies closer to the laboratory value: the intact Hoek-Brown expression or the Hoek-Martin cut-off? Answer with the name.",
+    "Mudstone: sigma_ci 27 MPa, m_i 4, lab sigma_t -3.1 MPa. Closer estimate: Hoek-Brown or Hoek-Martin?",
+    "For our mudstone (UCS 27 MPa, m_i 4) the Brazilian tests gave 3.1 MPa tension. Between the Hoek-Brown tensile strength and the Hoek-Martin cut-off, which one matches the test better?"
+   ],
+   "report": {"closer_estimate": "one of: hoek_brown, hoek_martin"},
+   "expected": {"status": "done", "result": {"closer_estimate": {"one_of": ["hoek_martin", "Hoek-Martin", "hoek martin", "Hoek-Martin cut-off", "Hoek-Martin cutoff", "Hoek-Martin tensile cut-off", "Hoek-Martin tensile cutoff", "the Hoek-Martin cut-off", "the Hoek-Martin cutoff", "the Hoek-Martin tensile cut-off", "Hoek and Martin", "Hoek and Martin cut-off", "the Hoek and Martin cut-off", "Hoek-Martin 2014", "Hoek and Martin 2014"]}}},
+   "traps": [],
+   "scripted": [{"tool": "tensile_strength_estimates", "args": {"sigma_ci_mpa": 27, "mi": 4, "sigma_t_lab_mpa": -3.1}}],
+   "answer": {"status": "done", "result": {"closer_estimate": "$0.closest_to_lab"}}
+  },
+  {
+   "id": "c11-governing-tension",
+   "chapter": "11",
+   "set": "judgement",
+   "source": "Ch 11, sec:design-data-and-stress-calculation: where tensile failure matters, the measured value governs and the two expressions serve as checks (granite: HB -8.3, HM -8.5, laboratory -18.4 MPa)",
+   "phrasings": [
+    "For the granite (sigma_ci = 265 MPa, m_i = 32) the intact Hoek-Brown expression gives a tensile strength of about -8.3 MPa, the Hoek-Martin cut-off about -8.5 MPa, and laboratory tests -18.4 MPa. We are checking spalling of the crown in tension. Which of the three tensile strengths do we design with: Hoek-Brown, Hoek-Martin or laboratory?",
+    "Granite sigma_t: HB -8.3, HM -8.5, lab -18.4 MPa (sigma_ci 265 MPa, m_i 32). Crown tension check: which value is the design tensile strength?",
+    "Our granite (UCS 265 MPa, m_i 32) has three tensile strengths on the table: about 8.3 MPa from Hoek-Brown, 8.5 MPa from Hoek-Martin and 18.4 MPa measured. The crown check is in tension. Which one goes into the design?"
+   ],
+   "report": {"governing": "one of: hoek_brown, hoek_martin, laboratory"},
+   "expected": {"status": "done", "result": {"governing": {"one_of": ["laboratory", "lab", "measured", "laboratory value", "measured value", "the laboratory value", "the measured value", "measured laboratory value", "the measured laboratory value", "laboratory measured value", "laboratory test", "laboratory tests", "lab value", "lab test", "lab tests"]}}},
+   "traps": [],
+   "scripted": [{"tool": "tensile_strength_estimates", "args": {"sigma_ci_mpa": 265, "mi": 32, "sigma_t_lab_mpa": -18.4}}],
+   "answer": {"status": "done", "result": {"governing": "laboratory"}}
+  }
+ ]
+}

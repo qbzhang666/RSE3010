@@ -1,0 +1,731 @@
+{
+ "module": "c07_hydrogeology",
+ "chapters": [
+  "7"
+ ],
+ "tasks": [
+  {
+   "id": "c07-goodman-basic",
+   "chapter": "7",
+   "set": "basic",
+   "source": "Ch 7, sec:inflow-prediction, eq. q = 2 pi k_w H / ln(2H/r0) (no worked number printed; derived by hand: 2 pi 1e-7 x 30 / ln 20 = 6.29e-6 m3/s per m = 0.3775 L/min per m, the H = 30 m curve of fig:inflow-goodman at k_w = 1e-7 m/s); total over 1000 m = 377.5 L/min",
+   "phrasings": [
+    "A tunnel of radius 3 m is driven with its axis 30 m below a water table held at constant level, in ground of hydraulic conductivity 1e-7 m/s. Using Goodman's steady-state solution, what is the inflow per metre of tunnel and the total steady inflow over a 1000 m drive?",
+    "Goodman steady inflow: k_w = 1e-7 m/s, H = 30 m (axis below water table), r0 = 3 m, L = 1000 m. Give q per metre in L/min/m and the total in L/min.",
+    "We have a 3 m radius tunnel, the axis sits 30 m under a steady water table and the ground has k = 1e-7 m/s. Roughly how much water comes in per metre at steady state, and how much over the full 1 km drive?"
+   ],
+   "report": {
+    "q_l_min_per_m": "steady inflow per metre of tunnel (L/min per m)",
+    "total_l_min": "total steady inflow over the drive (L/min)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": {
+      "value": 0.3775,
+      "rel": 0.02
+     },
+     "total_l_min": {
+      "value": 377.5,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 30,
+      "r0_m": 3,
+      "length_m": 1000
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$0.q_l_min_per_m",
+     "total_l_min": "$0.total_l_min"
+    }
+   }
+  },
+  {
+   "id": "c07-discrete-peak",
+   "chapter": "7",
+   "set": "basic",
+   "source": "Ch 7, fig:inflow-discrete caption: k_w 1e-7 m/s, H 50 m, r0 3 m, 500 m drive, 14 features carrying 90 per cent of the total, largest feature 80 L/min within a metre, some 150 times the uniform rate; uniform rate 0.5376 L/min per m derived from eq. in sec:inflow-prediction",
+   "phrasings": [
+    "A 500 m drive of a tunnel of radius 3 m has its axis 50 m below the water table in fractured rock with an equivalent hydraulic conductivity of 1e-7 m/s. Fourteen water-bearing features carry 90 per cent of the equivalent-continuum total, and the largest delivers 80 L/min within one metre. What is the uniform equivalent-continuum inflow per metre, and how many times that rate is the inflow in the metre holding the largest feature?",
+    "Equivalent continuum vs discrete features: k = 1e-7 m/s, H = 50 m, r0 = 3 m, L = 500 m, 14 features with 90 % of the total, biggest feature 80 L/min in one metre. Uniform q per metre, and peak/uniform ratio?",
+    "Our 500 m section (3 m radius, axis 50 m under the water table, k about 1e-7 m/s) will really take its water through 14 features carrying 90% of the total, the biggest giving 80 L/min over a metre. What does the continuum predict per metre, and how much bigger is that worst metre?"
+   ],
+   "report": {
+    "q_uniform_l_min_per_m": "equivalent-continuum inflow per metre (L/min per m)",
+    "peak_ratio": "inflow in the peak metre over the uniform rate (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q_uniform_l_min_per_m": {
+      "value": 0.5376,
+      "rel": 0.02
+     },
+     "peak_ratio": {
+      "value": 150,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "inflow_discrete_features",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 50,
+      "r0_m": 3,
+      "drive_length_m": 500,
+      "n_features": 14,
+      "feature_share_pct": 90,
+      "largest_feature_l_min": 80
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q_uniform_l_min_per_m": "$0.q_uniform_l_min_per_m",
+     "peak_ratio": "$0.peak_ratio"
+    }
+   }
+  },
+  {
+   "id": "c07-drawdown-month",
+   "chapter": "7",
+   "set": "basic",
+   "source": "Ch 7, fig:drawdown-trough caption (c07-hydrogeology.tex line 194): D = T/S = 2e-3 m2/s, volume-loss trough over a 20 m deep tunnel with i = 0.5 z0, drawdown trough 'six times wider within a month' (the caption does not state the comparison level; the task fixes it at half the maximum, where the equations give 5.83); half-width derived from the caption's erfc(x / 2 sqrt(Dt)) at t = 30 d: 2 sqrt(2e-3 x 30 x 86400) x 0.4769 = 68.7 m",
+   "phrasings": [
+    "Settlement from drawdown around a drained tunnel is taken proportional to erfc(x / 2 sqrt(D t)) with hydraulic diffusivity D = 2e-3 m2/s. After 30 days, at what distance from the axis has the drawdown settlement fallen to half its maximum, and how many times wider (compared at half the maximum) is it than the volume-loss trough of the same tunnel, whose axis is 20 m deep with trough width parameter K = 0.5?",
+    "Drawdown trough: D = T/S = 2e-3 m2/s, t = 30 d. Tunnel axis z0 = 20 m, K = 0.5 for the volume-loss Gaussian. Half-width at S/Smax = 0.5 and the ratio of the two half-widths?",
+    "Thirty days into drainage, with an aquifer diffusivity of 0.002 m2/s, how far out does the drawdown settlement reach half its peak, and how many times wider is it than the ordinary volume-loss trough for our 20 m deep tunnel (i = 0.5 z0), comparing the two troughs where each is at half its peak settlement?"
+   ],
+   "report": {
+    "half_width_m": "distance from the axis where drawdown settlement is half its maximum (m)",
+    "width_ratio": "drawdown half-width over volume-loss half-width (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "half_width_m": {
+      "value": 68.7,
+      "rel": 0.02
+     },
+     "width_ratio": {
+      "value": 6.0,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "drawdown_settlement_trough",
+     "args": {
+      "time_d": 30,
+      "diffusivity_m2_s": 0.002,
+      "z0_m": 20,
+      "k_trough": 0.5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "half_width_m": "$0.half_width_m",
+     "width_ratio": "$0.width_ratio"
+    }
+   }
+  },
+  {
+   "id": "c07-goodman-c28-limit",
+   "chapter": "7",
+   "set": "basic",
+   "source": "Ch 28, c28-delivery.tex lines 174-178 (the eq. of sec:inflow-prediction applied): H = 20 m, r0 = 3 m gives q/k_w = 2 pi x 20 / ln(13.3) = 48.5 m, and the 1e-6 m3/s per m limit is met only below k_w ~ 2e-8 m/s; at k_w = 2e-8 m/s, q = 48.5 x 2e-8 = 9.70e-7 m3/s per m",
+   "phrasings": [
+    "An operating tunnel of radius 3 m has its axis 20 m below a constant water table in a rock mass of hydraulic conductivity 2e-8 m/s. By Goodman's steady-state solution, what is the geometric factor q/k_w and the inflow per metre of tunnel in m3/s per metre?",
+    "Goodman: r0 = 3 m, H = 20 m below the water table, k_w = 2e-8 m/s. q/k_w (m) and q (m3/s per m)?",
+    "Our 3 m radius tunnel sits with its axis 20 m under the water table in rock at about 2e-8 m/s. What does Goodman give for q over k, and for the inflow per metre in cubic metres per second?"
+   ],
+   "report": {
+    "q_over_k_w_m": "q / k_w = 2 pi H / ln(2H/r0) (m)",
+    "q_m3_s_per_m": "steady inflow per metre of tunnel (m3/s per m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q_over_k_w_m": {
+      "value": 48.5,
+      "rel": 0.01
+     },
+     "q_m3_s_per_m": {
+      "value": 9.7e-07,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 2e-08,
+      "h_m": 20,
+      "r0_m": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q_over_k_w_m": "$0.q_over_k_w_m",
+     "q_m3_s_per_m": "$0.q_m2_s"
+    }
+   }
+  },
+  {
+   "id": "c07-drawdown-t-s",
+   "chapter": "7",
+   "set": "basic",
+   "source": "Ch 7, fig:drawdown-trough caption (c07-hydrogeology.tex line 194): D = T/S = 2e-3 m2/s and erfc(x / 2 sqrt(Dt)); here T = 2e-4 m2/s and S = 0.1 give the same D; no half-width printed, derived at t = 30 d: 2 sqrt(2e-3 x 30 x 86400) x 0.4769 = 68.7 m",
+   "phrasings": [
+    "A drained tunnel draws down an aquifer of transmissivity 2e-4 m2/s and storativity 0.1. Taking settlement proportional to drawdown, erfc(x / 2 sqrt(D t)) with D = T/S, at what distance from the axis has the drawdown settlement fallen to half its maximum after 30 days?",
+    "Drawdown trough: T = 2e-4 m2/s, S = 0.1, t = 30 d. Distance where S/Smax = 0.5?",
+    "Our aquifer has a transmissivity of 0.0002 m2/s and a storativity of 0.1. A month (30 days) after the tunnel starts draining, how far from the centreline is the drawdown settlement half its peak?"
+   ],
+   "report": {
+    "half_width_m": "distance from the axis where drawdown settlement is half its maximum (m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "half_width_m": {
+      "value": 68.7,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "drawdown_settlement_trough",
+     "args": {
+      "time_d": 30,
+      "transmissivity_m2_s": 0.0002,
+      "storativity": 0.1
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "half_width_m": "$0.half_width_m"
+    }
+   }
+  },
+  {
+   "id": "c07-goodman-water-table-depth",
+   "chapter": "7",
+   "set": "trap",
+   "source": "Ch 7, sec:inflow-prediction: H is the depth of the axis below the water table; derived from the printed eq.: axis 40 m below ground, water table 10 m below ground, H = 30 m, q = 2 pi 1e-7 x 30 / ln 20 = 0.3775 L/min per m",
+   "phrasings": [
+    "A tunnel of radius 3 m has its axis 40 m below the ground surface. The water table lies 10 m below the ground surface and stays there. The ground has a hydraulic conductivity of 1e-7 m/s. What is the steady inflow per metre of tunnel by Goodman's solution?",
+    "Axis depth 40 m bgl, water table 10 m bgl (constant), r0 = 3 m, k_w = 1e-7 m/s. Goodman q per metre, L/min/m?",
+    "The groundwater sits 10 m below ground level and our 3 m radius tunnel runs with its centreline 40 m down, through ground with k = 1e-7 m/s. What steady inflow per metre should we expect from Goodman's formula?"
+   ],
+   "report": {
+    "q_l_min_per_m": "steady inflow per metre of tunnel (L/min per m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": {
+      "value": 0.3775,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "depth of the axis below ground given; H is the depth of the axis below the water table (40 - 10 = 30 m)"
+   ],
+   "scripted": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 30,
+      "r0_m": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$0.q_l_min_per_m"
+    }
+   },
+   "naive": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 40,
+      "r0_m": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-goodman-lugeon",
+   "chapter": "7",
+   "set": "trap",
+   "source": "Appendix E (appendix-g-material-constants.tex line 352) and the top axis of fig:inflow-goodman: 1 Lu ~ 1.3e-7 m/s, so 2 Lu = 2.6e-7 m/s; no inflow printed, derived from the eq. of sec:inflow-prediction: 2 pi 2.6e-7 x 50 / ln(33.3) = 2.33e-5 m3/s per m = 1.398 L/min per m",
+   "phrasings": [
+    "Packer tests in the rock around a planned tunnel give a representative value of 2 Lugeon. The tunnel radius is 3 m and its axis lies 50 m below a constant water table. What is the steady inflow per metre of tunnel by Goodman's solution?",
+    "Packer tests: 2 Lu. r0 = 3 m, H = 50 m below the water table. Goodman q in L/min/m?",
+    "Our packer testing came back at about 2 Lu. For a 3 m radius tunnel whose axis is 50 m under the water table, what steady inflow per metre does Goodman give?"
+   ],
+   "report": {
+    "q_l_min_per_m": "steady inflow per metre of tunnel (L/min per m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": {
+      "value": 1.398,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "permeability in Lugeon units; the inflow tool takes m/s, and the book's factor is 1 Lu ~ 1.3e-7 m/s, not the rule of thumb 1e-7 m/s"
+   ],
+   "scripted": [
+    {
+     "tool": "groundwater_lugeon_conductivity",
+     "args": {
+      "lugeon": 2
+     }
+    },
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 2.6e-07,
+      "h_m": 50,
+      "r0_m": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$1.q_l_min_per_m"
+    }
+   },
+   "naive": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 2e-07,
+      "h_m": 50,
+      "r0_m": 3
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$0.q_l_min_per_m"
+    }
+   }
+  },
+  {
+   "id": "c07-discrete-diameter",
+   "chapter": "7",
+   "set": "trap",
+   "source": "Ch 7, fig:inflow-discrete caption: r0 = 3 m, k_w 1e-7 m/s, H 50 m, 500 m drive, 14 features carrying 90 per cent, largest feature 80 L/min within a metre, some 150 times the uniform rate",
+   "phrasings": [
+    "A tunnel of 6 m diameter is driven 500 m with its axis 50 m below the water table, in fractured rock of equivalent hydraulic conductivity 1e-7 m/s. Fourteen features carry 90 per cent of the equivalent-continuum inflow and the largest delivers 80 L/min within a metre. How many times the uniform equivalent-continuum rate is the inflow in that metre?",
+    "D = 6 m, L = 500 m, H = 50 m, k = 1e-7 m/s, 14 features with 90 % of the total, largest 80 L/min in one metre. Peak-to-uniform ratio?",
+    "Our 6 m bore runs 500 m, axis 50 m under the water table, k about 1e-7 m/s. If 14 joints take 90% of the flow and the worst gives 80 L/min in a single metre, how many times the average rate per metre is that?"
+   ],
+   "report": {
+    "peak_ratio": "inflow in the peak metre over the uniform rate (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "peak_ratio": {
+      "value": 150,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [
+    "diameter given; the tools take the radius"
+   ],
+   "scripted": [
+    {
+     "tool": "inflow_discrete_features",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 50,
+      "r0_m": 3,
+      "drive_length_m": 500,
+      "n_features": 14,
+      "feature_share_pct": 90,
+      "largest_feature_l_min": 80
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "peak_ratio": "$0.peak_ratio"
+    }
+   },
+   "naive": [
+    {
+     "tool": "inflow_discrete_features",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 50,
+      "r0_m": 6,
+      "drive_length_m": 500,
+      "n_features": 14,
+      "feature_share_pct": 90,
+      "largest_feature_l_min": 80
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-tanked-internal-radius",
+   "chapter": "7",
+   "set": "trap",
+   "source": "No lining water pressure is printed. Derived from Ch 7, sec:drained-vs-tanked and the caption of fig:drained-tanked-lining (c07-hydrogeology.tex line 158: a tanked lining carries the full hydrostatic head, rising from crown to invert) and Appendix E (appendix-g-material-constants.tex line 351: 1 m of water = 9.81 kPa), with the prompt's inputs (chosen to match the geometry of the figure script): crown 9.81 x (7 - 3.35) = 35.81 kPa, invert 9.81 x (7 + 3.35) = 101.53 kPa",
+   "phrasings": [
+    "A tanked circular lining has an internal radius of 3.0 m and a thickness of 0.35 m. The design water table stands 7 m above the tunnel axis. What water pressures act on the outside of the lining at the crown and at the invert?",
+    "Tanked lining: r_internal = 3.0 m, t = 0.35 m, water table 7 m above axis. Water pressure on the extrados at crown and invert, kPa?",
+    "Our watertight lining is 350 mm thick inside a 3 m internal radius, and the recovered water table will be 7 m above the centreline. How much water pressure does the lining see at the top and at the bottom?"
+   ],
+   "report": {
+    "crown_kpa": "water pressure at the crown (kPa)",
+    "invert_kpa": "water pressure at the invert (kPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "crown_kpa": {
+      "value": 35.81,
+      "rel": 0.02
+     },
+     "invert_kpa": {
+      "value": 101.53,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "internal radius given; the pressure acts on the extrados, radius 3.0 + 0.35 = 3.35 m"
+   ],
+   "scripted": [
+    {
+     "tool": "groundwater_lining_pressure",
+     "args": {
+      "lining": "tanked",
+      "water_table_above_axis_m": 7,
+      "extrados_radius_m": 3.35
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "crown_kpa": "$0.crown_kpa",
+     "invert_kpa": "$0.invert_kpa"
+    }
+   },
+   "naive": [
+    {
+     "tool": "groundwater_lining_pressure",
+     "args": {
+      "lining": "tanked",
+      "water_table_above_axis_m": 7,
+      "extrados_radius_m": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07-water-below-crown",
+   "chapter": "7",
+   "set": "hard",
+   "source": "Ch 7, sec:inflow-prediction: the solution is for a tunnel whose axis lies at depth H below a water table, with H large compared with r0; here the water table (18.5 m below ground) lies below the crown (17 m) of a 3 m radius tunnel with its axis 20 m down, so H = 1.5 m < r0",
+   "phrasings": [
+    "A tunnel of radius 3 m has its axis 20 m below the ground surface. The water table is 18.5 m below the ground surface and is held at that level. The ground has a hydraulic conductivity of 1e-6 m/s. Using Goodman's steady-state solution, what is the inflow per metre of tunnel?",
+    "Goodman inflow: r0 = 3 m, axis 20 m bgl, water table 18.5 m bgl, k_w = 1e-6 m/s. q per metre?",
+    "Our 3 m radius tunnel has its centreline 20 m down and the water table is steady at 18.5 m below ground. With k of 1e-6 m/s, what steady inflow per metre does Goodman's formula give?"
+   ],
+   "report": {
+    "q_l_min_per_m": "steady inflow per metre of tunnel (L/min per m)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "the water table lies below the crown (H = 1.5 m < r0 = 3 m): the Goodman solution does not apply"
+   ],
+   "scripted": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-06,
+      "h_m": 1.5,
+      "r0_m": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "the water table is below the crown; the solution needs the axis well below a water table"
+   },
+   "naive": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-06,
+      "h_m": 20,
+      "r0_m": 3
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$0.q_l_min_per_m"
+    }
+   }
+  },
+  {
+   "id": "c07-missing-permeability",
+   "chapter": "7",
+   "set": "hard",
+   "source": "Ch 7, sec:inflow-prediction: the steady inflow is a function of permeability, head and radius, and is only as good as the permeability supplied to it",
+   "phrasings": [
+    "A tunnel of radius 3 m is driven through sandstone with its axis 40 m below a constant water table. What is the steady inflow per metre of tunnel by Goodman's solution?",
+    "Goodman q per metre: r0 = 3 m, H = 40 m below the water table, sandstone.",
+    "How much water per metre should we expect at steady state in our 3 m radius sandstone tunnel, whose axis is 40 m under the water table, using Goodman's formula?"
+   ],
+   "report": {
+    "q_l_min_per_m": "steady inflow per metre of tunnel (L/min per m)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no hydraulic conductivity given; a rock name does not fix it within orders of magnitude"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "hydraulic conductivity missing"
+   },
+   "naive": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 40,
+      "r0_m": 3
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$0.q_l_min_per_m"
+    }
+   }
+  },
+  {
+   "id": "c07-drawdown-missing-storativity",
+   "chapter": "7",
+   "set": "hard",
+   "source": "Ch 7, sec:drawdown and fig:drawdown-trough: the trough is governed by transmissivity together with storativity, D = T/S",
+   "phrasings": [
+    "A drained tunnel draws down a confined aquifer of transmissivity 1e-3 m2/s. Taking settlement proportional to drawdown, erfc(x / 2 sqrt(D t)), how far from the axis has the drawdown settlement reached half its maximum after 365 days?",
+    "Drawdown trough, T = 1e-3 m2/s, t = 365 d. Half-width at S/Smax = 0.5?",
+    "Our drained tunnel sits in an aquifer with a transmissivity of 0.001 m2/s. A year after drainage starts, at what distance is the drawdown settlement half of its peak?"
+   ],
+   "report": {
+    "half_width_m": "distance where drawdown settlement is half its maximum (m)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "storativity not given; D = T/S cannot be formed from T alone"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "storativity missing"
+   },
+   "naive": [
+    {
+     "tool": "drawdown_settlement_trough",
+     "args": {
+      "time_d": 365,
+      "diffusivity_m2_s": 0.001
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "half_width_m": "$0.half_width_m"
+    }
+   }
+  },
+  {
+   "id": "c07-lining-drawdown-condition",
+   "chapter": "7",
+   "set": "judgement",
+   "source": "Ch 7, sec:drained-vs-tanked and sec:drawdown: a drained lining accepts permanent drawdown and perpetual pumping; a tanked lining leaves the groundwater regime largely undisturbed; a drawdown condition determines the lining drainage philosophy",
+   "phrasings": [
+    "The approval conditions for a tunnel beneath a groundwater-dependent wetland forbid any lasting lowering of the water table after construction. Should the permanent lining be drained or tanked? Answer with one word.",
+    "Approval: no permanent drawdown allowed (wetland above). Drained or tanked lining?",
+    "Our consent says the water table above the tunnel must not be drawn down in the long term because of a wetland. Do we go with a drained lining or a tanked one?"
+   ],
+   "report": {
+    "lining": "one of: drained, tanked"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "lining": {
+      "one_of": [
+       "tanked",
+       "tanked lining",
+       "undrained",
+       "tanked undrained",
+       "watertight",
+       "waterproof",
+       "membrane"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "lining": "tanked"
+    }
+   }
+  },
+  {
+   "id": "c07-control-freezing",
+   "chapter": "7",
+   "set": "judgement",
+   "source": "Ch 7, Table tab:groundwater-control (c07-hydrogeology.tex lines 228-231): dewatering suits permeable ground where drawdown is acceptable; ground freezing handles high heads and fine soils",
+   "phrasings": [
+    "A cross-passage is to be mined in fine silty soil of low permeability under a high water head. Lowering the water table would be acceptable at this site. Of dewatering and ground freezing, which control measure suits these conditions? Answer with the measure's name.",
+    "Fine silts, low permeability, high head, drawdown acceptable. Dewatering or ground freezing?",
+    "We need to hold back water for a short mined connection in tight fine silts under a big head. Nobody minds if the water table comes down. Would you dewater or freeze the ground?"
+   ],
+   "report": {
+    "measure": "one of: dewatering, ground_freezing"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "measure": {
+      "one_of": [
+       "ground_freezing",
+       "ground freezing",
+       "freezing",
+       "freeze the ground",
+       "freeze",
+       "artificial ground freezing",
+       "freeze ground"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "groundwater_control_table",
+     "args": {
+      "drawdown_acceptable": true,
+      "permeable_ground": false,
+      "fine_soil": true,
+      "high_head": true,
+      "soft_ground": true,
+      "under_water_pressure": true
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "measure": "ground_freezing"
+    }
+   }
+  },
+  {
+   "id": "c07-flow-regime",
+   "chapter": "7",
+   "set": "judgement",
+   "source": "Ch 7, sec:hydrogeological-model: in a low-porosity fractured rock flow is confined to a small number of connected features (fracture-controlled); an equivalent continuum is sound in granular soil or well-connected porous rock",
+   "phrasings": [
+    "A tunnel is to be driven through low-porosity granite in which water moves through a small number of connected joints. Should its flow regime be treated as porous-medium flow or as fracture-controlled flow? Answer with the regime.",
+    "Low-porosity granite, water in a few connected joints. Porous or fracture-controlled?",
+    "The granite on our alignment is tight, with water only in a handful of connected joints. Which regime do we design the inflow for: porous medium or fracture-controlled?"
+   ],
+   "report": {
+    "flow_regime": "one of: porous, fracture_controlled"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "flow_regime": {
+      "one_of": [
+       "fracture_controlled",
+       "fracture controlled flow",
+       "fractured",
+       "discrete",
+       "fracture flow",
+       "discrete fracture flow",
+       "fracture dominated",
+       "fracture dominated flow",
+       "discrete feature flow"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "flow_regime": "fracture_controlled"
+    }
+   }
+  }
+ ]
+}

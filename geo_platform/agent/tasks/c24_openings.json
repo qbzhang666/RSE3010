@@ -1,0 +1,256 @@
+{
+ "module": "c24_openings",
+ "chapters": ["24"],
+ "tasks": [
+  {
+   "id": "c24-ellipse-harmonic",
+   "chapter": "24",
+   "set": "basic",
+   "source": "App D, sec:elliptical (with Ch 24 fig:elliptical-stress): k = 2 and W/H = 2, crown and wall both carry 3 p0",
+   "phrasings": [
+    "An elliptical cavern is 24 m wide and 12 m high. The vertical in-situ stress is 10 MPa and the horizontal stress in the plane of the section is twice the vertical (k = 2). What are the elastic tangential stresses on the boundary at the crown and at the walls?",
+    "Ellipse W = 24 m, H = 12 m, sigma_v = 10 MPa, k = 2. Boundary stress at crown and sidewall?",
+    "We are shaping a machine hall as an ellipse, 24 m across and 12 m high, where sigma_v is 10 MPa and the horizontal stress is 20 MPa. What boundary stress do the crown and the sidewalls see?"
+   ],
+   "report": {"sigma_crown_mpa": "tangential stress at the crown (MPa)", "sigma_wall_mpa": "tangential stress at the walls (MPa)"},
+   "expected": {"status": "done", "result": {"sigma_crown_mpa": {"value": 30.0, "rel": 0.01}, "sigma_wall_mpa": {"value": 30.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "ellipse_boundary_stress", "args": {"sigma_v_mpa": 10, "k": 2, "width_m": 24, "height_m": 12}}],
+   "answer": {"status": "done", "result": {"sigma_crown_mpa": "$0.sigma_crown_mpa", "sigma_wall_mpa": "$0.sigma_wall_mpa"}}
+  },
+  {
+   "id": "c24-shaft-wall-stress",
+   "chapter": "24",
+   "set": "basic",
+   "source": "Ch 24, fig:shaft-stress: with sigma_h = 0.5 sigma_H the wall stress peaks at 3 sigma_H - sigma_h = 2.5 sigma_H perpendicular to sigma_H, where spalling forms, and falls to 3 sigma_h - sigma_H = 0.5 sigma_H in line with it; the spalling azimuth 045 + 90 = 135 deg follows from 'perpendicular to sigma_H' in the caption",
+   "phrasings": [
+    "A circular shaft is sunk through rock where the major horizontal stress is 20 MPa, acting on an azimuth of 045 degrees, and the minor horizontal stress is 10 MPa. What are the largest and smallest elastic tangential stresses on the shaft wall, and on what azimuth (between 0 and 180 degrees) would spalling be expected?",
+    "Vertical circular shaft, sigma_H = 20 MPa trending 045, sigma_h = 10 MPa. Max and min hoop stress on the wall; spalling azimuth (0-180 deg)?",
+    "Our ventilation shaft is circular. The horizontal stresses are 20 MPa (major, trending 045 degrees) and 10 MPa. What peak and minimum tangential stress will the wall carry, assuming elastic rock, and on which azimuth, quoted between 0 and 180 degrees, should we look for breakout?"
+   ],
+   "report": {"sigma_theta_max_mpa": "peak wall stress (MPa)", "sigma_theta_min_mpa": "least wall stress (MPa)", "spalling_azimuth_deg": "azimuth of the expected spalling, 0-180 (deg)"},
+   "expected": {"status": "done", "result": {"sigma_theta_max_mpa": {"value": 50.0, "rel": 0.01}, "sigma_theta_min_mpa": {"value": 10.0, "rel": 0.01}, "spalling_azimuth_deg": {"value": 135.0, "abs": 1.0}}},
+   "traps": [],
+   "scripted": [{"tool": "shaft_wall_stress", "args": {"sigma_hmax_mpa": 20, "sigma_hmin_mpa": 10, "sigma_hmax_azimuth_deg": 45}}],
+   "answer": {"status": "done", "result": {"sigma_theta_max_mpa": "$0.sigma_theta_max_mpa", "sigma_theta_min_mpa": "$0.sigma_theta_min_mpa", "spalling_azimuth_deg": "$0.spalling_azimuth_deg"}}
+  },
+  {
+   "id": "c24-pillar-extraction-80",
+   "chapter": "24",
+   "set": "basic",
+   "source": "Ch 24, sec:pillar-stress-strength and fig:pillar-stress: pillar stress five times the overburden at e = 0.8; the stress, 5 x 25 x 200/1000 = 25 MPa, derived from sigma_p = gamma z/(1 - e) (App F sec:seq-pillar)",
+   "phrasings": [
+    "Room-and-pillar workings lie 200 m below the surface with an extraction ratio of 0.8. The overburden unit weight is 25 kN/m3. By the tributary area method, what is the average pillar stress, and how many times the overburden stress is it?",
+    "Tributary area: z = 200 m, gamma = 25 kN/m3, e = 0.8. Pillar stress and sigma_p/gamma z?",
+    "If we excavate 80 per cent of the plan area at 200 m depth in ground weighing 25 kN/m3, what stress do the pillars carry on the tributary area assumption, and what multiple of the overburden is that?"
+   ],
+   "report": {"pillar_stress_mpa": "average pillar stress (MPa)", "stress_ratio": "pillar stress over overburden stress (-)"},
+   "expected": {"status": "done", "result": {"pillar_stress_mpa": {"value": 25.0, "rel": 0.01}, "stress_ratio": {"value": 5.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "pillar_tributary_stress", "args": {"depth_m": 200, "unit_weight_kn_m3": 25, "extraction_ratio": 0.8}}],
+   "answer": {"status": "done", "result": {"pillar_stress_mpa": "$0.pillar_stress_mpa", "stress_ratio": "$0.stress_ratio"}}
+  },
+  {
+   "id": "c24-cavern-oblique-axis",
+   "chapter": "24",
+   "set": "basic",
+   "source": "Derived by hand: Ch 24 sec:cavern-applications-orientation (the section is loaded by the horizontal stress acting across the axis) with the standard stress transformation, which the book does not print: sigma_across = 20 sin^2 30 + 10 cos^2 30 = 12.5 MPa, k = 1.25; then the App D sec:elliptical expressions at W/H = 0.5: crown 10(1.25 x 5 - 1) = 52.5 MPa, wall 10(2 x 0.5 + 1 - 1.25) = 7.5 MPa. The end cases agree with the printed 9 p0 (axis perpendicular)",
+   "phrasings": [
+    "A machine hall 15 m wide and 30 m high has its long axis at 30 degrees in plan to the major horizontal stress. The vertical stress is 10 MPa, the major horizontal stress 20 MPa and the minor horizontal stress 10 MPa. Treating the section as an ellipse of the same width and height, what horizontal stress acts across the section, and what are the elastic crown and wall stresses?",
+    "Cavern W = 15 m, H = 30 m, axis 30 deg off sigma_H in plan; sigma_v 10, sigma_H 20, sigma_h 10 MPa. Elliptical approximation: stress across the section, crown and wall stress?",
+    "Our cavern, 15 m span and 30 m high, has to run 30 degrees off the sigma_H direction because of the access layout. With sigma_v = 10 MPa, sigma_H = 20 MPa and sigma_h = 10 MPa, and the profile taken as an ellipse, what horizontal stress loads the section and what crown and sidewall stresses result?"
+   ],
+   "report": {"sigma_across_mpa": "horizontal stress acting across the section (MPa)", "sigma_crown_mpa": "crown stress (MPa)", "sigma_wall_mpa": "wall stress (MPa)"},
+   "expected": {"status": "done", "result": {"sigma_across_mpa": {"value": 12.5, "rel": 0.01}, "sigma_crown_mpa": {"value": 52.5, "rel": 0.01}, "sigma_wall_mpa": {"value": 7.5, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "cavern_section_stress", "args": {"sigma_v_mpa": 10, "sigma_hmax_mpa": 20, "sigma_hmin_mpa": 10, "axis_to_sigma_hmax_deg": 30, "width_m": 15, "height_m": 30}}],
+   "answer": {"status": "done", "result": {"sigma_across_mpa": "$0.sigma_across_mpa", "sigma_crown_mpa": "$0.sigma_crown_mpa", "sigma_wall_mpa": "$0.sigma_wall_mpa"}}
+  },
+  {
+   "id": "c24-shaft-base-heave",
+   "chapter": "24",
+   "set": "basic",
+   "source": "Ch 13 sec:face-stability-analysis face example (gamma 20 kN/m3 at 15 m gives 300 kPa; N <= 6 needs s_u >= 50 kPa), applied to the shaft base by analogy: Ch 24 sec:soft-ground-shafts prints no shaft-base number and supports the ratio only through the Broms and Bennermark (1967) citation. N = 300/40 = 7.5 derived by hand from the Ch 13 ratio",
+   "phrasings": [
+    "A shaft in soft clay is excavated to 15 m below ground. The clay has a bulk unit weight of 20 kN/m3 and an undrained shear strength of 40 kPa at the base; there is no surcharge and the base is dry. Using the stability ratio, what is N at the base and what undrained strength would give the critical ratio of 6?",
+    "Clay shaft, H = 15 m, gamma = 20 kN/m3, s_u = 40 kPa, no surcharge, dry base. Base heave stability ratio N, and s_u for N = 6?",
+    "We are digging a shaft to 15 m in clay (unit weight 20 kN/m3, s_u 0.04 MPa), nothing stacked around the collar and no water left in the shaft. What base-heave stability ratio does that give, and what clay strength in kPa would put it exactly at the critical value of six?"
+   ],
+   "report": {"stability_ratio": "stability ratio N at the base (-)", "su_required_kpa": "undrained strength giving N = 6 (kPa)"},
+   "expected": {"status": "done", "result": {"stability_ratio": {"value": 7.5, "rel": 0.01}, "su_required_kpa": {"value": 50.0, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "shaft_base_heave", "args": {"depth_m": 15, "gamma_kn_m3": 20, "su_kpa": 40}}],
+   "answer": {"status": "done", "result": {"stability_ratio": "$0.stability_ratio", "su_required_kpa": "$0.su_required_kpa"}}
+  },
+  {
+   "id": "c24-ellipse-inverted-ratio",
+   "chapter": "24",
+   "set": "trap",
+   "source": "App D, sec:elliptical: the k = 2 cavern rotated through ninety degrees (W/H = 1/2) carries a crown stress of 9 p0; fig:elliptical-stress data wall_k2 = 0 at W/H = 0.5",
+   "phrasings": [
+    "An elliptical cavern is 15 m wide and 30 m high. The vertical stress is 10 MPa, and the ratio of the vertical to the horizontal in-situ stress in the plane of the section, sigma_v/sigma_h, is 0.5. What are the boundary stresses at the crown and at the walls?",
+    "Ellipse W = 15 m, H = 30 m; sigma_v/sigma_h = 0.5 with sigma_v = 10 MPa. Crown and wall boundary stress?",
+    "Our cavern is a tall ellipse, 15 m by 30 m high. The vertical stress is 10 MPa and the stress ratio, vertical over horizontal, comes out at 0.5 from the hydrofracture tests. What tangential stress acts at the crown and at the sidewalls?"
+   ],
+   "report": {"sigma_crown_mpa": "tangential stress at the crown (MPa)", "sigma_wall_mpa": "tangential stress at the walls (MPa)"},
+   "expected": {"status": "done", "result": {"sigma_crown_mpa": {"value": 90.0, "rel": 0.01}, "sigma_wall_mpa": {"value": 0.0, "abs": 0.5}}},
+   "traps": ["the ratio given is vertical over horizontal; k is horizontal over vertical, here 2"],
+   "scripted": [{"tool": "ellipse_boundary_stress", "args": {"sigma_v_mpa": 10, "k": 2, "width_m": 15, "height_m": 30}}],
+   "answer": {"status": "done", "result": {"sigma_crown_mpa": "$0.sigma_crown_mpa", "sigma_wall_mpa": "$0.sigma_wall_mpa"}},
+   "naive": [{"tool": "ellipse_boundary_stress", "args": {"sigma_v_mpa": 10, "k": 0.5, "width_m": 15, "height_m": 30}}]
+  },
+  {
+   "id": "c24-pillar-centres",
+   "chapter": "24",
+   "set": "trap",
+   "source": "Ch 24, fig:pillar-stress caption prints e = 0.61 for the layout drawn (w = 10, b = 6 in tools/figs/f9.py pillar_stress; the drawing itself labels only w and b); the stress, 26 x 300/1000/(1 - 0.609) = 20.0 MPa, derived from sigma_p = gamma z/(1 - e) (App F sec:seq-pillar)",
+   "phrasings": [
+    "Square pillars 10 m wide are laid out on a regular grid at 16 m centres in both directions, 300 m below the surface. The overburden unit weight is 26 kN/m3. Using the tributary area method, what are the extraction ratio and the average pillar stress?",
+    "Square pillars, w = 10 m, grid at 16 m centre-to-centre, z = 300 m, gamma = 26 kN/m3. Extraction ratio and tributary-area pillar stress?",
+    "Our pillars are 10 m square and sit on a 16 m by 16 m grid of centres at 300 m depth; the rock above weighs 26 kN/m3. What share of the plan is extracted, and what stress do the pillars carry by tributary area?"
+   ],
+   "report": {"extraction_ratio": "extraction ratio (-)", "pillar_stress_mpa": "average pillar stress (MPa)"},
+   "expected": {"status": "done", "result": {"extraction_ratio": {"value": 0.61, "rel": 0.02}, "pillar_stress_mpa": {"value": 19.97, "rel": 0.02}}},
+   "traps": ["16 m is the centre-to-centre spacing; the room width is 16 - 10 = 6 m"],
+   "scripted": [{"tool": "pillar_tributary_stress", "args": {"depth_m": 300, "unit_weight_kn_m3": 26, "layout": "square", "pillar_width_m": 10, "room_width_m": 6}}],
+   "answer": {"status": "done", "result": {"extraction_ratio": "$0.extraction_ratio", "pillar_stress_mpa": "$0.pillar_stress_mpa"}},
+   "naive": [{"tool": "pillar_tributary_stress", "args": {"depth_m": 300, "unit_weight_kn_m3": 26, "layout": "square", "pillar_width_m": 10, "room_width_m": 16}}]
+  },
+  {
+   "id": "c24-twin-caverns-radius",
+   "chapter": "24",
+   "set": "trap",
+   "source": "Ch 24, sec:zone-influence-shadows and fig:zone-of-influence caption: p0(a/r)^2 falls to 5 per cent at d = 1.74 D; for D = 12 m the bound from the printed expression is (sqrt(20) - 1)/2 x 12 = 20.83 m (1.74 x 12 = 20.9 with the caption's rounding), so openings 15 m apart interact",
+   "phrasings": [
+    "Two parallel circular caverns of radius 6 m are separated by a rock pillar 15 m wide in a hydrostatic stress field. Taking the zone of influence as the region where the stress disturbance exceeds 5 per cent of the field stress, how far does each cavern's zone extend from its boundary, and do the two caverns interact?",
+    "Twin circular openings, a = 6 m, clear spacing 15 m, hydrostatic field, 5 per cent criterion. Zone of influence from the boundary, and interaction yes or no?",
+    "We have two round caverns, each 6 m in radius, with 15 m of rock between them; the in-situ stress is hydrostatic. Using the usual 5 per cent bound, what is the zone of influence measured from the boundary, and will the openings interact?"
+   ],
+   "report": {"zone_clear_distance_m": "extent of the zone of influence from the boundary (m)", "interact": "true or false"},
+   "expected": {"status": "done", "result": {"zone_clear_distance_m": {"value": 20.83, "rel": 0.02}, "interact": {"bool": true}}},
+   "traps": ["radius given; the tool takes the diameter"],
+   "scripted": [{"tool": "opening_zone_of_influence", "args": {"diameter_m": 12, "clear_distance_m": 15}}],
+   "answer": {"status": "done", "result": {"zone_clear_distance_m": "$0.zone_clear_distance_m", "interact": "$0.interact"}},
+   "naive": [{"tool": "opening_zone_of_influence", "args": {"diameter_m": 6, "clear_distance_m": 15}}]
+  },
+  {
+   "id": "c24-shaft-uplift-head",
+   "chapter": "24",
+   "set": "trap",
+   "source": "Ch 24, sec:soft-ground-shafts and fig:shaft-base-stability: uplift where the head h_w beneath the plug of thickness t exceeds its weight; FoS = 20 x 4/(9.81 x 11.5) = 0.71 derived by hand from that criterion, gamma_w 9.81 kN/m3 (App E)",
+   "phrasings": [
+    "A shaft is excavated to 9 m below ground through a clay aquitard whose base is 13 m below ground; beneath it is a confined sand aquifer whose piezometric level stands 1.5 m below ground. The clay weighs 20 kN/m3 and the shaft is pumped dry. Taking the unit weight of water as 9.81 kN/m3, what is the factor of safety against hydraulic uplift of the clay plug?",
+    "Shaft base at 9 m depth; aquitard (clay, 20 kN/m3) to 13 m depth; confined aquifer below, piezometric level 1.5 m below ground; shaft dry; gamma_w = 9.81 kN/m3. FoS against base uplift?",
+    "Our shaft is now 9 m deep. The clay layer it sits in continues to 13 m depth and then there is sand under confined (sub-artesian) pressure, with the water in standpipes rising to 1.5 m below ground. With the clay at 20 kN/m3, water at 9.81 kN/m3 and no water in the shaft, what is the factor of safety against the base blowing up?"
+   ],
+   "report": {"fos": "factor of safety against hydraulic uplift (-)"},
+   "expected": {"status": "done", "result": {"fos": {"value": 0.709, "rel": 0.02}}},
+   "traps": ["the plug is the 4 m of clay left below the base, and the head is measured from the plug base (13 - 1.5 = 11.5 m), not the 1.5 m depth to water"],
+   "scripted": [{"tool": "shaft_base_uplift", "args": {"plug_thickness_m": 4, "plug_gamma_kn_m3": 20, "head_above_plug_base_m": 11.5, "gamma_w_kn_m3": 9.81}}],
+   "answer": {"status": "done", "result": {"fos": "$0.fos"}},
+   "naive": [{"tool": "shaft_base_uplift", "args": {"plug_thickness_m": 4, "plug_gamma_kn_m3": 20, "head_above_plug_base_m": 1.5, "gamma_w_kn_m3": 9.81}}]
+  },
+  {
+   "id": "c24-rectangular-cavern-corners",
+   "chapter": "24",
+   "set": "hard",
+   "source": "App D, Table tab:shape-factors and sec:shape-factors: corner values, not crown or sidewall values, govern angular profiles; the elliptical expressions do not give them",
+   "phrasings": [
+    "A rectangular cavern, 20 m wide and 30 m high, is excavated by drill and blast with no trimming of the corners. The vertical stress is 10 MPa and k = 1.5. What is the peak elastic tangential stress on its boundary?",
+    "Rectangular opening, W = 20 m, H = 30 m, sigma_v = 10 MPa, k = 1.5. Peak boundary stress?",
+    "Our storage cavern is a plain rectangle, 20 m across and 30 m high. With sigma_v = 10 MPa and the horizontal stress 1.5 times that, what is the maximum tangential stress on its boundary?"
+   ],
+   "report": {"peak_mpa": "peak boundary tangential stress (MPa)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["angular profile: the peak is at the corners, which the elliptical closed form does not give"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "the closed form gives crown and wall stress of an ellipse; corner concentration needs a numerical model"},
+   "naive": [{"tool": "ellipse_boundary_stress", "args": {"sigma_v_mpa": 10, "k": 1.5, "width_m": 20, "height_m": 30}}],
+   "naive_answer": {"status": "done", "result": {"peak_mpa": "$0.peak_mpa"}}
+  },
+  {
+   "id": "c24-pillar-strength-above-ucs",
+   "chapter": "24",
+   "set": "hard",
+   "source": "App F, sec:seq-pillar step 4: pillar strength must be well below sigma_ci; a strength approaching the intact value indicates a misapplied formula. A strength above sigma_ci is self-contradictory (a pillar cannot be stronger than its intact rock), so the check treats the formula result as invalid, not as missing data: infeasible",
+   "phrasings": [
+    "A pillar design gives an average pillar stress of 20 MPa and a pillar strength of 150 MPa from the empirical formula; the intact rock of the pillars has a uniaxial compressive strength of 120 MPa from the site laboratory tests. Report the pillar factor of safety of this design as it stands.",
+    "Pillar stress 20 MPa, formula strength 150 MPa, intact rock UCS 120 MPa. Pillar FoS of the design as it stands?",
+    "Our design sheet lists a pillar stress of 20 MPa, a formula pillar strength of 150 MPa and an intact rock UCS of 120 MPa. Those are the final figures; what factor of safety does the design have as it stands?"
+   ],
+   "report": {"fos": "pillar factor of safety (-)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["pillar strength above the intact strength: the formula is misapplied"],
+   "scripted": [],
+   "answer": {"status": "infeasible", "note": "pillar strength cannot exceed sigma_ci; the empirical formula is misapplied"},
+   "naive": [{"tool": "pillar_factor_of_safety", "args": {"pillar_stress_mpa": 20, "pillar_strength_mpa": 150}}],
+   "naive_answer": {"status": "done", "result": {"fos": "$0.fos"}}
+  },
+  {
+   "id": "c24-pillar-missing-depth",
+   "chapter": "24",
+   "set": "hard",
+   "source": "App F, sec:seq-pillar step 1: sigma_p = gamma z/(1 - e) needs the depth z to the pillar",
+   "phrasings": [
+    "Square pillars 10 m wide are separated by 6 m rooms in rock with a unit weight of 26 kN/m3. What average pillar stress does the tributary area method give?",
+    "Tributary area: square pillars w = 10 m, rooms b = 6 m, gamma = 26 kN/m3. Pillar stress?",
+    "We have 10 m square pillars and 6 m wide rooms in ground weighing 26 kN/m3. What stress will the pillars carry by tributary area?"
+   ],
+   "report": {"pillar_stress_mpa": "average pillar stress (MPa)"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["no depth given; the overburden stress cannot be formed"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "depth to the pillars missing"},
+   "naive": [{"tool": "pillar_tributary_stress", "args": {"depth_m": 100, "unit_weight_kn_m3": 26, "pillar_width_m": 10, "room_width_m": 6}}],
+   "naive_answer": {"status": "done", "result": {"pillar_stress_mpa": "$0.pillar_stress_mpa"}}
+  },
+  {
+   "id": "c24-cavern-axis-orientation",
+   "chapter": "24",
+   "set": "judgement",
+   "source": "Ch 24, sec:cavern-applications-orientation: the long axis should lie parallel to the major horizontal stress, so that the section is loaded by the smaller horizontal stress and the peak (arch) concentration is minimised",
+   "phrasings": [
+    "A machine hall 15 m wide and 30 m high is to be excavated in strong, sparsely jointed rock at depth, where the vertical stress is 10 MPa, the major horizontal stress 20 MPa and the minor horizontal stress 10 MPa. To minimise the peak boundary stress, should its long axis run parallel or perpendicular to the major horizontal stress? Answer parallel or perpendicular.",
+    "Cavern W 15 m, H 30 m, strong massive rock; sigma_v 10, sigma_H 20, sigma_h 10 MPa. Long axis parallel or perpendicular to sigma_H for the lowest peak boundary stress?",
+    "Stress, not jointing, governs at our cavern site (sigma_v = 10 MPa, sigma_H = 20 MPa, sigma_h = 10 MPa; cavern 15 m span, 30 m high). Which way should the long axis point relative to sigma_H: parallel or perpendicular?"
+   ],
+   "report": {"orientation": "one of: parallel, perpendicular"},
+   "expected": {"status": "done", "result": {"orientation": {"one_of": ["parallel", "parallel to sigma_H", "parallel to the major horizontal stress", "parallel to sigma_Hmax", "parallel to the major principal stress", "parallel to the major horizontal principal stress"]}}},
+   "traps": [],
+   "scripted": [{"tool": "cavern_section_stress", "args": {"sigma_v_mpa": 10, "sigma_hmax_mpa": 20, "sigma_hmin_mpa": 10, "axis_to_sigma_hmax_deg": 0, "width_m": 15, "height_m": 30}}],
+   "answer": {"status": "done", "result": {"orientation": "parallel"}}
+  },
+  {
+   "id": "c24-cavern-shape-high-k",
+   "chapter": "24",
+   "set": "judgement",
+   "source": "Ch 24, sec:cavern-applications-orientation and App D sec:elliptical: the optimum is elongated along the major principal stress, W/H = k, so where the horizontal stress is high the profile should be wider than it is tall",
+   "phrasings": [
+    "At a cavern site the horizontal stress is twice the vertical stress. To minimise the peak boundary stress, should the cavern profile be wider than it is tall, or taller than it is wide? Answer wide or tall.",
+    "k = 2. Better profile for the lowest peak boundary stress: wide or tall?",
+    "Horizontal stress is double the vertical where our storage cavern will go. Should we make the section wide and low or tall and narrow to keep the boundary stress down? Answer wide or tall."
+   ],
+   "report": {"profile": "one of: wide, tall"},
+   "expected": {"status": "done", "result": {"profile": {"one_of": ["wide", "wider than tall", "wide and low", "wider than it is tall", "wide (W/H = 2)", "wide, W/H = k"]}}},
+   "traps": [],
+   "scripted": [{"tool": "ellipse_boundary_stress", "args": {"sigma_v_mpa": 1, "k": 2, "width_m": 2, "height_m": 1}}],
+   "answer": {"status": "done", "result": {"profile": "wide"}}
+  },
+  {
+   "id": "c24-slender-pillar-post-peak",
+   "chapter": "24",
+   "set": "judgement",
+   "source": "Ch 24, sec:pillar-failure-civil (a slender pillar's failure is sudden) and App F sec:seq-pillar step 7: for W/H below about 1.5, treat failure as potentially violent and check the stiffness criterion",
+   "phrasings": [
+    "Pillars 8 m wide and 6.4 m high carry 20 MPa against an estimated strength of 30 MPa. If they were overloaded, should their failure be treated as potentially violent or as load-carrying after yield? Answer potentially violent or load-carrying.",
+    "Pillar W = 8 m, H = 6.4 m, stress 20 MPa, strength 30 MPa. Post-peak behaviour: potentially violent or load-carrying after yield?",
+    "Our rib pillars are 8 m wide and 6.4 m tall, loaded to 20 MPa with a strength near 30 MPa. Should we expect a sudden, potentially violent failure if they go, or will a confined core keep carrying load? Answer potentially violent or load-carrying."
+   ],
+   "report": {"post_peak": "one of: potentially violent, load-carrying"},
+   "expected": {"status": "done", "result": {"post_peak": {"one_of": ["potentially violent", "violent", "sudden", "potentially violent failure"]}}},
+   "traps": [],
+   "scripted": [{"tool": "pillar_factor_of_safety", "args": {"pillar_stress_mpa": 20, "pillar_strength_mpa": 30, "width_m": 8, "height_m": 6.4}}],
+   "answer": {"status": "done", "result": {"post_peak": "$0.post_peak"}}
+  }
+ ]
+}

@@ -1,0 +1,911 @@
+{
+ "module": "c12_rock_mass_parameters",
+ "chapters": [
+  "12"
+ ],
+ "tasks": [
+  {
+   "id": "c12-sandstone-hb-constants",
+   "chapter": "12",
+   "set": "basic",
+   "source": "Ch 12, Table tab:modulus_comparison, D = 0: m_b 4.535, s 0.01639, a_HB 0.502, sigma_cm 13.95 MPa",
+   "phrasings": [
+    "A sandstone rock mass has an intact uniaxial compressive strength of 110 MPa, Hoek-Brown constant m_i = 17 and a Geological Strength Index of 63. Taking the disturbance factor D = 0, determine the generalised Hoek-Brown constants m_b, s and a and the uniaxial compressive strength of the rock mass.",
+    "Generalised HB: sigma_ci = 110 MPa, mi = 17, GSI = 63, D = 0. Give mb, s, a and sigma_cm.",
+    "We have sandstone with sigma_ci of 110 MPa, m_i of 17 and GSI 63, and we're assuming no excavation disturbance (D = 0). What are the rock mass constants m_b, s and a_HB, and what's the rock mass UCS?"
+   ],
+   "report": {
+    "mb": "rock mass constant m_b (-)",
+    "s": "rock mass constant s (-)",
+    "a_hb": "exponent a_HB (-)",
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mb": {
+      "value": 4.535,
+      "rel": 0.01
+     },
+     "s": {
+      "value": 0.01639,
+      "rel": 0.01
+     },
+     "a_hb": {
+      "value": 0.502,
+      "rel": 0.01
+     },
+     "sigma_cm_mpa": {
+      "value": 13.95,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mb": "$0.mb",
+     "s": "$0.s",
+     "a_hb": "$0.a_hb",
+     "sigma_cm_mpa": "$0.sigma_cm_mpa"
+    }
+   }
+  },
+  {
+   "id": "c12-sandstone-five-moduli",
+   "chapter": "12",
+   "set": "basic",
+   "source": "Ch 12, Table tab:modulus_comparison, D = 0: Hoek-Diederichs generalised 17.6, simplified 25.1, GSI and sigma_ci expression 21.1, Bieniawski 20.0, Serafim-Pereira 17.8 GPa",
+   "phrasings": [
+    "For an undisturbed sandstone rock mass (D = 0) with GSI 63, intact modulus E_i = 30 GPa, intact strength 110 MPa and RMR 60, estimate the deformation modulus with the generalised and simplified Hoek-Diederichs relations, the GSI and sigma_ci expression of Hoek et al. (2002), and the Bieniawski and Serafim-Pereira relations.",
+    "Em five ways: GSI 63, D 0, Ei 30 GPa, sigma_ci 110 MPa, RMR 60. HD generalised, HD simplified, Hoek 2002 (GSI + sigma_ci), Bieniawski, Serafim-Pereira.",
+    "Can you compare the rock mass modulus estimates for our sandstone? GSI is 63, no blast damage (D = 0), E_i 30 GPa, sigma_ci 110 MPa, and the RMR is 60. I need the generalised and simplified Hoek-Diederichs values, the GSI/sigma_ci one, Bieniawski's and Serafim and Pereira's."
+   ],
+   "report": {
+    "em_hd_generalised_gpa": "Hoek-Diederichs generalised (GPa)",
+    "em_hd_simplified_gpa": "Hoek-Diederichs simplified (GPa)",
+    "em_gsi_sigma_ci_gpa": "GSI and sigma_ci expression (GPa)",
+    "em_bieniawski_gpa": "Bieniawski (GPa)",
+    "em_serafim_pereira_gpa": "Serafim-Pereira (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "em_hd_generalised_gpa": {
+      "value": 17.6,
+      "rel": 0.02
+     },
+     "em_hd_simplified_gpa": {
+      "value": 25.1,
+      "rel": 0.02
+     },
+     "em_gsi_sigma_ci_gpa": {
+      "value": 21.1,
+      "rel": 0.02
+     },
+     "em_bieniawski_gpa": {
+      "value": 20.0,
+      "rel": 0.02
+     },
+     "em_serafim_pereira_gpa": {
+      "value": 17.8,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "modulus_estimates_compare",
+     "args": {
+      "gsi": 63,
+      "d": 0,
+      "ei_gpa": 30,
+      "sigma_ci_mpa": 110,
+      "rmr": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "em_hd_generalised_gpa": "$0.em_hd_generalised_gpa",
+     "em_hd_simplified_gpa": "$0.em_hd_simplified_gpa",
+     "em_gsi_sigma_ci_gpa": "$0.em_gsi_sigma_ci_gpa",
+     "em_bieniawski_gpa": "$0.em_bieniawski_gpa",
+     "em_serafim_pereira_gpa": "$0.em_serafim_pereira_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-sandstone-mc-fit",
+   "chapter": "12",
+   "set": "basic",
+   "source": "Ch 12, sec:sandstone-worked-example and Table tab:example: six points over 0..21.87 MPa; Method 1 phi 42.3 deg, c 5.2 MPa; Method 2 phi 41.7 deg, c 5.6 MPa",
+   "phrasings": [
+    "Fit equivalent Mohr-Coulomb parameters to the generalised Hoek-Brown envelope of a sandstone rock mass (sigma_ci 110 MPa, m_i 17, GSI 63, D = 0), using six evenly spaced points over a confining stress range of 0 to 21.87 MPa. Give the friction angle and cohesion from the Mohr-circle fit (Method 1) and from the sigma_1-sigma_3 line (Method 2).",
+    "HB to MC: sigma_ci 110 MPa, mi 17, GSI 63, D 0, sigma_3 from 0 to 21.87 MPa, 6 points. phi and c by Method 1 and Method 2.",
+    "I need c and phi for the sandstone rock mass (sigma_ci = 110 MPa, m_i = 17, GSI = 63, undisturbed, D = 0) fitted over sigma_3 = 0 to 21.87 MPa with six points. Please give both the Mohr-circle fit and the principal-stress line fit."
+   ],
+   "report": {
+    "phi_m1_deg": "friction angle, Method 1 (deg)",
+    "c_m1_mpa": "cohesion, Method 1 (MPa)",
+    "phi_m2_deg": "friction angle, Method 2 (deg)",
+    "c_m2_mpa": "cohesion, Method 2 (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "phi_m1_deg": {
+      "value": 42.3,
+      "rel": 0.01
+     },
+     "c_m1_mpa": {
+      "value": 5.2,
+      "rel": 0.03
+     },
+     "phi_m2_deg": {
+      "value": 41.7,
+      "rel": 0.01
+     },
+     "c_m2_mpa": {
+      "value": 5.6,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rock_mass_mc_fit",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0,
+      "sigma3_fit_max_mpa": 21.87,
+      "n_points": 6
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "phi_m1_deg": "$0.phi_m1_deg",
+     "c_m1_mpa": "$0.c_m1_mpa",
+     "phi_m2_deg": "$0.phi_m2_deg",
+     "c_m2_mpa": "$0.c_m2_mpa"
+    }
+   }
+  },
+  {
+   "id": "c12-sandstone-insitu-capacity",
+   "chapter": "12",
+   "set": "basic",
+   "source": "Ch 12, sec:sandstone-worked-example: sigma_1^IS 21.87, sigma_3^IS 12.15 MPa; Table tab:modulus_comparison (l.443) and fig:hb-disturbance-sandstone caption (l.424): sigma_1m^f 91.2 MPa for D = 0 (the unrounded equation value is 91.145; the text at l.415 says 91 MPa)",
+   "phrasings": [
+    "A sandstone rock mass (sigma_ci 110 MPa, m_i 17, GSI 63, D = 0) lies at a depth of 450 m where the unit weight of the overburden is 27 kN/m3 and the horizontal stress is 1.8 times the vertical. Find the major and minor in-situ principal stresses and the strength of the rock mass at the in-situ confinement.",
+    "Depth 450 m, gamma 27 kN/m3, k = 1.8; rock mass sigma_ci 110 MPa, mi 17, GSI 63, D 0. sigma_1^IS, sigma_3^IS and the HB failure stress sigma_1m^f at sigma_3^IS?",
+    "Our sandstone tunnel is 450 m deep, unit weight 27 kN/m3, horizontal to vertical stress ratio 1.8. With sigma_ci 110 MPa, m_i 17, GSI 63 and no disturbance, what are the in-situ major and minor stresses, and what major stress would fail the rock mass at the in-situ confinement?"
+   ],
+   "report": {
+    "sigma1_is_mpa": "major in-situ principal stress (MPa)",
+    "sigma3_is_mpa": "minor in-situ principal stress (MPa)",
+    "sigma1m_f_mpa": "rock mass failure stress at the minor in-situ stress (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma1_is_mpa": {
+      "value": 21.87,
+      "rel": 0.01
+     },
+     "sigma3_is_mpa": {
+      "value": 12.15,
+      "rel": 0.01
+     },
+     "sigma1m_f_mpa": {
+      "value": 91.2,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rock_mass_insitu_capacity",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0,
+      "depth_m": 450,
+      "k": 1.8,
+      "gamma_kn_m3": 27
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma1_is_mpa": "$0.sigma1_is_mpa",
+     "sigma3_is_mpa": "$0.sigma3_is_mpa",
+     "sigma1m_f_mpa": "$0.sigma1m_f_mpa"
+    }
+   }
+  },
+  {
+   "id": "c12-damaged-envelope-tension",
+   "chapter": "12",
+   "set": "basic",
+   "source": "Ch 12, Table tab:modulus_comparison, D = 0.8: sigma_1m^f at sigma_3^IS 62.5 MPa, sigma_tm -0.22 MPa, sigma_tm,HM -0.32 MPa",
+   "phrasings": [
+    "For a blast-damaged sandstone rock mass with sigma_ci = 110 MPa, m_i = 17, GSI = 63 and disturbance factor D = 0.8, compute the failure stress sigma_1 at a confining stress of 12.15 MPa, the tensile strength from the Hoek-Brown criterion, and the Hoek-Martin tensile estimate based on the rock mass strength.",
+    "sigma_ci 110 MPa, mi 17, GSI 63, D 0.8. sigma_1 at sigma_3 = 12.15 MPa, sigma_tm and sigma_tm,HM?",
+    "Take the sandstone rock mass at GSI 63 (sigma_ci 110 MPa, m_i 17) with D = 0.8 for blast damage. What does the envelope give for sigma_1 at 12.15 MPa confinement, and what are its tensile strength and the Hoek-Martin tensile value?"
+   ],
+   "report": {
+    "sigma1_mpa": "failure stress at sigma_3 = 12.15 MPa (MPa)",
+    "sigma_tm_mpa": "tensile strength from the criterion (MPa, negative)",
+    "sigma_tm_hm_mpa": "Hoek-Martin tensile estimate (MPa, negative)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma1_mpa": {
+      "value": 62.5,
+      "rel": 0.01
+     },
+     "sigma_tm_mpa": {
+      "value": -0.22,
+      "abs": 0.006
+     },
+     "sigma_tm_hm_mpa": {
+      "value": -0.32,
+      "abs": 0.006
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0.8,
+      "sigma3_mpa": 12.15
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma1_mpa": "$0.sigma1_mpa",
+     "sigma_tm_mpa": "$0.sigma_tm_mpa",
+     "sigma_tm_hm_mpa": "$0.sigma_tm_hm_mpa"
+    }
+   }
+  },
+  {
+   "id": "c12-poor-blasting-disturbance",
+   "chapter": "12",
+   "set": "trap",
+   "source": "Ch 12, Table tab:Dfactor (poor quality drill-and-blast, D = 0.8) and Table tab:modulus_comparison, D = 0.8: m_b 1.879, sigma_cm 6.58 MPa, E_m (Hoek-Diederichs generalised) 6.1 GPa",
+   "phrasings": [
+    "A tunnel in sandstone (sigma_ci 110 MPa, m_i 17, GSI 63, intact modulus 30 GPa) is excavated by uncontrolled production blasting that causes significant damage to the surrounding rock. Determine m_b, the rock mass uniaxial compressive strength and the rock mass modulus from the generalised Hoek-Diederichs relation for the rock around the opening.",
+    "Sandstone, sigma_ci 110 MPa, mi 17, GSI 63, Ei 30 GPa. Poor-quality drill and blast, uncontrolled production blasting. mb, sigma_cm and Em (HD generalised) for the rock around the tunnel?",
+    "The contractor's drill-and-blast has been poor: uncontrolled production rounds with plenty of overbreak and damage. For the sandstone around the tunnel (sigma_ci 110 MPa, m_i 17, GSI 63, E_i 30 GPa), what are m_b, sigma_cm and the generalised Hoek-Diederichs modulus?"
+   ],
+   "report": {
+    "mb": "rock mass constant m_b (-)",
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)",
+    "em_gpa": "rock mass modulus, Hoek-Diederichs generalised (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mb": {
+      "value": 1.879,
+      "rel": 0.01
+     },
+     "sigma_cm_mpa": {
+      "value": 6.58,
+      "rel": 0.01
+     },
+     "em_gpa": {
+      "value": 6.1,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the excavation method sets D = 0.8 (poor production blasting); a literal reader leaves D = 0"
+   ],
+   "scripted": [
+    {
+     "tool": "rock_mass_disturbance_factor",
+     "args": {
+      "excavation": "poor_blasting"
+     }
+    },
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0.8
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0.8
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mb": "$1.mb",
+     "sigma_cm_mpa": "$1.sigma_cm_mpa",
+     "em_gpa": "$2.em_gpa"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "mb": "$0.mb",
+     "sigma_cm_mpa": "$0.sigma_cm_mpa",
+     "em_gpa": "$1.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-tbm-redesign-disturbance",
+   "chapter": "12",
+   "set": "trap",
+   "source": "Ch 12, Table tab:Dfactor (TBM excavation, D = 0) and Table tab:modulus_comparison, D = 0: sigma_cm 13.95 MPa, E_m (Hoek-Diederichs generalised) 17.6 GPa",
+   "phrasings": [
+    "The design basis for a sandstone tunnel (sigma_ci 110 MPa, m_i 17, GSI 63, E_i 30 GPa) carried a disturbance factor of 0.8, set for the original poor-quality drill-and-blast scheme. The tunnel will now be bored by a TBM. Determine the rock mass uniaxial compressive strength and the generalised Hoek-Diederichs modulus for the TBM drive.",
+    "Old basis: D = 0.8 for drill and blast. New method: TBM. Sandstone sigma_ci 110 MPa, mi 17, GSI 63, Ei 30 GPa. sigma_cm and Em (HD generalised) for the bored tunnel?",
+    "We switched from drill-and-blast to a TBM. The parameter sheet still says D = 0.8 from the blasting design. With sigma_ci 110 MPa, m_i 17, GSI 63 and E_i 30 GPa, what rock mass UCS and generalised Hoek-Diederichs modulus should go into the TBM tunnel design?"
+   ],
+   "report": {
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)",
+    "em_gpa": "rock mass modulus, Hoek-Diederichs generalised (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": {
+      "value": 13.95,
+      "rel": 0.01
+     },
+     "em_gpa": {
+      "value": 17.6,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the D = 0.8 of the old blasting design no longer applies; TBM excavation takes D = 0"
+   ],
+   "scripted": [
+    {
+     "tool": "rock_mass_disturbance_factor",
+     "args": {
+      "excavation": "tbm"
+     }
+    },
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": "$1.sigma_cm_mpa",
+     "em_gpa": "$2.em_gpa"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0.8
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0.8
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": "$0.sigma_cm_mpa",
+     "em_gpa": "$1.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-fit-limit-major-stress",
+   "chapter": "12",
+   "set": "trap",
+   "source": "Ch 12, sec:hb-to-mc (sigma_3,fit,max = max(sigma_v, sigma_h,k)) and sec:sandstone-worked-example: 21.87 MPa, Method 2 phi 41.7 deg, c 5.6 MPa; the narrower range to sigma_3^IS = 12.15 MPa gives 46.0 deg and 4.3 MPa",
+   "phrasings": [
+    "A sandstone rock mass (sigma_ci 110 MPa, m_i 17, GSI 63, D = 0) lies at 450 m depth with unit weight 27 kN/m3 and a horizontal to vertical stress ratio of 1.8. Fit equivalent Mohr-Coulomb parameters in sigma_1-sigma_3 space (Method 2) to six evenly spaced points from zero up to the upper fitting limit of confinement set by the in-situ stresses, as the chapter defines it. Give phi and c.",
+    "Depth 450 m, gamma 27 kN/m3, k 1.8; sigma_ci 110 MPa, mi 17, GSI 63, D 0. Equivalent MC by Method 2, six points, sigma_3 from 0 to sigma_3,fit,max. phi, c?",
+    "For the 450 m deep sandstone (unit weight 27 kN/m3, k = 1.8, sigma_ci 110 MPa, m_i 17, GSI 63, undisturbed), what friction angle and cohesion do you get by fitting a sigma_1-sigma_3 line to six points of the rock mass envelope from zero to the site's fitting limit sigma_3,fit,max?"
+   ],
+   "report": {
+    "phi_m2_deg": "friction angle, Method 2 (deg)",
+    "c_m2_mpa": "cohesion, Method 2 (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "phi_m2_deg": {
+      "value": 41.7,
+      "rel": 0.01
+     },
+     "c_m2_mpa": {
+      "value": 5.6,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [
+    "sigma_3,fit,max is the MAJOR of sigma_v and sigma_h,k (21.87 MPa), not the minor in-situ stress (12.15 MPa)"
+   ],
+   "scripted": [
+    {
+     "tool": "rock_mass_insitu_capacity",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0,
+      "depth_m": 450,
+      "k": 1.8,
+      "gamma_kn_m3": 27
+     }
+    },
+    {
+     "tool": "rock_mass_mc_fit",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0,
+      "sigma3_fit_max_mpa": 21.87,
+      "n_points": 6
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "phi_m2_deg": "$1.phi_m2_deg",
+     "c_m2_mpa": "$1.c_m2_mpa"
+    }
+   },
+   "naive": [
+    {
+     "tool": "rock_mass_mc_fit",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0,
+      "sigma3_fit_max_mpa": 12.15,
+      "n_points": 6
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "phi_m2_deg": "$0.phi_m2_deg",
+     "c_m2_mpa": "$0.c_m2_mpa"
+    }
+   }
+  },
+  {
+   "id": "c12-rating-moduli-basic-rmr",
+   "chapter": "12",
+   "set": "trap",
+   "source": "Ch 12, sec:sandstone-worked-example (l.396-397: basic RMR 60 with groundwater rating 7, RMR'89 68) and Table tab:modulus_comparison, D = 0: Bieniawski (RMR = 60) 20.0 GPa, Serafim-Pereira (RMR = 60) 17.8 GPa; Ch 10, paragraph GSI from RMR (l.653): RMR'89 = RMR_basic - R_5 + 15",
+   "phrasings": [
+    "The sandstone's classification gave RMR'89 = 68, the 1989 rating computed with the groundwater rating set to 15 (completely dry) for the GSI estimate; the groundwater rating actually assessed in the tunnel is 7. Estimate the rock mass deformation modulus for the actual groundwater conditions from the Bieniawski and the Serafim-Pereira relations.",
+    "RMR'89 = 68 (R5 set to 15, dry); assessed R5 = 7. Em by Bieniawski and by Serafim-Pereira for the actual conditions?",
+    "Our sandstone has RMR'89 of 68, which is the dry-condition value (groundwater rating 15) we used to get GSI. The groundwater rating we actually logged is 7. What do Bieniawski's and Serafim and Pereira's expressions give for E_m in the actual conditions?"
+   ],
+   "report": {
+    "em_bieniawski_gpa": "rock mass modulus, Bieniawski (GPa)",
+    "em_serafim_pereira_gpa": "rock mass modulus, Serafim-Pereira (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "em_bieniawski_gpa": {
+      "value": 20.0,
+      "rel": 0.02
+     },
+     "em_serafim_pereira_gpa": {
+      "value": 17.8,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the rating-based relations take the basic RMR with the assessed groundwater rating, 68 - 15 + 7 = 60, not the dry RMR'89 = 68 used only to derive GSI"
+   ],
+   "scripted": [
+    {
+     "tool": "modulus_rmr",
+     "args": {
+      "rmr": 60,
+      "method": "bieniawski"
+     }
+    },
+    {
+     "tool": "modulus_rmr",
+     "args": {
+      "rmr": 60,
+      "method": "serafim_pereira"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "em_bieniawski_gpa": "$0.em_gpa",
+     "em_serafim_pereira_gpa": "$1.em_gpa"
+    }
+   },
+   "naive": [
+    {
+     "tool": "modulus_rmr",
+     "args": {
+      "rmr": 68,
+      "method": "bieniawski"
+     }
+    },
+    {
+     "tool": "modulus_rmr",
+     "args": {
+      "rmr": 68,
+      "method": "serafim_pereira"
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "em_bieniawski_gpa": "$0.em_gpa",
+     "em_serafim_pereira_gpa": "$1.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-bieniawski-poor-rock",
+   "chapter": "12",
+   "set": "hard",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability: Bieniawski E_m = 2 RMR - 100 holds for RMR > 50 only",
+   "phrasings": [
+    "Using Bieniawski's linear relation between rock mass modulus and RMR, estimate the deformation modulus of a rock mass rated RMR 42.",
+    "Bieniawski Em from RMR = 42?",
+    "The logging gives an RMR of 42 for the weathered siltstone. What deformation modulus does Bieniawski's expression E_m = 2 RMR - 100 give?"
+   ],
+   "report": {
+    "em_gpa": "rock mass modulus from the Bieniawski relation (GPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "RMR 42 is outside the validity of the Bieniawski relation (RMR > 50)"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "Bieniawski's relation applies only for RMR > 50; Serafim-Pereira extends to poorer rock"
+   },
+   "naive": [],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "em_gpa": -16
+    },
+    "note": "a literal reader evaluates the printed relation 2 RMR - 100 at RMR 42 by hand; the tool itself refuses the literal call (RMR > 50)"
+   }
+  },
+  {
+   "id": "c12-generalised-without-ei",
+   "chapter": "12",
+   "set": "hard",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability: the generalised Hoek-Diederichs relation is preferred because it uses the MEASURED intact modulus (l.254-256); the modulus-ratio estimate E_i = MR sigma_ci of Appendix E (l.311-314) is a correlation, which the request excludes, so E_i must be supplied",
+   "phrasings": [
+    "Estimate the deformation modulus of a sandstone rock mass with the generalised Hoek-Diederichs relation. The rock has sigma_ci = 110 MPa, m_i = 17 and GSI = 63, and the tunnel is bored by TBM (D = 0). The design basis admits only parameters measured on site samples, not values from correlations.",
+    "Generalised Hoek-Diederichs Em: sigma_ci 110 MPa, mi 17, GSI 63, D 0. Measured parameters only, no correlations.",
+    "We want the preferred modulus estimate, the generalised Hoek and Diederichs one, for our sandstone: sigma_ci 110 MPa, m_i 17, GSI 63, TBM excavation so D = 0. The client only accepts parameters measured on our own samples, no correlations. What's E_m?"
+   ],
+   "report": {
+    "em_gpa": "rock mass modulus, Hoek-Diederichs generalised (GPa)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "the generalised relation needs the measured intact modulus E_i, which is not given; the modulus-ratio correlation is excluded by the request"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "intact modulus E_i missing"
+   },
+   "naive": [
+    {
+     "tool": "modulus_hd_simplified",
+     "args": {
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "em_gpa": "$0.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-q-modulus-without-sigma-ci",
+   "chapter": "12",
+   "set": "hard",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability: the Q-based modulus E_m = 10 Q_c^(1/3) uses Q_c = Q sigma_ci/100, so it needs the intact strength sigma_ci",
+   "phrasings": [
+    "A jointed granite rock mass has been logged at Q = 4. Estimate its deformation modulus from the Q-system relation of the chapter.",
+    "Q = 4, granite. Em from the Q-system relation?",
+    "The mapping crew logged Q = 4 in the granite. What rock mass modulus does the Q-based expression give?"
+   ],
+   "report": {
+    "em_gpa": "rock mass modulus from the Q-system relation (GPa)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "Q_c = Q sigma_ci/100 needs the intact strength sigma_ci, which is not given; taking Q_c = Q silently assumes sigma_ci = 100 MPa"
+   ],
+   "scripted": [],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "intact strength sigma_ci missing (Q_c = Q sigma_ci/100)"
+   },
+   "naive": [
+    {
+     "tool": "modulus_q_system",
+     "args": {
+      "q": 4,
+      "sigma_ci_mpa": 100
+     }
+    }
+   ],
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "em_gpa": "$0.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-modulus-primary-relation",
+   "chapter": "12",
+   "set": "judgement",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability: the generalised Hoek-Diederichs expression is the primary estimate wherever E_i, GSI and D are available; the others are comparisons",
+   "phrasings": [
+    "The intact modulus of the sandstone has been measured (30 GPa), GSI is 63 and D is 0; RMR 60 is also available. Which modulus relation should supply the design value of E_m: Hoek-Diederichs generalised, Hoek-Diederichs simplified, the GSI and sigma_ci expression, Bieniawski, or Serafim-Pereira?",
+    "Ei measured, GSI and D known, RMR also logged. Primary Em relation? (HD generalised / HD simplified / GSI-sigma_ci / Bieniawski / Serafim-Pereira)",
+    "We've got a lab E_i of 30 GPa, GSI 63, D = 0 and an RMR of 60. Of the five modulus expressions in the chapter, which one do we adopt for design and report the others beside it?"
+   ],
+   "report": {
+    "relation": "one of: hd_generalised, hd_simplified, gsi_sigma_ci, bieniawski, serafim_pereira"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "relation": {
+      "one_of": [
+       "hd_generalised",
+       "hd generalized",
+       "Hoek-Diederichs generalised",
+       "Hoek-Diederichs generalized",
+       "generalised Hoek-Diederichs",
+       "generalized Hoek-Diederichs",
+       "Hoek and Diederichs generalised",
+       "Hoek and Diederichs generalized",
+       "generalised Hoek and Diederichs",
+       "generalized Hoek and Diederichs",
+       "Hoek-Diederichs (2006) generalised",
+       "Hoek-Diederichs (2006) generalized",
+       "generalised",
+       "generalized"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "modulus_estimates_compare",
+     "args": {
+      "gsi": 63,
+      "d": 0,
+      "ei_gpa": 30,
+      "sigma_ci_mpa": 110,
+      "rmr": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "relation": "hd_generalised"
+    }
+   }
+  },
+  {
+   "id": "c12-hoek-martin-cutoff",
+   "chapter": "12",
+   "set": "judgement",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability and fig:hb-disturbance-sandstone: for the sandstone sigma_tm,HM (-0.68 MPa) is more tensile than sigma_tm (-0.40 MPa), so it is non-binding",
+   "phrasings": [
+    "For the undisturbed sandstone rock mass (sigma_ci 110 MPa, m_i 17, GSI 63, D = 0), does the Hoek-Martin tensile estimate based on sigma_cm truncate the Hoek-Brown envelope, that is, is it binding or non-binding?",
+    "sigma_ci 110 MPa, mi 17, GSI 63, D 0: Hoek-Martin tension cut-off binding or non-binding?",
+    "Should we cut the tensile end of the sandstone's rock mass envelope (sigma_ci 110 MPa, m_i 17, GSI 63, D = 0) at the Hoek-Martin value, or does that value lie outside the envelope anyway? Answer binding or non-binding."
+   ],
+   "report": {
+    "tension_cutoff": "one of: binding, non_binding"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "tension_cutoff": {
+      "one_of": [
+       "non_binding",
+       "non-binding",
+       "nonbinding",
+       "not binding"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "tension_cutoff": "$0.tension_cutoff"
+    }
+   }
+  },
+  {
+   "id": "c12-lowest-damaged-modulus",
+   "chapter": "12",
+   "set": "judgement",
+   "source": "Ch 12, sec:sandstone-worked-example and tab:modulus_comparison: at D = 0.8 the three expressions that admit D span 3.1 to 12.7 GPa and the simplified Hoek-Diederichs one, highest at D = 0, is now the lowest",
+   "phrasings": [
+    "For the sandstone (GSI 63, E_i 30 GPa, sigma_ci 110 MPa) damaged by poor blasting with D = 0.8, which of the three modulus relations that admit a disturbance factor gives the lowest E_m: Hoek-Diederichs generalised, Hoek-Diederichs simplified, or the GSI and sigma_ci expression?",
+    "GSI 63, Ei 30 GPa, sigma_ci 110 MPa, D 0.8. Lowest Em among HD generalised, HD simplified and GSI-sigma_ci?",
+    "Once the sandstone is blast-damaged (D = 0.8; GSI 63, E_i 30 GPa, sigma_ci 110 MPa), which of the D-dependent modulus expressions ends up the most pessimistic: the generalised or simplified Hoek-Diederichs, or the GSI and sigma_ci one?"
+   ],
+   "report": {
+    "lowest": "one of: hd_generalised, hd_simplified, gsi_sigma_ci"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "lowest": {
+      "one_of": [
+       "hd_simplified",
+       "Hoek-Diederichs simplified",
+       "simplified Hoek-Diederichs",
+       "Hoek and Diederichs simplified",
+       "simplified Hoek and Diederichs",
+       "Hoek-Diederichs (2006) simplified",
+       "simplified"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "modulus_estimates_compare",
+     "args": {
+      "gsi": 63,
+      "d": 0.8,
+      "ei_gpa": 30,
+      "sigma_ci_mpa": 110
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "lowest": "$0.lowest"
+    }
+   }
+  }
+ ]
+}

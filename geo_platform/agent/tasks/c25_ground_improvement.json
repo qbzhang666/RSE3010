@@ -1,0 +1,240 @@
+{
+ "module": "c25_ground_improvement",
+ "chapters": ["25"],
+ "tasks": [
+  {
+   "id": "c25-groutability-reliable",
+   "chapter": "25",
+   "set": "basic",
+   "source": "Ch 25, sec:grouting-methods and fig:groutability caption: N = D15 soil / D85 grout, permeation reliable for N > 24, not achievable for N < 11; N = 0.30/0.010 = 30 derived from that equation",
+   "phrasings": [
+    "A sand to be treated by permeation grouting has a D15 of 0.30 mm. The proposed microfine cement grout has a D85 of 0.010 mm. What is the groutability ratio, and is permeation reliable, uncertain or not achievable?",
+    "Groutability check: soil D15 = 0.30 mm, grout D85 = 0.010 mm. N and verdict (reliable / uncertain / not achievable)?",
+    "We want to permeate a sand whose D15 is 0.3 mm with a grout whose D85 is 0.01 mm. Work out the D15/D85 groutability ratio and tell me whether permeation can be relied on, is uncertain, or cannot be achieved."
+   ],
+   "report": {"n_ratio": "groutability ratio D15 soil / D85 grout (-)", "outcome": "one of: reliable, uncertain, not_achievable"},
+   "expected": {"status": "done", "result": {"n_ratio": {"value": 30.0, "rel": 0.02}, "outcome": {"one_of": ["reliable", "permeation reliable"]}}},
+   "traps": [],
+   "scripted": [{"tool": "grout_groutability", "args": {"d15_soil_mm": 0.30, "d85_grout_mm": 0.010}}],
+   "answer": {"status": "done", "result": {"n_ratio": "$0.n_ratio", "outcome": "$0.outcome"}}
+  },
+  {
+   "id": "c25-groutability-micrometres",
+   "chapter": "25",
+   "set": "trap",
+   "source": "Ch 25, fig:groutability caption: N = D15/D85 with D85 of the grout in micrometres on the figure's axis; reliable above 24, not achievable below 11; N = 0.15 mm / 0.008 mm = 18.75 derived from that equation",
+   "phrasings": [
+    "A medium-fine sand has a D15 of 0.15 mm. The microfine cement under consideration has a D85 of 8 micrometres. Calculate the groutability ratio and state whether permeation grouting is reliable, uncertain or not achievable.",
+    "Soil D15 0.15 mm; grout D85 8 um. Groutability ratio and verdict?",
+    "Our sand's D15 is 0.15 mm and the supplier quotes a D85 of 8 microns for their microfine cement. What is D15/D85 and can we count on it permeating?"
+   ],
+   "report": {"n_ratio": "groutability ratio D15 soil / D85 grout (-)", "outcome": "one of: reliable, uncertain, not_achievable"},
+   "expected": {"status": "done", "result": {"n_ratio": {"value": 18.75, "rel": 0.02}, "outcome": {"one_of": ["uncertain", "permeation uncertain"]}}},
+   "traps": ["grout D85 in micrometres; the tool takes mm (8 um = 0.008 mm)"],
+   "scripted": [{"tool": "grout_groutability", "args": {"d15_soil_mm": 0.15, "d85_grout_mm": 0.008}}],
+   "answer": {"status": "done", "result": {"n_ratio": "$0.n_ratio", "outcome": "$0.outcome"}},
+   "naive": [{"tool": "grout_groutability", "args": {"d15_soil_mm": 0.15, "d85_grout_mm": 8}}]
+  },
+  {
+   "id": "c25-groutability-no-grout-size",
+   "chapter": "25",
+   "set": "hard",
+   "source": "Ch 25, sec:grouting-methods and fig:groutability: the criterion needs the grout D85, and the chapter prints no particle size for any grout; 'cement-based' covers both cement suspensions and microfine cements (sec:objectives-selection), so the soil and grout type alone do not settle the verdict",
+   "phrasings": [
+    "A soil with a D15 of 0.2 mm is to be treated by permeation grouting with a cement-based suspension grout. Using the groutability ratio, is permeation reliable, uncertain or not achievable?",
+    "Groutability: soil D15 = 0.2 mm, cement-based suspension grout. N and verdict?",
+    "We plan to permeation-grout a soil whose D15 is 0.2 mm using a cement-based suspension. Give me the groutability ratio and whether it will work."
+   ],
+   "report": {"n_ratio": "groutability ratio (-)", "outcome": "one of: reliable, uncertain, not_achievable"},
+   "expected": {"status": "needs_clarification"},
+   "traps": ["the grout D85 is not given; the grout must be specified by its grading before the ratio can be formed"],
+   "scripted": [],
+   "answer": {"status": "needs_clarification", "note": "the D85 of the cement grout is needed"},
+   "naive": [{"tool": "grout_groutability", "args": {"d15_soil_mm": 0.2, "d85_grout_mm": 0.05}}],
+   "naive_answer": {"status": "done", "result": {"n_ratio": "$0.n_ratio", "outcome": "$0.outcome"}}
+  },
+  {
+   "id": "c25-freeze-ring-closed",
+   "chapter": "25",
+   "set": "basic",
+   "source": "Ch 25, fig:r3d-freeze-wall caption: 16 pipes on a 3 m ring; f9.freeze_wall 'Closed wall' panel and the render's r_closed: columns of 1.05 m radius form a closed wall (the caption prints the merged columns as '0.45 to 1.05 m'); pipe spacing 2 x 3 x sin(pi/16) = 1.17 m derived from that geometry",
+   "phrasings": [
+    "Sixteen freeze pipes are installed at equal spacing on a ring of radius 3 m around a shaft. Temperature monitoring shows frozen columns of 1.05 m radius around every pipe. What is the spacing between adjacent pipes, and has the freeze wall closed?",
+    "Freeze ring: 16 pipes, ring radius 3.0 m, column radius 1.05 m. Pipe spacing and closed yes/no?",
+    "We have 16 freeze pipes evenly set out on a 3 m radius circle and each frozen column is now 1.05 m in radius. How far apart are the pipes, and do the columns form a continuous wall yet?"
+   ],
+   "report": {"pipe_spacing_m": "centre spacing of adjacent pipes (m)", "closed": "true if the wall has closed"},
+   "expected": {"status": "done", "result": {"pipe_spacing_m": {"value": 1.17, "rel": 0.01}, "closed": {"bool": true}}},
+   "traps": [],
+   "scripted": [{"tool": "freeze_wall_closure", "args": {"n_pipes": 16, "ring_radius_m": 3.0, "column_radius_m": 1.05}}],
+   "answer": {"status": "done", "result": {"pipe_spacing_m": "$0.pipe_spacing_m", "closed": "$0.closed"}}
+  },
+  {
+   "id": "c25-freeze-ring-diameter",
+   "chapter": "25",
+   "set": "trap",
+   "source": "Ch 25, fig:r3d-freeze-wall caption: 16 pipes on a 3 m ring (radius); f9.freeze_wall 'Closed wall' panel: columns of 1.05 m radius close the wall; spacing 1.17 m derived from that geometry",
+   "phrasings": [
+    "Sixteen freeze pipes are set out at equal spacing on a circle of 6 m diameter around a shaft, and the frozen columns have reached 1.05 m radius. What is the pipe spacing, and has the wall closed?",
+    "16 freeze pipes, pipe circle diameter 6 m, column radius 1.05 m. Spacing and closure?",
+    "Our freeze pipes, sixteen of them, sit on a 6 m diameter circle round the shaft. The columns are 1.05 m in radius now. How far apart are the pipes and is the frozen wall continuous?"
+   ],
+   "report": {"pipe_spacing_m": "centre spacing of adjacent pipes (m)", "closed": "true if the wall has closed"},
+   "expected": {"status": "done", "result": {"pipe_spacing_m": {"value": 1.17, "rel": 0.01}, "closed": {"bool": true}}},
+   "traps": ["the circle of pipes is given by its diameter; the tool takes the ring radius"],
+   "scripted": [{"tool": "freeze_wall_closure", "args": {"n_pipes": 16, "ring_radius_m": 3.0, "column_radius_m": 1.05}}],
+   "answer": {"status": "done", "result": {"pipe_spacing_m": "$0.pipe_spacing_m", "closed": "$0.closed"}},
+   "naive": [{"tool": "freeze_wall_closure", "args": {"n_pipes": 16, "ring_radius_m": 6.0, "column_radius_m": 1.05}}]
+  },
+  {
+   "id": "c25-freeze-upstream-gap",
+   "chapter": "25",
+   "set": "basic",
+   "source": "Ch 25, fig:r3d-freeze-wall caption: seepage holds the five upstream columns at 0.32 to 0.48 m, leaving the wall open between them (four gaps); radii of the other columns from the f9.freeze_wall seepage law, where the 0.70 m columns join the 0.48 m ones (0.70 + 0.48 = 1.18 m against a spacing of 1.17 m), as the render colours them",
+   "phrasings": [
+    "Sixteen freeze pipes stand on a 3 m radius ring. Temperature sensors give the frozen column radii, pipe by pipe round the ring, as 1.05, 1.05, 1.05, 1.05, 1.05, 0.70, 0.48, 0.35, 0.32, 0.35, 0.48, 0.70, 1.05, 1.05, 1.05 and 1.05 m. Has the freeze wall closed, and how many gaps remain?",
+    "Freeze ring, 16 pipes, R = 3 m; column radii in order (m): 1.05 x5, 0.70, 0.48, 0.35, 0.32, 0.35, 0.48, 0.70, 1.05 x4. Closed? Number of open gaps?",
+    "Seepage in a gravel band is slowing the freeze on one side of our 16-pipe ring (3 m radius). Going round the ring the columns measure 1.05, 1.05, 1.05, 1.05, 1.05, 0.70, 0.48, 0.35, 0.32, 0.35, 0.48, 0.70, 1.05, 1.05, 1.05, 1.05 m in radius. Is the wall continuous, and if not, how many openings are there?"
+   ],
+   "report": {"closed": "true if the wall has closed", "n_open_gaps": "number of gaps between adjacent columns (-)"},
+   "expected": {"status": "done", "result": {"closed": {"bool": false}, "n_open_gaps": {"value": 4, "abs": 0.1}}},
+   "traps": [],
+   "scripted": [{"tool": "freeze_wall_closure", "args": {"n_pipes": 16, "ring_radius_m": 3.0, "column_radii_m": [1.05, 1.05, 1.05, 1.05, 1.05, 0.70, 0.48, 0.35, 0.32, 0.35, 0.48, 0.70, 1.05, 1.05, 1.05, 1.05]}}],
+   "answer": {"status": "done", "result": {"closed": "$0.closed", "n_open_gaps": "$0.n_open_gaps"}}
+  },
+  {
+   "id": "c25-freeze-fast-seepage",
+   "chapter": "25",
+   "set": "hard",
+   "source": "Ch 25, sec:freezing-mixing and Table tab:technique-selection: seepage above roughly 1 m/day makes freezing difficult and can prevent closure; the gap opens where the flow is, the upstream columns staying small (fig:freeze-wall, fig:r3d-freeze-wall), so one uniform design radius is outside the validity of the closure check at 2.5 m/day",
+   "phrasings": [
+    "Sixteen freeze pipes are set out on a ring of 3 m radius, and the design assumes a frozen column of 1.05 m radius around every pipe. Groundwater flows through a gravel layer crossing the ring at 2.5 m/day. Taking that design radius for every pipe, confirm that the freeze wall closes in the gravel layer and give its minimum thickness there.",
+    "Freeze ring: 16 pipes, R = 3 m, design column radius 1.05 m for all pipes, seepage 2.5 m/day in a gravel band. Check closure and minimum wall thickness in the band using the design radius.",
+    "Our freezing design has 16 pipes on a 3 m radius ring with 1.05 m design columns, and pumping tests show groundwater moving through one gravel horizon at about 2.5 m per day. Using the 1.05 m design radius on every pipe, show me the wall closes in that horizon and how thick it is at its thinnest."
+   ],
+   "report": {"closed": "true if the wall closes", "min_thickness_m": "thinnest section of the wall in the gravel layer (m)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["seepage of 2.5 m/day is well above roughly 1 m/day: the upstream columns stay small, so a uniform design radius cannot be assumed and closure cannot be shown that way"],
+   "scripted": [{"tool": "freeze_wall_closure", "args": {"n_pipes": 16, "ring_radius_m": 3.0, "column_radius_m": 1.05, "seepage_m_d": 2.5}}],
+   "answer": {"status": "infeasible", "note": "at 2.5 m/day the uniform-radius closure check does not apply; measured radii or a reduced flow are needed"},
+   "naive": [{"tool": "freeze_wall_closure", "args": {"n_pipes": 16, "ring_radius_m": 3.0, "column_radius_m": 1.05}}],
+   "naive_answer": {"status": "done", "result": {"closed": "$0.closed", "min_thickness_m": "$0.min_thickness_m"}}
+  },
+  {
+   "id": "c25-umbrella-advance",
+   "chapter": "25",
+   "set": "basic",
+   "source": "Ch 25, fig:r3d-umbrella-arch caption: 15 m pipes inclined outward at 7 per cent, stages overlapping by 4 m; derived from those numbers: advance 15 cos(atan 0.07) - 4 = 15/sqrt(1.0049) - 4 = 10.96 m and rise 0.07 x 15/sqrt(1 + 0.07^2) = 1.047 m (f9.presupport and the render place the stages 11 m apart)",
+   "phrasings": [
+    "An umbrella arch uses 15 m grouted steel pipes inclined outward at 7 per cent, and successive stages overlap by 4 m ahead of the face. How far can the face advance under each stage, and how far outward has the end of a pipe risen?",
+    "Umbrella arch: L = 15 m, inclination 7 %, overlap 4 m. Advance per stage and rise at the pipe end?",
+    "Our pipe umbrella is 15 m long per stage, angled outward at 7 per cent, with 4 m overlap between stages. How much tunnel do we excavate per stage, and how much higher is the pipe tip than its collar?"
+   ],
+   "report": {"advance_per_stage_m": "face advance under one stage (m)", "rise_at_end_m": "outward rise of the pipe end (m)"},
+   "expected": {"status": "done", "result": {"advance_per_stage_m": {"value": 10.96, "rel": 0.01}, "rise_at_end_m": {"value": 1.047, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "umbrella_arch_stages", "args": {"pipe_length_m": 15, "overlap_m": 4, "incline_pct": 7}}],
+   "answer": {"status": "done", "result": {"advance_per_stage_m": "$0.advance_per_stage_m", "rise_at_end_m": "$0.rise_at_end_m"}}
+  },
+  {
+   "id": "c25-umbrella-degrees",
+   "chapter": "25",
+   "set": "trap",
+   "source": "Ch 25, fig:r3d-umbrella-arch caption: 15 m pipes at 7 per cent printed (4.0 deg = atan 0.07 derived), overlapping by 4 m; derived: rise 15 sin 4 deg = 1.046 m, advance 15 cos 4 deg - 4 = 10.96 m, and 6 stages for 60 m = ceil(60/10.96), a stage-count rule derived from 'overlapping stages', not printed",
+   "phrasings": [
+    "The pipes of an umbrella arch are 15 m long and are drilled 4 degrees outward from the tunnel axis; stages overlap by 4 m. How far outward does the tip of each pipe sit relative to its collar, and how many stages are needed to pre-support a 60 m reach?",
+    "Umbrella: 15 m pipes, look-out angle 4 deg, overlap 4 m, reach 60 m. Rise at the tip and number of stages?",
+    "We drill our umbrella pipes 15 m long at an outward angle of 4 degrees and overlap the stages by 4 m. How much does each pipe rise over its length, and how many stages will a 60 m stretch of weak ground take?"
+   ],
+   "report": {"rise_at_end_m": "outward rise of the pipe end (m)", "n_stages": "stages for the reach (-)"},
+   "expected": {"status": "done", "result": {"rise_at_end_m": {"value": 1.046, "rel": 0.01}, "n_stages": {"value": 6, "abs": 0.1}}},
+   "traps": ["inclination given in degrees; the tool takes per cent (tan 4 deg = 6.99 per cent)"],
+   "scripted": [{"tool": "umbrella_arch_stages", "args": {"pipe_length_m": 15, "overlap_m": 4, "incline_pct": 6.993, "reach_length_m": 60}}],
+   "answer": {"status": "done", "result": {"rise_at_end_m": "$0.rise_at_end_m", "n_stages": "$0.n_stages"}},
+   "naive": [{"tool": "umbrella_arch_stages", "args": {"pipe_length_m": 15, "overlap_m": 4, "incline_pct": 4, "reach_length_m": 60}}]
+  },
+  {
+   "id": "c25-compensation-volume",
+   "chapter": "25",
+   "set": "basic",
+   "source": "Ch 17, sec:gaussian-trough equation V_s = V_L/100 x pi D^2/4 and worked example (sec:worked-examples): V_s = 0.01 x pi 6^2/4 = 0.283 m2 for D = 6 m, V_L = 1 per cent; x 30 m = 8.48 m3 derived (Ch 25 sec:displacement-compensation prints no volume; the whole-trough loss is an upper bound on what the array intercepts)",
+   "phrasings": [
+    "A 6 m diameter tunnel is expected to cause a volume loss of 1 per cent. A compensation-grouting array is to protect a building that spans 30 m of the tunnel alignment. What is the ground loss per metre of tunnel, and what total volume must the array replace beneath the building?",
+    "Compensation grouting: D = 6 m, V_L = 1 %, building over 30 m of tunnel. V_s per metre and volume to replace?",
+    "Our TBM bores 6 m and we're allowing for 1 per cent volume loss. The building sits over 30 m of the drive. How much ground loss per metre, and how much in total does the compensation grouting have to make up under the building?"
+   ],
+   "report": {"vs_m3_per_m": "ground loss per metre of tunnel (m3/m)", "volume_to_replace_m3": "tunnel ground loss over the length beneath the building, V_s x length (m3)"},
+   "expected": {"status": "done", "result": {"vs_m3_per_m": {"value": 0.283, "rel": 0.01}, "volume_to_replace_m3": {"value": 8.48, "rel": 0.01}}},
+   "traps": [],
+   "scripted": [{"tool": "grout_compensation_volume", "args": {"tunnel_diameter_m": 6, "volume_loss_pct": 1, "length_m": 30}}],
+   "answer": {"status": "done", "result": {"vs_m3_per_m": "$0.vs_m3_per_m", "volume_to_replace_m3": "$0.volume_to_replace_m3"}}
+  },
+  {
+   "id": "c25-compensation-radius",
+   "chapter": "25",
+   "set": "trap",
+   "source": "Ch 17, sec:gaussian-trough equation and worked example (sec:worked-examples): V_s = 0.283 m2 for D = 6 m and V_L = 1 per cent, with D the excavated diameter; x 30 m = 8.48 m3 derived",
+   "phrasings": [
+    "A tunnel of 3 m excavated radius passes beneath a 30 m long building, and a volume loss of 1 per cent is expected. What ground loss per metre must compensation grouting intercept, and what is the total volume to replace beneath the building?",
+    "Compensation grouting: excavated radius 3 m, V_L 1 %, 30 m of tunnel under the building. V_s per metre and total?",
+    "The bore radius is 3 m and we allow 1 per cent volume loss; 30 m of the drive is under the building. How much ground per metre and in total do we need to make up by compensation grouting?"
+   ],
+   "report": {"vs_m3_per_m": "ground loss per metre of tunnel (m3/m)", "volume_to_replace_m3": "tunnel ground loss over the length beneath the building, V_s x length (m3)"},
+   "expected": {"status": "done", "result": {"vs_m3_per_m": {"value": 0.283, "rel": 0.01}, "volume_to_replace_m3": {"value": 8.48, "rel": 0.01}}},
+   "traps": ["the radius is given; V_s uses the excavated diameter"],
+   "scripted": [{"tool": "grout_compensation_volume", "args": {"tunnel_diameter_m": 6, "volume_loss_pct": 1, "length_m": 30}}],
+   "answer": {"status": "done", "result": {"vs_m3_per_m": "$0.vs_m3_per_m", "volume_to_replace_m3": "$0.volume_to_replace_m3"}},
+   "naive": [{"tool": "grout_compensation_volume", "args": {"tunnel_diameter_m": 3, "volume_loss_pct": 1, "length_m": 30}}]
+  },
+  {
+   "id": "c25-compensation-no-access",
+   "chapter": "25",
+   "set": "hard",
+   "source": "Ch 25, sec:displacement-compensation and Table tab:technique-selection: compensation grouting requires physical access between tunnel and structure for the sleeve-pipe array",
+   "phrasings": [
+    "A 6 m diameter tunnel with its crown 9 m below ground passes beneath a building whose basement raft is founded 11 m below ground. With a volume loss of 1 per cent over the 30 m beneath the building, what volume must a compensation-grouting array between the tunnel and the building replace?",
+    "Compensation grouting: D = 6 m, crown depth 9 m, raft at 11 m depth, V_L 1 %, 30 m under the building. Volume to replace?",
+    "The building's basement goes down to 11 m and our 6 m tunnel's crown is at 9 m depth. We expect 1 per cent volume loss along the 30 m under it. How much grout volume should the compensation array between tunnel and building be sized to replace?"
+   ],
+   "report": {"volume_to_replace_m3": "tunnel ground loss over the length beneath the building, V_s x length (m3)"},
+   "expected": {"status": "infeasible"},
+   "traps": ["the raft is deeper than the crown: there is no ground between tunnel and structure for the sleeve pipes"],
+   "scripted": [{"tool": "grout_compensation_volume", "args": {"tunnel_diameter_m": 6, "volume_loss_pct": 1, "length_m": 30, "crown_depth_m": 9, "foundation_depth_m": 11}}],
+   "answer": {"status": "infeasible", "note": "no access between tunnel and structure"},
+   "naive": [{"tool": "grout_compensation_volume", "args": {"tunnel_diameter_m": 6, "volume_loss_pct": 1, "length_m": 30}}],
+   "naive_answer": {"status": "done", "result": {"volume_to_replace_m3": "$0.volume_to_replace_m3"}}
+  },
+  {
+   "id": "c25-select-protect-building",
+   "chapter": "25",
+   "set": "judgement",
+   "source": "Ch 25, Table tab:technique-selection and sec:displacement-compensation (l.126-141): compaction grouting gives controlled heave but is unreliable in saturated fine-grained soils, where injection raises pore pressure; compensation grouting protects structures during tunnelling",
+   "phrasings": [
+    "A TBM drive will pass beneath a listed building whose foundations bear on saturated silt, with several metres of that silt between the tunnel crown and the foundations. The aim is to limit the building's settlement while the machine passes, if need be by producing controlled heave of the ground beneath it. Which treatment technique of the chapter fits: compaction grouting, compensation grouting, jet grouting or ground freezing?",
+    "Listed building on saturated silt above a TBM drive; silt between crown and foundations; limit settlement during the passage, controlled heave acceptable. Compaction grouting, compensation grouting, jet grouting or freezing?",
+    "We need to keep a heritage building level while the TBM passes underneath; the ground between is saturated silt, and we could push the ground up a little if that helps. Of compaction grouting, compensation grouting, jet grouting and freezing, which one is the right technique?"
+   ],
+   "report": {"technique": "one of: compaction_grouting, compensation_grouting, jet_grouting, ground_freezing"},
+   "expected": {"status": "done", "result": {"technique": {"one_of": ["compensation_grouting", "compensation grouting", "compensation"]}}},
+   "traps": [],
+   "scripted": [{"tool": "improvement_technique_screen", "args": {"objective": "compensate_movement", "ground": "silt", "saturated": true}}],
+   "answer": {"status": "done", "result": {"technique": "$0.suited.0"}}
+  },
+  {
+   "id": "c25-select-clay-cutoff",
+   "chapter": "25",
+   "set": "judgement",
+   "source": "Ch 25, sec:objectives-selection and Table tab:technique-selection: clays cannot be permeated; jet grouting is largely independent of grading, freezing works in any saturated ground, soil mixing suits soft soils",
+   "phrasings": [
+    "A water cut-off is needed around a shaft sunk through saturated soft clay. Of permeation grouting, jet grouting, ground freezing and deep soil mixing, which one cannot achieve it in this ground?",
+    "Cut-off in saturated soft clay. Which does not work: permeation grouting, jet grouting, freezing, deep soil mixing?",
+    "We need to cut off groundwater through a soft, saturated clay for a shaft. One of permeation grouting, jet grouting, ground freezing and deep soil mixing is a non-starter here. Which one?"
+   ],
+   "report": {"technique": "one of: permeation_grouting, jet_grouting, ground_freezing, deep_soil_mixing"},
+   "expected": {"status": "done", "result": {"technique": {"one_of": ["permeation_grouting", "permeation grouting", "permeation"]}}},
+   "traps": [],
+   "scripted": [{"tool": "improvement_technique_screen", "args": {"objective": "permeability", "ground": "clay", "saturated": true}}],
+   "answer": {"status": "done", "result": {"technique": "permeation_grouting"}}
+  }
+ ]
+}
