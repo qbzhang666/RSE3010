@@ -153,17 +153,19 @@ Report (when the status is `done`):
 
 ## Request 7
 
-> The tunnel passes through a fine-grained micritic limestone. What Hoek-Brown m_i does the table of material constants give for it?
+> An old site report gives the uniaxial compressive strength of a fresh granite as 1500 kgf/cm2. Converted with the book's factor, what is it in MPa, and does it lie within, below or above the book's indicative range for granite?
 
 Report (when the status is `done`):
 
-- `mi`: Hoek-Brown constant m_i (-)
+- `sigma_ci_mpa`: uniaxial compressive strength (MPa)
+- `check`: one of: within, below, above
 
-```json answer appe-mi-micritic-limestone
+```json answer appe-granite-ucs-kgf
 {
   "status": "",
   "result": {
-    "mi": null
+    "sigma_ci_mpa": null,
+    "check": null
   },
   "note": ""
 }

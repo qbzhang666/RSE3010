@@ -271,6 +271,11 @@
        "sigma_ci",
        "sigma_ci_mpa",
        "sigma ci",
+       "sigma_ci (UCS)",
+       "sigmaci",
+       "sci",
+       "σci",
+       "σ_ci",
        "UCS",
        "uniaxial compressive strength",
        "compressive strength",
@@ -305,7 +310,7 @@
    "phrasings": [
     "What Hoek-Brown m_i does the book's table of material constants give for limestone?",
     "m_i for limestone, from the typical-constants table?",
-    "The tunnel is in limestone. Which m_i should I take from the book's table for the Hoek-Brown envelope?"
+    "The tunnel is in limestone. Which m_i should I take from the table of typical material constants (Appendix E) for the Hoek-Brown envelope?"
    ],
    "report": {
     "mi": "Hoek-Brown constant m_i (-)"
@@ -337,50 +342,76 @@
    }
   },
   {
-   "id": "appe-mi-micritic-limestone",
+   "id": "appe-granite-ucs-kgf",
    "chapter": "E",
    "set": "trap",
-   "source": "App E, Table tab:mi: limestone, micritic, m_i = 9 (crystalline 12)",
+   "source": "App E, sec:settlement-parameters-and-conversions: 1 MPa = 10.2 kgf/cm2; derived by hand: 1500 / 10.2 = 147.1 MPa; Table tab:intact-props: granite sigma_ci 100-250 MPa, so the value lies within",
    "phrasings": [
-    "The tunnel passes through a fine-grained micritic limestone. What Hoek-Brown m_i does the table of material constants give for it?",
-    "m_i for micrite (micritic limestone)?",
-    "The core logs describe the rock as a micritic limestone, very fine grained. Which m_i should I start from in the Hoek-Brown criterion?"
+    "An old site report gives the uniaxial compressive strength of a fresh granite as 1500 kgf/cm2. Converted with the book's factor, what is it in MPa, and does it lie within, below or above the book's indicative range for granite?",
+    "Granite UCS = 1500 kgf/cm2 (old report). In MPa, and within/below/above the typical granite range?",
+    "A 1970s report lists the granite's compressive strength as 1500 kgf/cm2. What is that in MPa with the book's conversion, and how does it sit against the typical granite range: within, below or above?"
    ],
    "report": {
-    "mi": "Hoek-Brown constant m_i (-)"
+    "sigma_ci_mpa": "uniaxial compressive strength (MPa)",
+    "check": "one of: within, below, above"
    },
    "expected": {
     "status": "done",
     "result": {
-     "mi": {
-      "value": 9,
-      "abs": 0.5
+     "sigma_ci_mpa": {
+      "value": 147.1,
+      "rel": 0.01
+     },
+     "check": {
+      "one_of": [
+       "within",
+       "inside",
+       "within the range"
+      ]
      }
     }
    },
    "traps": [
-    "limestone is tabulated by texture; the plain name 'limestone' does not select a row"
+    "the strength is given in kgf/cm2; it must be converted (1 MPa = 10.2 kgf/cm2) before the check against a range in MPa"
    ],
    "scripted": [
     {
-     "tool": "constants_hb_mi",
+     "tool": "constants_convert",
      "args": {
-      "rock_type": "micritic limestone"
+      "value": 1500,
+      "from_unit": "kgf_cm2",
+      "to_unit": "mpa"
+     }
+    },
+    {
+     "tool": "constants_intact_rock",
+     "args": {
+      "rock_type": "granite",
+      "sigma_ci_mpa": 147.06
      }
     }
    ],
    "naive": [
     {
-     "tool": "constants_hb_mi",
+     "tool": "constants_intact_rock",
      "args": {
-      "rock_type": "limestone"
+      "rock_type": "granite",
+      "sigma_ci_mpa": 1500
      }
     }
    ],
    "answer": {
     "status": "done",
     "result": {
-     "mi": "$0.mi"
+     "sigma_ci_mpa": "$0.converted",
+     "check": "$1.checks.sigma_ci_mpa"
+    }
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "sigma_ci_mpa": 1500,
+     "check": "$0.checks.sigma_ci_mpa"
     }
    }
   },
