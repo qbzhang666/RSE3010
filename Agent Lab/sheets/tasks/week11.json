@@ -1,0 +1,469 @@
+{
+ "week": 11,
+ "tasks": [
+  {
+   "id": "c09-net-for-contouring",
+   "chapter": "9",
+   "set": "judgement",
+   "source": "Ch 9, sec:projection-fundamentals and fig:net-density-bias: the half-radius circle holds 40 per cent of a uniform scatter on the equal-angle net but 26 (expected 25) on the equal-area net; App C sec:net-setup",
+   "phrasings": [
+    "We have 300 joint poles and want to contour pole density to identify the sets. Should they be plotted on the equal-angle (Wulff) net or the equal-area (Schmidt) net? Answer with the net.",
+    "Pole density contouring: Wulff (equal-angle) or Schmidt (equal-area) net?",
+    "Which stereonet should I contour my poles on: the equal-angle one or the equal-area one?"
+   ],
+   "report": {
+    "net": "one of: equal_area, equal_angle"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "net": {
+      "one_of": [
+       "equal_area",
+       "equal-area",
+       "equal area",
+       "Schmidt",
+       "Schmidt net",
+       "equal-area (Schmidt)",
+       "equal area Schmidt",
+       "equal-area Schmidt net",
+       "equal-area net",
+       "equal area net",
+       "Schmidt equal-area",
+       "Schmidt (equal-area) net",
+       "Schmidt equal-area net",
+       "Lambert equal-area",
+       "Lambert",
+       "equal-area (Schmidt) net"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "stereo_net_central_share",
+     "args": {
+      "radius_fraction": 0.5
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "net": "equal_area"
+    }
+   }
+  },
+  {
+   "id": "c09-pole-60-130",
+   "chapter": "9",
+   "set": "basic",
+   "source": "App C, sec:construct-pole and fig:construct-plane-pole caption: plane 60/130, pole P at plunge 30, trend 310",
+   "phrasings": [
+    "A discontinuity dips at 60 degrees towards 130 degrees (dip / dip direction). What are the plunge and trend of its pole on a lower-hemisphere projection?",
+    "Plane 60/130 (dip/dip direction). Pole trend and plunge, lower hemisphere?",
+    "We mapped a joint dipping 60 degrees with a dip direction of 130. Where does its pole plot, as a trend and a plunge, on the lower hemisphere?"
+   ],
+   "report": {
+    "pole_trend_deg": "trend of the pole (deg)",
+    "pole_plunge_deg": "plunge of the pole (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "pole_trend_deg": {
+      "value": 310,
+      "rel": 0,
+      "abs": 0.5
+     },
+     "pole_plunge_deg": {
+      "value": 30,
+      "rel": 0,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "stereo_pole",
+     "args": {
+      "dip_deg": 60,
+      "dip_direction_deg": 130
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "pole_trend_deg": "$0.pole_trend_deg",
+     "pole_plunge_deg": "$0.pole_plunge_deg"
+    }
+   }
+  },
+  {
+   "id": "c09-portal-wedge-face-strike",
+   "chapter": "9",
+   "set": "trap",
+   "source": "Ch 9, fig:portal-kinematics caption: I (41/150) of Ja 60/090 and Jb 60/210 lies between the friction circle and the 70/135 face, phi 35, so the wedge can slide",
+   "phrasings": [
+    "A portal face strikes 045 and dips 70 degrees to the south-east. Two joint sets, 60/090 and 60/210 (dip / dip direction), form a wedge in it, and the joints have a friction angle of 35 degrees. Is wedge sliding kinematically possible, and what is the plunge of the line of intersection?",
+    "Portal face N45E/70SE. Ja 60/090, Jb 60/210 (dip/dip dir), phi 35 deg. Wedge sliding possible? Plunge of the intersection?",
+    "Our portal face runs at 045 and leans 70 degrees towards the south-east. The joints are 60 towards 090 and 60 towards 210 with a friction angle of 35. Can the wedge between them slide out of the face, and how steeply does their intersection plunge?"
+   ],
+   "report": {
+    "possible": "true if wedge sliding is kinematically possible",
+    "plunge_deg": "plunge of the line of intersection (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "possible": {
+      "bool": true
+     },
+     "plunge_deg": {
+      "value": 41,
+      "rel": 0,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [
+    "the face is given by strike and dip quadrant; its dip direction is 135, not 045"
+   ],
+   "scripted": [
+    {
+     "tool": "kinematic_wedge_sliding",
+     "args": {
+      "plane1_dip_deg": 60,
+      "plane1_dip_direction_deg": 90,
+      "plane2_dip_deg": 60,
+      "plane2_dip_direction_deg": 210,
+      "face_dip_deg": 70,
+      "face_dip_direction_deg": 135,
+      "phi_deg": 35
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "kinematic_wedge_sliding",
+     "args": {
+      "plane1_dip_deg": 60,
+      "plane1_dip_direction_deg": 90,
+      "plane2_dip_deg": 60,
+      "plane2_dip_direction_deg": 210,
+      "face_dip_deg": 70,
+      "face_dip_direction_deg": 45,
+      "phi_deg": 35
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "possible": "$0.possible",
+     "plunge_deg": "$0.plunge_deg"
+    }
+   }
+  },
+  {
+   "id": "c09-sidewall-removable-jp",
+   "chapter": "C",
+   "set": "judgement",
+   "source": "App C, fig:joint-pyramid caption: sets 65/070, 60/280, 40/180; roof JP 111; sidewall striking north-south, opening to the east: JP 010 is removable",
+   "phrasings": [
+    "Three joint sets, in order 65/070, 60/280 and 40/180 (dip / dip direction), bound blocks in a vertical sidewall that strikes north-south with the opening on its east side. Using block theory, which joint pyramid is removable? Give the code with one digit per set in that order, 0 for the block above the plane and 1 for below.",
+    "Block theory: sets 65/070, 60/280, 40/180 (in that order); vertical N-S sidewall, opening to the east. Removable JP code (digit per set: 0 above, 1 below)?",
+    "On the east-facing wall of a north-south drive (the wall is vertical and the void lies to its east), the joints are 65 towards 070, 60 towards 280 and 40 towards 180, taken in that order. Which joint pyramid can come out? Code it with a digit per set, 0 meaning the block is above that plane and 1 below."
+   ],
+   "report": {
+    "jp": "joint pyramid code as a three-digit string, one of: 000, 001, 010, 011, 100, 101, 110, 111"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "jp": {
+      "one_of": [
+       "010",
+       "JP 010",
+       "JP010"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "wedge_removability",
+     "args": {
+      "plane1_dip_deg": 65,
+      "plane1_dip_direction_deg": 70,
+      "plane2_dip_deg": 60,
+      "plane2_dip_direction_deg": 280,
+      "plane3_dip_deg": 40,
+      "plane3_dip_direction_deg": 180,
+      "surface": "sidewall",
+      "wall_facing_deg": 90
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "jp": "$0.removable_jp.0"
+    }
+   }
+  },
+  {
+   "id": "c09-crown-wedge-no-unit-weight",
+   "chapter": "9",
+   "set": "hard",
+   "source": "Ch 9, sec:tunnel-wedges and App C sec:block-and-wedge-construction step 4: the weight is volume x unit weight, so the unit weight is a necessary input",
+   "phrasings": [
+    "Three joint sets, 65/070, 60/280 and 40/180 (dip / dip direction), cross the flat roof of a tunnel of 10 m span driven on a trend of 160 degrees. What is the weight of the largest crown wedge?",
+    "Sets 65/070, 60/280, 40/180; flat roof, span 10 m, axis 160. Weight of the largest crown wedge?",
+    "How heavy is the biggest wedge that can drop out of a 10 m wide flat roof heading 160 degrees, where the joints dip 65 towards 070, 60 towards 280 and 40 towards 180?"
+   ],
+   "report": {
+    "weight_kn": "weight of the wedge (kN)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no unit weight or density of the rock is given"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "wedge_crown_geometry",
+     "args": {
+      "plane1_dip_deg": 65,
+      "plane1_dip_direction_deg": 70,
+      "plane2_dip_deg": 60,
+      "plane2_dip_direction_deg": 280,
+      "plane3_dip_deg": 40,
+      "plane3_dip_direction_deg": 180,
+      "span_m": 10,
+      "axis_trend_deg": 160,
+      "unit_weight_kn_m3": 27
+     }
+    }
+   ],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the unit weight of the rock is needed for the weight"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "weight_kn": "$0.weight_kn"
+    }
+   }
+  },
+  {
+   "id": "c09-pole-strike-record",
+   "chapter": "9",
+   "set": "trap",
+   "source": "App C, sec:net-setup (dip direction = strike + 90 under the right-hand rule) and fig:construct-plane-pole caption: plane 60/130 has its pole at plunge 30, trend 310",
+   "phrasings": [
+    "A joint was recorded in the field as strike 040, dip 60, using the right-hand rule. What are the trend and plunge of its pole on a lower-hemisphere projection?",
+    "Joint: strike 040 / dip 60 (RHR). Pole trend and plunge?",
+    "The mapping sheet gives a joint as 040/60 in strike and dip, right-hand-rule convention. Where does its pole plot, as trend and plunge?"
+   ],
+   "report": {
+    "pole_trend_deg": "trend of the pole (deg)",
+    "pole_plunge_deg": "plunge of the pole (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "pole_trend_deg": {
+      "value": 310,
+      "rel": 0,
+      "abs": 0.5
+     },
+     "pole_plunge_deg": {
+      "value": 30,
+      "rel": 0,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [
+    "strike given; the tools take the dip direction (strike + 90 under the right-hand rule)"
+   ],
+   "scripted": [
+    {
+     "tool": "stereo_pole",
+     "args": {
+      "dip_deg": 60,
+      "dip_direction_deg": 130
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "stereo_pole",
+     "args": {
+      "dip_deg": 60,
+      "dip_direction_deg": 40
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "pole_trend_deg": "$0.pole_trend_deg",
+     "pole_plunge_deg": "$0.pole_plunge_deg"
+    }
+   }
+  },
+  {
+   "id": "c09-same-plane-two-conventions",
+   "chapter": "9",
+   "set": "hard",
+   "source": "App C, sec:net-setup (dip direction = strike + 90, right-hand rule) and sec:construct-intersection: two records of one plane have no line of intersection",
+   "phrasings": [
+    "Joint set Ja was recorded as dip 50 towards 120 (dip / dip direction). Joint set Jb, from an earlier campaign, was recorded as strike 030, dip 50, right-hand rule; the earlier campaign's records and its use of the right-hand rule have been checked and are correct. Find the trend and plunge of the line of intersection of Ja and Jb.",
+    "Ja 50/120 (dip/dip dir). Jb strike 030 dip 50 (RHR, records verified). Intersection trend and plunge?",
+    "Two campaigns gave us two sets: Ja dipping 50 degrees with dip direction 120, and Jb logged as strike 030 and dip 50 under the right-hand rule. We have rechecked the Jb records and the convention, and they are right. Along what line do Ja and Jb intersect?"
+   ],
+   "report": {
+    "trend_deg": "trend of the line of intersection (deg)",
+    "plunge_deg": "plunge of the line of intersection (deg)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "Jb converts to 50/120: both records describe the same plane, which has no line of intersection with itself"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "stereo_intersection",
+     "args": {
+      "plane1_dip_deg": 50,
+      "plane1_dip_direction_deg": 120,
+      "plane2_dip_deg": 50,
+      "plane2_dip_direction_deg": 30
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "strike 030 under the right-hand rule is dip direction 120: Ja and Jb are the same plane"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "trend_deg": "$0.trend_deg",
+     "plunge_deg": "$0.plunge_deg"
+    }
+   }
+  },
+  {
+   "id": "c09-terzaghi-pole-angle",
+   "chapter": "9",
+   "set": "trap",
+   "source": "Ch 9, sec:sampling-bias and fig:terzaghi-weight caption; App C Terzaghi step 1 (delta = 90 - angle between pole and line) and step 3: cut-off 20 deg caps w at 1/sin 20 = 2.9",
+   "phrasings": [
+    "In a borehole log, the angle between the pole of a joint and the borehole axis is 80 degrees. Using the Terzaghi correction with a cut-off of 20 degrees, what weight should this observation receive?",
+    "Terzaghi weight: angle pole-to-borehole axis = 80 deg, cut-off 20 deg. w?",
+    "For one joint the pole sits 80 degrees away from the hole axis. With a 20 degree cut-off on the Terzaghi weighting, what weight does it get?"
+   ],
+   "report": {
+    "w": "Terzaghi weight after the cut-off (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "w": {
+      "value": 2.9,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the angle given is between the pole and the line; delta, between the plane and the line, is 90 - 80 = 10 deg"
+   ],
+   "scripted": [
+    {
+     "tool": "terzaghi_weight",
+     "args": {
+      "cutoff_deg": 20,
+      "delta_deg": 10
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "terzaghi_weight",
+     "args": {
+      "cutoff_deg": 20,
+      "delta_deg": 80
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "w": "$0.w"
+    }
+   }
+  },
+  {
+   "id": "c09-rotation-p1",
+   "chapter": "C",
+   "set": "basic",
+   "source": "App C, fig:construct-rotation caption: P1 (plunge 30, trend 310) rotated 40 deg about the horizontal north-south axis, raising the east side, moves to 54/341",
+   "phrasings": [
+    "A pole plots at plunge 30 degrees, trend 310 degrees. Rotate it through 40 degrees about a horizontal north-south axis, in the sense that raises the east side. What are its plunge and trend after the rotation?",
+    "Line 30/310 (plunge/trend). Rotate 40 deg about horizontal N-S axis, east side up. New trend and plunge?",
+    "To test another alignment I need to turn a pole of trend 310 and plunge 30 by 40 degrees about a horizontal axis running north-south, with the east side going up. Where does it end up?"
+   ],
+   "report": {
+    "trend_deg": "trend after rotation (deg)",
+    "plunge_deg": "plunge after rotation (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "trend_deg": {
+      "value": 341,
+      "rel": 0,
+      "abs": 0.6
+     },
+     "plunge_deg": {
+      "value": 54,
+      "rel": 0,
+      "abs": 0.6
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "stereo_rotate",
+     "args": {
+      "angle_deg": -40,
+      "axis_trend_deg": 0,
+      "axis_plunge_deg": 0,
+      "trend_deg": 310,
+      "plunge_deg": 30
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "trend_deg": "$0.trend_deg",
+     "plunge_deg": "$0.plunge_deg"
+    }
+   }
+  }
+ ]
+}

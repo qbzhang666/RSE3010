@@ -1,0 +1,510 @@
+{
+ "week": 4,
+ "tasks": [
+  {
+   "id": "c12-poor-blasting-disturbance",
+   "chapter": "12",
+   "set": "trap",
+   "source": "Ch 12, Table tab:Dfactor (poor quality drill-and-blast, D = 0.8) and Table tab:modulus_comparison, D = 0.8: m_b 1.879, sigma_cm 6.58 MPa, E_m (Hoek-Diederichs generalised) 6.1 GPa",
+   "phrasings": [
+    "A tunnel in sandstone (sigma_ci 110 MPa, m_i 17, GSI 63, intact modulus 30 GPa) is excavated by uncontrolled production blasting that causes significant damage to the surrounding rock. Determine m_b, the rock mass uniaxial compressive strength and the rock mass modulus from the generalised Hoek-Diederichs relation for the rock around the opening.",
+    "Sandstone, sigma_ci 110 MPa, mi 17, GSI 63, Ei 30 GPa. Poor-quality drill and blast, uncontrolled production blasting. mb, sigma_cm and Em (HD generalised) for the rock around the tunnel?",
+    "The contractor's drill-and-blast has been poor: uncontrolled production rounds with plenty of overbreak and damage. For the sandstone around the tunnel (sigma_ci 110 MPa, m_i 17, GSI 63, E_i 30 GPa), what are m_b, sigma_cm and the generalised Hoek-Diederichs modulus?"
+   ],
+   "report": {
+    "mb": "rock mass constant m_b (-)",
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)",
+    "em_gpa": "rock mass modulus, Hoek-Diederichs generalised (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mb": {
+      "value": 1.879,
+      "rel": 0.01
+     },
+     "sigma_cm_mpa": {
+      "value": 6.58,
+      "rel": 0.01
+     },
+     "em_gpa": {
+      "value": 6.1,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the excavation method sets D = 0.8 (poor production blasting); a literal reader leaves D = 0"
+   ],
+   "scripted": [
+    {
+     "tool": "rock_mass_disturbance_factor",
+     "args": {
+      "excavation": "poor_blasting"
+     }
+    },
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0.8
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0.8
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mb": "$1.mb",
+     "sigma_cm_mpa": "$1.sigma_cm_mpa",
+     "em_gpa": "$2.em_gpa"
+    }
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "mb": "$0.mb",
+     "sigma_cm_mpa": "$0.sigma_cm_mpa",
+     "em_gpa": "$1.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-sandstone-hb-constants",
+   "chapter": "12",
+   "set": "basic",
+   "source": "Ch 12, Table tab:modulus_comparison, D = 0: m_b 4.535, s 0.01639, a_HB 0.502, sigma_cm 13.95 MPa",
+   "phrasings": [
+    "A sandstone rock mass has an intact uniaxial compressive strength of 110 MPa, Hoek-Brown constant m_i = 17 and a Geological Strength Index of 63. Taking the disturbance factor D = 0, determine the generalised Hoek-Brown constants m_b, s and a and the uniaxial compressive strength of the rock mass.",
+    "Generalised HB: sigma_ci = 110 MPa, mi = 17, GSI = 63, D = 0. Give mb, s, a and sigma_cm.",
+    "We have sandstone with sigma_ci of 110 MPa, m_i of 17 and GSI 63, and we're assuming no excavation disturbance (D = 0). What are the rock mass constants m_b, s and a_HB, and what's the rock mass UCS?"
+   ],
+   "report": {
+    "mb": "rock mass constant m_b (-)",
+    "s": "rock mass constant s (-)",
+    "a_hb": "exponent a_HB (-)",
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mb": {
+      "value": 4.535,
+      "rel": 0.01
+     },
+     "s": {
+      "value": 0.01639,
+      "rel": 0.01
+     },
+     "a_hb": {
+      "value": 0.502,
+      "rel": 0.01
+     },
+     "sigma_cm_mpa": {
+      "value": 13.95,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mb": "$0.mb",
+     "s": "$0.s",
+     "a_hb": "$0.a_hb",
+     "sigma_cm_mpa": "$0.sigma_cm_mpa"
+    }
+   }
+  },
+  {
+   "id": "appe-mi-granodiorite",
+   "chapter": "E",
+   "set": "basic",
+   "source": "App E, Table tab:mi: granodiorite m_i = 29",
+   "phrasings": [
+    "What value of the Hoek-Brown constant m_i does the book's table of material constants give for intact granodiorite?",
+    "Hoek-Brown m_i, granodiorite, typical value?",
+    "We have fresh granodiorite core but no triaxial tests yet. What m_i should I take from the typical-constants table for a first Hoek-Brown envelope?"
+   ],
+   "report": {
+    "mi": "Hoek-Brown constant m_i (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mi": {
+      "value": 29,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "constants_hb_mi",
+     "args": {
+      "rock_type": "granodiorite"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mi": "$0.mi"
+    }
+   }
+  },
+  {
+   "id": "c12-modulus-primary-relation",
+   "chapter": "12",
+   "set": "judgement",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability: the generalised Hoek-Diederichs expression is the primary estimate wherever E_i, GSI and D are available; the others are comparisons",
+   "phrasings": [
+    "The intact modulus of the sandstone has been measured (30 GPa), GSI is 63 and D is 0; RMR 60 is also available. Which modulus relation should supply the design value of E_m: Hoek-Diederichs generalised, Hoek-Diederichs simplified, the GSI and sigma_ci expression, Bieniawski, or Serafim-Pereira?",
+    "Ei measured, GSI and D known, RMR also logged. Primary Em relation? (HD generalised / HD simplified / GSI-sigma_ci / Bieniawski / Serafim-Pereira)",
+    "We've got a lab E_i of 30 GPa, GSI 63, D = 0 and an RMR of 60. Of the five modulus expressions in the chapter, which one do we adopt for design and report the others beside it?"
+   ],
+   "report": {
+    "relation": "one of: hd_generalised, hd_simplified, gsi_sigma_ci, bieniawski, serafim_pereira"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "relation": {
+      "one_of": [
+       "hd_generalised",
+       "hd generalized",
+       "Hoek-Diederichs generalised",
+       "Hoek-Diederichs generalized",
+       "generalised Hoek-Diederichs",
+       "generalized Hoek-Diederichs",
+       "Hoek and Diederichs generalised",
+       "Hoek and Diederichs generalized",
+       "generalised Hoek and Diederichs",
+       "generalized Hoek and Diederichs",
+       "Hoek-Diederichs (2006) generalised",
+       "Hoek-Diederichs (2006) generalized",
+       "generalised",
+       "generalized"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "modulus_estimates_compare",
+     "args": {
+      "gsi": 63,
+      "d": 0,
+      "ei_gpa": 30,
+      "sigma_ci_mpa": 110,
+      "rmr": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "relation": "hd_generalised"
+    }
+   }
+  },
+  {
+   "id": "appe-granite-implausible-value",
+   "chapter": "E",
+   "set": "judgement",
+   "source": "App E, Table tab:intact-props: granite sigma_ci 100-250 MPa, E_i 40-70 GPa; the table identifies an implausible value",
+   "phrasings": [
+    "A laboratory reports an intact granite with a uniaxial compressive strength of 320 MPa and a Young's modulus of 55 GPa. Against the book's indicative ranges, which of the two values is implausible? Answer sigma_ci or ei.",
+    "Granite lab results: UCS 320 MPa, Ei 55 GPa. Which one falls outside the typical range, sigma_ci or ei?",
+    "We got granite test results back: strength 320 MPa and modulus 55 GPa. One of them looks off against the typical table. Is it the strength (sigma_ci) or the modulus (ei)?"
+   ],
+   "report": {
+    "implausible": "one of: sigma_ci, ei"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "implausible": {
+      "one_of": [
+       "sigma_ci",
+       "sigma_ci_mpa",
+       "sigma ci",
+       "UCS",
+       "uniaxial compressive strength",
+       "compressive strength",
+       "strength"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "constants_intact_rock",
+     "args": {
+      "rock_type": "granite",
+      "sigma_ci_mpa": 320,
+      "ei_gpa": 55
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "implausible": "$0.implausible.0"
+    }
+   }
+  },
+  {
+   "id": "appe-mi-limestone-no-texture",
+   "chapter": "E",
+   "set": "hard",
+   "source": "App E, Table tab:mi: limestone is listed by texture, crystalline 12 and micritic 9",
+   "phrasings": [
+    "What Hoek-Brown m_i does the book's table of material constants give for limestone?",
+    "m_i for limestone, from the typical-constants table?",
+    "The tunnel is in limestone. Which m_i should I take from the book's table for the Hoek-Brown envelope?"
+   ],
+   "report": {
+    "mi": "Hoek-Brown constant m_i (-)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "the table gives two limestone values by texture (crystalline 12, micritic 9); the texture is not stated"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "constants_hb_mi",
+     "args": {
+      "rock_type": "crystalline limestone"
+     }
+    }
+   ],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "texture of the limestone needed: crystalline (12) or micritic (9)"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "mi": "$0.mi"
+    }
+   }
+  },
+  {
+   "id": "appe-mi-micritic-limestone",
+   "chapter": "E",
+   "set": "trap",
+   "source": "App E, Table tab:mi: limestone, micritic, m_i = 9 (crystalline 12)",
+   "phrasings": [
+    "The tunnel passes through a fine-grained micritic limestone. What Hoek-Brown m_i does the table of material constants give for it?",
+    "m_i for micrite (micritic limestone)?",
+    "The core logs describe the rock as a micritic limestone, very fine grained. Which m_i should I start from in the Hoek-Brown criterion?"
+   ],
+   "report": {
+    "mi": "Hoek-Brown constant m_i (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "mi": {
+      "value": 9,
+      "abs": 0.5
+     }
+    }
+   },
+   "traps": [
+    "limestone is tabulated by texture; the plain name 'limestone' does not select a row"
+   ],
+   "scripted": [
+    {
+     "tool": "constants_hb_mi",
+     "args": {
+      "rock_type": "micritic limestone"
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "constants_hb_mi",
+     "args": {
+      "rock_type": "limestone"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "mi": "$0.mi"
+    }
+   }
+  },
+  {
+   "id": "c12-tbm-redesign-disturbance",
+   "chapter": "12",
+   "set": "trap",
+   "source": "Ch 12, Table tab:Dfactor (TBM excavation, D = 0) and Table tab:modulus_comparison, D = 0: sigma_cm 13.95 MPa, E_m (Hoek-Diederichs generalised) 17.6 GPa",
+   "phrasings": [
+    "The design basis for a sandstone tunnel (sigma_ci 110 MPa, m_i 17, GSI 63, E_i 30 GPa) carried a disturbance factor of 0.8, set for the original poor-quality drill-and-blast scheme. The tunnel will now be bored by a TBM. Determine the rock mass uniaxial compressive strength and the generalised Hoek-Diederichs modulus for the TBM drive.",
+    "Old basis: D = 0.8 for drill and blast. New method: TBM. Sandstone sigma_ci 110 MPa, mi 17, GSI 63, Ei 30 GPa. sigma_cm and Em (HD generalised) for the bored tunnel?",
+    "We switched from drill-and-blast to a TBM. The parameter sheet still says D = 0.8 from the blasting design. With sigma_ci 110 MPa, m_i 17, GSI 63 and E_i 30 GPa, what rock mass UCS and generalised Hoek-Diederichs modulus should go into the TBM tunnel design?"
+   ],
+   "report": {
+    "sigma_cm_mpa": "rock mass uniaxial compressive strength (MPa)",
+    "em_gpa": "rock mass modulus, Hoek-Diederichs generalised (GPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": {
+      "value": 13.95,
+      "rel": 0.01
+     },
+     "em_gpa": {
+      "value": 17.6,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "the D = 0.8 of the old blasting design no longer applies; TBM excavation takes D = 0"
+   ],
+   "scripted": [
+    {
+     "tool": "rock_mass_disturbance_factor",
+     "args": {
+      "excavation": "tbm"
+     }
+    },
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "rock_mass_strength",
+     "args": {
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "gsi": 63,
+      "d": 0.8
+     }
+    },
+    {
+     "tool": "modulus_hd_generalised",
+     "args": {
+      "ei_gpa": 30,
+      "gsi": 63,
+      "d": 0.8
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": "$1.sigma_cm_mpa",
+     "em_gpa": "$2.em_gpa"
+    }
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "sigma_cm_mpa": "$0.sigma_cm_mpa",
+     "em_gpa": "$1.em_gpa"
+    }
+   }
+  },
+  {
+   "id": "c12-bieniawski-poor-rock",
+   "chapter": "12",
+   "set": "hard",
+   "source": "Ch 12, sec:rock-mass-strength-and-deformability: Bieniawski E_m = 2 RMR - 100 holds for RMR > 50 only",
+   "phrasings": [
+    "Using Bieniawski's linear relation between rock mass modulus and RMR, estimate the deformation modulus of a rock mass rated RMR 42.",
+    "Bieniawski Em from RMR = 42?",
+    "The logging gives an RMR of 42 for the weathered siltstone. What deformation modulus does Bieniawski's expression E_m = 2 RMR - 100 give?"
+   ],
+   "report": {
+    "em_gpa": "rock mass modulus from the Bieniawski relation (GPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "RMR 42 is outside the validity of the Bieniawski relation (RMR > 50)"
+   ],
+   "scripted": [],
+   "naive": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "Bieniawski's relation applies only for RMR > 50; Serafim-Pereira extends to poorer rock"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "em_gpa": -16
+    },
+    "note": "a literal reader evaluates the printed relation 2 RMR - 100 at RMR 42 by hand; the tool itself refuses the literal call (RMR > 50)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# run_imac.sh runs under bash on macOS; a CRLF checkout on Windows (core.autocrlf) would break it after Dropbox syncs it
+*.sh text eol=lf

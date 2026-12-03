@@ -1,0 +1,504 @@
+{
+ "week": 7,
+ "tasks": [
+  {
+   "id": "c16-gsi30-plastic-radius-units",
+   "chapter": "16",
+   "set": "trap",
+   "source": "Ch 16, sec:ccm-worked-example-section and fig:r3d-plastic-zone: unsupported R_p = 11.17 m (2.35a), u_max 126.9 mm",
+   "phrasings": [
+    "Unsupported circular tunnel, radius 4.75 m, far-field stress 16 900 kPa (hydrostatic). Rock mass modulus 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees, cohesion 1720 kPa. How far does the plastic zone extend from the tunnel centre, and how much does the wall converge?",
+    "p0 = 16900 kPa, a = 4.75 m, Em = 2.12 GPa, nu = 0.22, phi = 23.8 deg, c = 1720 kPa, no support. Plastic radius and wall displacement?",
+    "With no support at all, what plastic radius and closure would a 4.75 m radius tunnel show in ground with modulus 2.12 GPa, nu 0.22, friction angle 23.8 degrees and cohesion 1,720 kPa, under a hydrostatic stress of 16,900 kPa?"
+   ],
+   "report": {
+    "rp_m": "plastic radius measured from the tunnel centre (m)",
+    "u_mm": "wall convergence (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "rp_m": {
+      "value": 11.17,
+      "rel": 0.02
+     },
+     "u_mm": {
+      "value": 126.9,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "stresses in kPa; the tools take MPa"
+   ],
+   "scripted": [
+    {
+     "tool": "ccm_ground_reaction",
+     "args": {
+      "p0_mpa": 16.9,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 2.12,
+      "phi_deg": 23.8,
+      "c_mpa": 1.72
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "ccm_ground_reaction",
+     "args": {
+      "p0_mpa": 16900,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 2.12,
+      "phi_deg": 23.8,
+      "c_mpa": 1720
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "rp_m": "$0.rp_m",
+     "u_mm": "$0.u_mm"
+    }
+   }
+  },
+  {
+   "id": "c18-split-set-pattern-stiffness",
+   "chapter": "18",
+   "set": "hard",
+   "source": "Appendix E (backmatter/appendix-g-material-constants.tex l.254-256): the expressions of sec:grc-scc-appendix do not treat friction and energy-absorbing bolts, whose stiffness is taken from the load-displacement response measured in pull-out tests; Ch 18 l.165-166: the tie expressions are strictly those of a point-anchored bolt; Ch 18 sec:bolt-types: split sets are continuously frictionally coupled",
+   "phrasings": [
+    "Split sets 39 mm in diameter and 2.4 m long, rated at 100 kN each, are installed on a 1.2 m by 1.2 m pattern. Treating the pattern as an equivalent boundary support with the bolt tie expression (steel modulus 200 GPa, anchor and plate deformation neglected), what support stiffness does it provide and at what displacement does it reach its capacity?",
+    "Split sets: 39 mm dia, 2.4 m long, 100 kN, 1.2 m x 1.2 m pattern, E = 200 GPa, Q = 0. Tie-expression k_s and u_sm of the pattern?",
+    "We're putting 2.4 m split sets (39 mm tube, 100 kN rating) in on a 1.2 m square grid. Can you work out their support stiffness and elastic displacement limit from the usual bolt tie formula, taking 200 GPa steel and ignoring plate and anchor give, so we can plot them with the shotcrete?"
+   ],
+   "report": {
+    "ks_mpa_per_m": "support stiffness of the pattern (MPa/m)",
+    "usm_mm": "displacement at capacity (mm)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "split sets are friction bolts: the point-anchored tie expression does not treat them; their stiffness comes from pull-out tests"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "bolt_pattern_scc",
+     "args": {
+      "t_bf_kn": 100,
+      "s_c_m": 1.2,
+      "s_l_m": 1.2,
+      "l_b_m": 2.4,
+      "d_b_mm": 39,
+      "e_b_gpa": 200,
+      "q_m_per_mn": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "the tie expression is for point-anchored bars; friction bolt stiffness must come from pull-out load-displacement tests"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "ks_mpa_per_m": "$0.ks_mpa_per_m",
+     "usm_mm": "$0.usm_mm"
+    }
+   }
+  },
+  {
+   "id": "c18-bolt-pattern-scc",
+   "chapter": "18",
+   "set": "basic",
+   "source": "Ch 18, Table tab:support-element-scc, bolts (d_b 25 mm, L_b 4 m, T_bf 200 kN, E_b 200 GPa, 1.5 m square pattern, Q = 0): p_sm 0.089 MPa, k_s 10.9 MPa/m, u_sm 8.1 mm",
+   "phrasings": [
+    "Pattern bolts of 25 mm diameter, 4 m free length, 200 kN capacity and steel modulus 200 GPa are installed at 1.5 m circumferentially and 1.5 m longitudinally. Taking the anchor and plate constant Q as zero, what are the maximum support pressure, the support stiffness and the displacement at which the pattern reaches its capacity?",
+    "Bolts: d_b = 25 mm, L_b = 4 m, T_bf = 200 kN, E_b = 200 GPa, s_c = s_l = 1.5 m, Q = 0. Give p_sm, k_s and u_sm.",
+    "We want to put our bolt pattern on the same axes as the other supports. The bars are 25 mm, 4 m long between anchor and plate, rated at 200 kN, E = 200 GPa, on a 1.5 m by 1.5 m grid, and we'll ignore the anchor and plate deformation (Q = 0). What support pressure, stiffness and elastic displacement limit does that give?"
+   ],
+   "report": {
+    "psm_mpa": "maximum support pressure (MPa)",
+    "ks_mpa_per_m": "support stiffness (MPa/m)",
+    "usm_mm": "displacement at capacity (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "psm_mpa": {
+      "value": 0.089,
+      "rel": 0.01
+     },
+     "ks_mpa_per_m": {
+      "value": 10.9,
+      "rel": 0.01
+     },
+     "usm_mm": {
+      "value": 8.1,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "bolt_pattern_scc",
+     "args": {
+      "t_bf_kn": 200,
+      "s_c_m": 1.5,
+      "s_l_m": 1.5,
+      "l_b_m": 4,
+      "d_b_mm": 25,
+      "e_b_gpa": 200,
+      "q_m_per_mn": 0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "psm_mpa": "$0.psm_mpa",
+     "ks_mpa_per_m": "$0.ks_mpa_per_m",
+     "usm_mm": "$0.usm_mm"
+    }
+   }
+  },
+  {
+   "id": "c16-profile-choice",
+   "chapter": "16",
+   "set": "judgement",
+   "source": "Ch 16, sec:scc-and-ldp: the Vlachopoulos-Diederichs profile scales with R_p/a, Panet's does not",
+   "phrasings": [
+    "In weak ground where the plastic zone will reach about twice the tunnel radius, which longitudinal deformation profile should be used to set the convergence at installation: Vlachopoulos-Diederichs or Panet? Answer with the name.",
+    "Plastic radius about 2a. Which LDP accounts for that: Vlachopoulos and Diederichs, or Panet?",
+    "We expect R_p/a near 2. Between Panet's profile and the Vlachopoulos-Diederichs profile, which one reflects the size of the plastic zone when estimating u_s0?"
+   ],
+   "report": {
+    "profile": "one of: vlachopoulos_diederichs, panet"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "profile": {
+      "one_of": [
+       "vlachopoulos_diederichs",
+       "Vlachopoulos-Diederichs",
+       "Vlachopoulos and Diederichs",
+       "vlachopoulos diederichs"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "ccm_longitudinal_profile",
+     "args": {
+      "x_m": 0,
+      "a_m": 4.75,
+      "rp_over_a": 2.0
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "profile": "vlachopoulos_diederichs"
+    }
+   }
+  },
+  {
+   "id": "c18-role-chain-link-mesh",
+   "chapter": "18",
+   "set": "judgement",
+   "source": "Ch 18, sec:reinforcement-vs-support: mesh and straps are retention, holding loose material between other elements",
+   "phrasings": [
+    "Chain-link mesh is pinned under the bolt plates across a tunnel crown. Is it acting as reinforcement, support or retention? Answer with one word.",
+    "Chain-link mesh between bolts: reinforcement, support or retention?",
+    "In our support specification the chain-link mesh is listed with the bolts. Functionally, which of the three is it: reinforcement, support or retention?"
+   ],
+   "report": {
+    "role": "one of: reinforcement, support, retention"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "role": {
+      "one_of": [
+       "retention",
+       "surface retention",
+       "retaining",
+       "retention element",
+       "retain"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "support_element_role",
+     "args": {
+      "element": "mesh"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "role": "$0.role"
+    }
+   }
+  },
+  {
+   "id": "c18-steel-sets-area-mm2",
+   "chapter": "18",
+   "set": "trap",
+   "source": "Ch 18, Table tab:support-element-scc, steel sets (A_s 50 cm2, 275 MPa, 200 GPa, s 1.0 m, a 4.75 m): p_sm 0.29 MPa, k_s 44.3 MPa/m",
+   "phrasings": [
+    "Steel sets with a cross-sectional area of 5000 mm2, yield stress 275 MPa and modulus 200 GPa are placed at 1.0 m spacing in a tunnel of radius 4.75 m. Assuming full blocking, what maximum support pressure and stiffness do they provide?",
+    "Sets: A_s = 5000 mm2, sigma_ys = 275 MPa, E_s = 200 GPa, s = 1.0 m, a = 4.75 m, fully blocked. p_sm and k_s?",
+    "Our arches have a section area of 5,000 square millimetres, 275 MPa steel with E = 200 GPa, set at one metre centres in a 4.75 m radius tunnel. If they're well blocked, what support pressure and stiffness do we get?"
+   ],
+   "report": {
+    "psm_mpa": "maximum support pressure (MPa)",
+    "ks_mpa_per_m": "support stiffness (MPa/m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "psm_mpa": {
+      "value": 0.29,
+      "rel": 0.02
+     },
+     "ks_mpa_per_m": {
+      "value": 44.3,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "area in mm2; the tool takes cm2 (5000 mm2 = 50 cm2)"
+   ],
+   "scripted": [
+    {
+     "tool": "support_steel_set_scc",
+     "args": {
+      "a_m": 4.75,
+      "a_s_cm2": 50,
+      "sigma_ys_mpa": 275,
+      "spacing_m": 1.0,
+      "e_s_gpa": 200
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "support_steel_set_scc",
+     "args": {
+      "a_m": 4.75,
+      "a_s_cm2": 5000,
+      "sigma_ys_mpa": 275,
+      "spacing_m": 1.0,
+      "e_s_gpa": 200
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "psm_mpa": "$0.psm_mpa",
+     "ks_mpa_per_m": "$0.ks_mpa_per_m"
+    }
+   }
+  },
+  {
+   "id": "c16-deep-gsi60-diameter",
+   "chapter": "16",
+   "set": "trap",
+   "source": "Ch 16, sec:ccm-worked-example-section, Table tab:ccm-worked-example: GSI 60, FoS 4.3, u_max 9.97 mm",
+   "phrasings": [
+    "A 9.5 m diameter circular tunnel is driven at 650 m depth where the in-situ stress is hydrostatic at 16.9 MPa. Rock mass: E_m 13.52 GPa, nu 0.22, phi 31.5 degrees, c 2.85 MPa. A 0.5 m concrete lining (60 MPa, 40 GPa, nu 0.25) goes in 3 m behind the face. With the convergence-confinement method and the Vlachopoulos-Diederichs profile, give the unsupported convergence and the lining factor of safety.",
+    "Tunnel diameter 9.5 m, p0 = 16.9 MPa, Em = 13.52 GPa, nu = 0.22, phi = 31.5 deg, c = 2.85 MPa; 500 mm concrete ring (fcc 60 MPa, Ec 40 GPa, nu 0.25) at 3 m from the face. What are u_max and the FoS of the ring?",
+    "Our bored diameter is 9.5 m. Ground: hydrostatic 16.9 MPa, modulus 13.52 GPa, Poisson 0.22, friction 31.5 degrees, cohesion 2.85 MPa. We put in a 0.5 m lining of 60 MPa concrete (E 40 GPa, nu 0.25) three metres back from the face. Report the maximum convergence without support and the factor of safety of the lining."
+   ],
+   "report": {
+    "u_max_mm": "unsupported convergence of the wall (mm)",
+    "fos": "factor of safety of the lining (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "u_max_mm": {
+      "value": 9.97,
+      "rel": 0.02
+     },
+     "fos": {
+      "value": 4.29,
+      "rel": 0.03
+     }
+    }
+   },
+   "traps": [
+    "diameter given; the tools take the radius"
+   ],
+   "scripted": [
+    {
+     "tool": "ccm_analyse",
+     "args": {
+      "p0_mpa": 16.9,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 13.52,
+      "phi_deg": 31.5,
+      "c_mpa": 2.85,
+      "install_distance_m": 3,
+      "ring_t_m": 0.5,
+      "ring_fcc_mpa": 60,
+      "ring_ec_gpa": 40,
+      "ring_nu_c": 0.25
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "ccm_analyse",
+     "args": {
+      "p0_mpa": 16.9,
+      "a_m": 9.5,
+      "nu": 0.22,
+      "em_gpa": 13.52,
+      "phi_deg": 31.5,
+      "c_mpa": 2.85,
+      "install_distance_m": 3,
+      "ring_t_m": 0.5,
+      "ring_fcc_mpa": 60,
+      "ring_ec_gpa": 40,
+      "ring_nu_c": 0.25
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "u_max_mm": "$0.u_max_mm",
+     "fos": "$0.fos"
+    }
+   }
+  },
+  {
+   "id": "c16-anisotropic-field",
+   "chapter": "16",
+   "set": "hard",
+   "source": "Ch 16, sec:analytical-assumptions and tab:analytical-components: the elasto-plastic solution assumes a circular opening in a hydrostatic field",
+   "phrasings": [
+    "Use the convergence-confinement method to find the lining factor of safety for a circular tunnel of radius 4.75 m where the vertical stress is 8 MPa and the horizontal stress is 20 MPa. Rock mass: E_m 2.12 GPa, nu 0.22, phi 23.8 degrees, c 1.72 MPa; 0.5 m concrete lining (60 MPa, 40 GPa, nu 0.25) installed 3 m behind the face.",
+    "CCM please: a = 4.75 m, sigma_v = 8 MPa, sigma_h = 20 MPa, Em = 2.12 GPa, nu = 0.22, phi = 23.8 deg, c = 1.72 MPa, 500 mm ring of 60 MPa concrete (Ec 40 GPa, nu 0.25) at 3 m. FoS?",
+    "Our deep tunnel (radius 4.75 m) sits where the horizontal stress, 20 MPa, is two and a half times the vertical, 8 MPa. With E_m 2.12 GPa, nu 0.22, friction 23.8 degrees, cohesion 1.72 MPa and a 0.5 m lining of 60 MPa concrete (E 40 GPa, nu 0.25) placed 3 m back, what factor of safety does the convergence-confinement method give?"
+   ],
+   "report": {
+    "fos": "factor of safety of the lining (-)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "k = 2.5: the closed-form method assumes a hydrostatic field"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "ccm_analyse",
+     "args": {
+      "p0_mpa": 14.0,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 2.12,
+      "phi_deg": 23.8,
+      "c_mpa": 1.72,
+      "install_distance_m": 3,
+      "ring_t_m": 0.5,
+      "ring_fcc_mpa": 60,
+      "ring_ec_gpa": 40,
+      "ring_nu_c": 0.25
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "the method assumes k = 1; k = 2.5 needs a numerical model"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "fos": "$0.fos"
+    }
+   }
+  },
+  {
+   "id": "c16-deep-gsi30-fos",
+   "chapter": "16",
+   "set": "basic",
+   "source": "Ch 16, sec:ccm-worked-example-section, Table tab:ccm-worked-example: GSI 30, FoS 2.8, p_eq 2.27 MPa, u_s0 62.0 mm",
+   "phrasings": [
+    "A circular tunnel of radius 4.75 m sits in a hydrostatic stress field of 16.9 MPa. The rock mass has E_m = 2.12 GPa, Poisson's ratio 0.22, friction angle 23.8 degrees and cohesion 1.72 MPa. A 0.5 m concrete lining (strength 60 MPa, modulus 40 GPa, Poisson's ratio 0.25) is installed 3 m behind the face. Using the convergence-confinement method with the Vlachopoulos-Diederichs profile, what are the factor of safety of the lining, the equilibrium support pressure and the convergence before the lining acts?",
+    "Convergence-confinement check please: p0 = 16.9 MPa, a = 4.75 m, nu = 0.22, Em = 2.12 GPa, phi = 23.8 deg, c = 1.72 MPa. Support: 500 mm concrete ring, fcc 60 MPa, Ec 40 GPa, nu_c 0.25, placed 3 m from the face. Give FoS, p_eq and u_s0.",
+    "For the GSI 30 case of a deep tunnel (radius 4.75 m, p0 16.9 MPa, rock mass modulus 2.12 GPa, nu 0.22, phi 23.8 degrees, c 1.72 MPa), the lining is 0.5 m of 60 MPa concrete with E = 40 GPa and nu = 0.25, cast 3 m behind the face. I need the lining's factor of safety, the pressure at equilibrium and how much the wall has already moved when the lining starts to carry load."
+   ],
+   "report": {
+    "fos": "factor of safety of the lining (-)",
+    "p_eq_mpa": "equilibrium support pressure (MPa)",
+    "us0_mm": "convergence before the support acts (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "fos": {
+      "value": 2.78,
+      "rel": 0.03
+     },
+     "p_eq_mpa": {
+      "value": 2.27,
+      "rel": 0.02
+     },
+     "us0_mm": {
+      "value": 62.0,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "ccm_analyse",
+     "args": {
+      "p0_mpa": 16.9,
+      "a_m": 4.75,
+      "nu": 0.22,
+      "em_gpa": 2.12,
+      "phi_deg": 23.8,
+      "c_mpa": 1.72,
+      "install_distance_m": 3,
+      "ring_t_m": 0.5,
+      "ring_fcc_mpa": 60,
+      "ring_ec_gpa": 40,
+      "ring_nu_c": 0.25
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "fos": "$0.fos",
+     "p_eq_mpa": "$0.p_eq_mpa",
+     "us0_mm": "$0.us0_mm"
+    }
+   }
+  }
+ ]
+}

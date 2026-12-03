@@ -1,0 +1,5 @@
+# Students' filled sheets and audit logs, instructor answer keys, benchmark runs
+work/
+keys/
+runs/
+__pycache__/

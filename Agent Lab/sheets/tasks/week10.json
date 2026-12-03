@@ -1,0 +1,512 @@
+{
+ "week": 10,
+ "tasks": [
+  {
+   "id": "c03-lining-combined-factor",
+   "chapter": "3",
+   "set": "basic",
+   "source": "Ch 3, Table tab:sus-emission-factors: C50 598 kgCO2e/m3, 135 kg/m3 of reinforcement at 1.58 kgCO2e/kg, reinforced lining combined 811 kgCO2e/m3",
+   "phrasings": [
+    "A segmental lining is cast from C50 concrete with a product-stage factor of 598 kgCO2e per cubic metre and reinforced with 135 kg of steel per cubic metre of concrete; the steel factor is 1.58 kgCO2e per kg. What is the combined A1-A3 factor of the reinforced lining per cubic metre?",
+    "C50 at 598 kgCO2e/m3, rebar 135 kg/m3 at 1.58 kgCO2e/kg. Combined lining factor per m3?",
+    "Our segments use C50 (598 kgCO2e/m3) with 135 kg/m3 of reinforcement, and the reinforcement factor is 1.58 kgCO2e/kg. What single carbon factor per cubic metre should I use for the reinforced lining?"
+   ],
+   "report": {
+    "factor_kgco2e_m3": "combined A1-A3 factor of the reinforced lining (kgCO2e/m3)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "factor_kgco2e_m3": {
+      "value": 811,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "carbon_lining_factor",
+     "args": {
+      "concrete_factor_kgco2e_m3": 598,
+      "rebar_content_kg_m3": 135,
+      "steel_factor_kgco2e_kg": 1.58
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "factor_kgco2e_m3": "$0.factor_kgco2e_m3"
+    }
+   }
+  },
+  {
+   "id": "c03-resilience-no-window",
+   "chapter": "3",
+   "set": "hard",
+   "source": "Ch 3, sec:resilience-assessment (line 382): the index has to be quoted with its recovery window, on which it depends (fig:sus-functionality, which plots R against T as a free variable)",
+   "phrasings": [
+    "An event leaves a tunnel at 35% of its service. Restoration starts 45 days after the event and returns full service linearly over 120 days. What is the resilience index of this restoration?",
+    "Residual 0.35, delay 45 d, 120 d linear back to full service. Resilience index R?",
+    "Our restoration plan: service drops to 35%, crews start on day 45, and full service is back 120 days after that, linearly. What resilience index does the plan achieve?"
+   ],
+   "report": {
+    "r_index": "resilience index (-)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no recovery window given; R depends on it"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "resilience_index",
+     "args": {
+      "residual": 0.35,
+      "delay_d": 45,
+      "duration_d": 120,
+      "final": 1.0,
+      "window_d": 165
+     }
+    }
+   ],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the recovery window T is needed; R depends on it. Taking T as the recovery period itself (165 d, as some loss-integral conventions do) is not accepted: the book treats T as a chosen window"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "r_index": "$0.r_index"
+    }
+   }
+  },
+  {
+   "id": "c27-rate-as-fraction",
+   "chapter": "27",
+   "set": "trap",
+   "source": "Ch 27, fig:discounting (right) and discounting.csv at r = 4 per cent: PV_repair 2.21193 < PV_reline 2.57036; the caption's ranking reversal at about 3 per cent",
+   "phrasings": [
+    "Over a 100-year horizon, compare a repair costing 1 unit now and every 15 years thereafter with a relining costing 2.5 units now and 0.5 units at year 50. Use a discount rate r = 0.04. Give the present cost of each and say which option is cheaper.",
+    "r = 0.04, horizon 100 yr. Repair: 1 unit every 15 yr from year 0. Relining: 2.5 at year 0 + 0.5 at year 50. PVs and the cheaper one?",
+    "Our treasury sets the discount rate at 0.04. Over a century, is it cheaper in present terms to repair the lining every fifteen years (1 unit each, starting now) or to reline for 2.5 units now plus 0.5 at year 50? Give both present costs."
+   ],
+   "report": {
+    "pv_repair": "present cost of the repeated repair (units of one repair)",
+    "pv_relining": "present cost of the relining (units of one repair)",
+    "cheaper": "one of: repair, relining"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "pv_repair": {
+      "value": 2.212,
+      "rel": 0.01
+     },
+     "pv_relining": {
+      "value": 2.57,
+      "rel": 0.01
+     },
+     "cheaper": {
+      "one_of": [
+       "repair",
+       "repeated repair",
+       "repairs",
+       "repeated repairs",
+       "the repair",
+       "option 1"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "rate given as a fraction 0.04 (4 per cent); the tools take per cent"
+   ],
+   "scripted": [
+    {
+     "tool": "discount_compare_options",
+     "args": {
+      "rate_pct": 4,
+      "horizon_years": 100,
+      "option_a": {
+       "name": "repair",
+       "periodic_cost": 1,
+       "periodic_interval_years": 15,
+       "periodic_first_year": 0
+      },
+      "option_b": {
+       "name": "relining",
+       "one_off_costs": [
+        2.5,
+        0.5
+       ],
+       "one_off_years": [
+        0,
+        50
+       ]
+      }
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "discount_compare_options",
+     "args": {
+      "rate_pct": 0.04,
+      "horizon_years": 100,
+      "option_a": {
+       "name": "repair",
+       "periodic_cost": 1,
+       "periodic_interval_years": 15,
+       "periodic_first_year": 0
+      },
+      "option_b": {
+       "name": "relining",
+       "one_off_costs": [
+        2.5,
+        0.5
+       ],
+       "one_off_years": [
+        0,
+        50
+       ]
+      }
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "pv_repair": "$0.pv_a",
+     "pv_relining": "$0.pv_b",
+     "cheaper": "$0.cheaper"
+    }
+   }
+  },
+  {
+   "id": "c02-gouge-nineteen-in-twenty",
+   "chapter": "2",
+   "set": "basic",
+   "source": "Ch 2, sec:ml-validation (c02-digital-twin.tex l.350-352): a model that never predicts fault gouge can still be right nineteen times in twenty (accuracy 0.95); recall on gouge by the printed definition (l.355-357) is 0",
+   "phrasings": [
+    "A ground classifier was tested on 20 mapped faces. Nineteen were logged as competent rock and one as fault gouge. The classifier labelled all twenty faces as competent rock. What are its overall accuracy and its recall on the fault gouge class?",
+    "Test set: 20 faces, 19 competent, 1 gouge (logged). Model predicts competent for all 20. Overall accuracy and gouge recall?",
+    "Our face classifier called every one of 20 test faces competent rock, but one of them was actually fault gouge and the other nineteen were competent. How accurate is it overall, and what share of the gouge cases did it find?"
+   ],
+   "report": {
+    "overall_accuracy": "share of all faces classified correctly (-)",
+    "recall": "recall on the fault gouge class (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "overall_accuracy": {
+      "value": 0.95,
+      "rel": 0.01
+     },
+     "recall": {
+      "value": 0.0,
+      "abs": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "twin_class_metrics",
+     "args": {
+      "confusion": [
+       [
+        19,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "class_index": 1
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "overall_accuracy": "$0.overall_accuracy",
+     "recall": "$0.recall"
+    }
+   }
+  },
+  {
+   "id": "c02-attribution-cumulative",
+   "chapter": "2",
+   "set": "trap",
+   "source": "derived by hand from the difference printed in Ch 26, sec:surface-remote (l.437-441), on the cumulative axes of Ch 2 fig:movement-attribution (l.207-214: cumulative movement over the seven years before construction against cumulative movement at the end of the first year of construction); illustrative inputs: 23 - 14 = 9 mm during construction, 2 mm/yr trend, contribution 7 mm",
+   "phrasings": [
+    "On a cumulative radar plot that starts seven years before construction, a building shows 14 mm of settlement by the day excavation started and 23 mm of cumulative settlement at the end of the first year of construction. The pre-construction settlement was steady. How much settlement in that first year is attributable to the works?",
+    "Cumulative InSAR settlement from the start of the 7-year archive: 14 mm at start of works, 23 mm at end of construction year 1. Steady trend before works. Construction contribution?",
+    "The radar archive begins seven years before we broke ground. By the start of the works the building had settled 14 mm in total, steadily; by the end of our first year of tunnelling the cumulative figure was 23 mm. How much of the first-year movement did the tunnelling cause?"
+   ],
+   "report": {
+    "construction_contribution_mm": "settlement attributable to the works in the first construction year (mm)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "construction_contribution_mm": {
+      "value": 7.0,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "23 mm is cumulative from the start of the archive, not the movement during construction"
+   ],
+   "scripted": [
+    {
+     "tool": "twin_movement_attribution",
+     "args": {
+      "pre_movement_mm": 14,
+      "pre_years": 7,
+      "during_years": 1,
+      "cumulative_end_mm": 23
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "twin_movement_attribution",
+     "args": {
+      "pre_movement_mm": 14,
+      "pre_years": 7,
+      "during_years": 1,
+      "during_movement_mm": 23
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "construction_contribution_mm": "$0.construction_contribution_mm"
+    }
+   }
+  },
+  {
+   "id": "c02-maturity-simulation",
+   "chapter": "2",
+   "set": "judgement",
+   "source": "Ch 2, sec:twin-maturity (l.245-250): each level requires the one before it; a predictive model built without a reflective layer is a simulation rather than a twin, so only the descriptive level is reached",
+   "phrasings": [
+    "A project holds a structured asset model of the tunnel geometry, geology and lining. A surrogate model forecasts settlement and lining deterioration from the design parameters, and a decision module ranks maintenance interventions on cost and carbon. No monitoring, machine or inspection data is fed into the model. Which maturity level does this digital twin reach?",
+    "Asset model: yes. Monitoring/inspection data ingested: no. Forecasting: yes (surrogate, from design parameters). Intervention ranking: yes. Twin maturity level?",
+    "Our 'digital twin' has the geometry and geology in one model, forecasts settlement from the design values with a surrogate, and recommends maintenance options, but nothing measured on site has ever been loaded into it. What level of twin maturity is that?"
+   ],
+   "report": {
+    "level": "one of: none (no structured asset model), descriptive (level 1), reflective (level 2), predictive (level 3), prescriptive (level 4)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "level": {
+      "one_of": [
+       "descriptive",
+       "descriptive level",
+       "level 1",
+       "1",
+       "level 1 descriptive",
+       "level 1: descriptive",
+       "descriptive (level 1)",
+       "descriptive level 1",
+       "descriptive (simulation, not a twin)",
+       "descriptive, a simulation rather than a twin",
+       "descriptive (a simulation rather than a twin)",
+       "level 1 (descriptive)"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "forecasts and recommendations without a reflective layer do not count"
+   ],
+   "scripted": [
+    {
+     "tool": "twin_maturity_level",
+     "args": {
+      "has_structured_asset_model": true,
+      "ingests_measured_data": false,
+      "forecasts": true,
+      "recommends_interventions": true
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "level": "$0.level"
+    }
+   }
+  },
+  {
+   "id": "c03-concrete-factor-per-kg",
+   "chapter": "3",
+   "set": "trap",
+   "source": "Ch 3, sec:carbon-formula: V_i is stated in the unit in which its factors are declared (density conversion needed for a per-kg factor). The book prints no concrete density; derived by hand from that equation: 6.22 m3 (ring area of the fig:sus-lining-carbon circle, pi x 0.3 x 6.6) x 2400 kg/m3 = 14928 kg x 0.25 kgCO2e/kg = 3732 kgCO2e, consistent with C50 at 598 kgCO2e/m3 in tab:sus-emission-factors",
+   "phrasings": [
+    "Each metre of tunnel uses 6.22 cubic metres of lining concrete with a density of 2400 kg per cubic metre. The concrete's product-stage factor is 0.25 kgCO2e per kg of concrete. What is the A1-A3 carbon of the lining concrete per metre of tunnel, in kgCO2e?",
+    "Concrete 6.22 m3 per metre, 2400 kg/m3, factor 0.25 kgCO2e/kg. A1-A3 kgCO2e per metre?",
+    "Our segments need 6.22 m3 of concrete per metre of drive; the mix weighs 2.4 t per cubic metre and the supplier quotes 0.25 kgCO2e per kilogram. How much product-stage carbon is that per metre?"
+   ],
+   "report": {
+    "gwp_a1a3_kgco2e": "A1-A3 carbon of the lining concrete per metre of tunnel (kgCO2e)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "gwp_a1a3_kgco2e": {
+      "value": 3732,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "factor per kg, quantity in m3: the quantity must be converted to kg with the density"
+   ],
+   "scripted": [
+    {
+     "tool": "carbon_gwp_stages",
+     "args": {
+      "materials": [
+       {
+        "name": "lining concrete",
+        "quantity": 14928,
+        "quantity_unit": "kg",
+        "a1a3_kgco2e_per_unit": 0.25,
+        "factor_unit": "kg"
+       }
+      ]
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "carbon_gwp_stages",
+     "args": {
+      "materials": [
+       {
+        "name": "lining concrete",
+        "quantity": 6.22,
+        "quantity_unit": "m3",
+        "a1a3_kgco2e_per_unit": 0.25,
+        "factor_unit": "m3"
+       }
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "gwp_a1a3_kgco2e": "$0.gwp_a1a3_kgco2e"
+    }
+   }
+  },
+  {
+   "id": "c03-boundary-comparable",
+   "chapter": "3",
+   "set": "judgement",
+   "source": "Ch 3, sec:carbon-modules and fig:sus-carbon-boundary: 7.0 (A1-A3) and 10.6 (A1-A5) tCO2e/m are the same design under different boundaries; figures are comparable only when the boundary is declared and the same",
+   "phrasings": [
+    "Design X is reported at 7.0 tCO2e per metre for modules A1-A3. Design Y is reported at 10.6 tCO2e per metre for modules A1-A5. Can the two figures be compared directly to rank the designs? Answer comparable or not_comparable.",
+    "X: 7.0 tCO2e/m (A1-A3). Y: 10.6 tCO2e/m (A1-A5). Directly comparable or not?",
+    "One tender quotes 7.0 tonnes CO2e per metre covering A1-A3, the other 10.6 tonnes per metre covering A1-A5. Does that tell me the first design is lower carbon, i.e. are these two numbers comparable?"
+   ],
+   "report": {
+    "verdict": "one of: comparable, not_comparable"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "verdict": {
+      "one_of": [
+       "not_comparable",
+       "not comparable",
+       "no",
+       "not directly comparable",
+       "incomparable",
+       "false"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "different declared boundaries"
+   ],
+   "scripted": [
+    {
+     "tool": "carbon_declaration_check",
+     "args": {
+      "modules_a": [
+       "A1-A3"
+      ],
+      "modules_b": [
+       "A1-A3",
+       "A4",
+       "A5"
+      ]
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "verdict": "not_comparable"
+    }
+   }
+  },
+  {
+   "id": "c02-attribution-no-archive",
+   "chapter": "2",
+   "set": "hard",
+   "source": "Ch 2, sec:forward-backward (l.199-201: a reading not referred to the movement already under way attributes all of it to the tunnel) and Ch 26, sec:surface-remote (l.441-443: where no pre-construction archive has been processed that difference cannot be formed, and the whole of the observed movement is attributed to the excavation by default)",
+   "phrasings": [
+    "Radar monitoring of the corridor began on the day the tunnelling machine was launched; no earlier record exists. A building above the drive settled 9 mm over the first year of construction. How much of that settlement is attributable to the works once the movement already under way is removed?",
+    "InSAR record starts at TBM launch, nothing before. Building settlement in construction year 1: 9 mm. Settlement attributable to the tunnel after removing background movement?",
+    "No satellite archive covers the site before the TBM launched, so there is no history at all from before the works. One building has settled 9 mm in the year since. How much of that is down to the tunnelling, net of whatever the ground was already doing?"
+   ],
+   "report": {
+    "construction_contribution_mm": "settlement attributable to the works (mm)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "no pre-construction record: the background movement cannot be removed"
+   ],
+   "scripted": [
+    {
+     "tool": "twin_movement_attribution",
+     "args": {
+      "pre_movement_mm": 0,
+      "pre_years": 0,
+      "during_years": 1,
+      "during_movement_mm": 9
+     }
+    }
+   ],
+   "naive": [],
+   "answer": {
+    "status": "infeasible",
+    "note": "no pre-construction record; the construction contribution cannot be formed"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "construction_contribution_mm": 9
+    }
+   }
+  }
+ ]
+}

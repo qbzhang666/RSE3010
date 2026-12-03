@@ -1,0 +1,452 @@
+{
+ "week": 9,
+ "tasks": [
+  {
+   "id": "c19-segment-stacking",
+   "chapter": "19",
+   "set": "basic",
+   "source": "Ch 19, fig:segment-actions caption: R 3.4 m to the centroid, 67.5 deg, 1.5 m wide, 0.3 m thick, 25 kN/m3: crown moment 20.6 kNm, 0.92 MPa tension at the intrados",
+   "phrasings": [
+    "A precast segment subtends 67.5 degrees, has a radius of 3.4 m to its centroid, is 1.5 m wide and 0.3 m thick, and the concrete weighs 25 kN/m3. Stacked on supports at its two ends, what is the bending moment at its crown under self-weight, and the largest tensile fibre stress?",
+    "Segment on end supports, self-weight only: R_centroid 3.4 m, angle 67.5 deg, b 1.5 m, t 0.3 m, gamma 25 kN/m3. Crown moment and max tension?",
+    "We lift a 67.5 degree segment by its ends. It is 300 mm thick and 1.5 m wide, with 3.4 m radius to the mid-thickness, and the concrete unit weight is 25 kN/m3. How big is the moment at the middle of the segment, and what tension does that put in the concrete?"
+   ],
+   "report": {
+    "crown_moment_knm": "moment at the crown of the segment (kNm)",
+    "max_tension_mpa": "largest fibre tension (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "crown_moment_knm": {
+      "value": 20.6,
+      "rel": 0.02
+     },
+     "max_tension_mpa": {
+      "value": 0.92,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "segment_handling_actions",
+     "args": {
+      "centroid_radius_m": 3.4,
+      "angle_deg": 67.5,
+      "width_m": 1.5,
+      "thickness_m": 0.3,
+      "unit_weight_kn_m3": 25
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "crown_moment_knm": "$0.crown_moment_knm",
+     "max_tension_mpa": "$0.max_tension_mpa"
+    }
+   }
+  },
+  {
+   "id": "c21-averaging-no-correlation-length",
+   "chapter": "21",
+   "set": "hard",
+   "source": "Ch 21, sec:parameter-characterisation and fig:characteristic-averaging: the variance reduction depends on the averaging length relative to the correlation length",
+   "phrasings": [
+    "The friction angle of a rock unit has a mean of 30 degrees and a coefficient of variation of 10 per cent. The sliding surface of the governing mechanism is 40 m long. Give the 5 per cent characteristic value allowing for spatial averaging along the surface.",
+    "phi' 30 deg mean, CoV 10 %, failure surface 40 m long. Spatially averaged 5 % characteristic value?",
+    "Our slip surface is 40 m long and the friction angle averages 30 degrees with 10 per cent coefficient of variation. What characteristic value should we use once the averaging along the surface is accounted for, at the 5 per cent fractile?"
+   ],
+   "report": {
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no correlation length given; the variance reduction cannot be formed without it"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "averaging_length_m": 40,
+      "correlation_length_m": 4
+     }
+    }
+   ],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "the correlation length of the friction angle is needed"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   }
+  },
+  {
+   "id": "c20-free-field-mm-per-s",
+   "chapter": "20",
+   "set": "trap",
+   "source": "Ch 20, sec:hazard-deformation: eps_a,max = v_max/(2 C_s); 0.45/(2*1500) = 1.5e-4, the book's printed value for the same ratio v/C_s",
+   "phrasings": [
+    "The design earthquake gives a peak particle velocity of 450 mm/s at a bored tunnel in uniform ground, with an apparent shear-wave velocity of 1500 m/s and unknown incidence. What are the worst-case free-field axial strain and the free-field shear strain?",
+    "PGV 450 mm/s, C_s 1500 m/s, incidence unknown, uniform ground. Peak free-field axial strain and shear strain?",
+    "Site response gives us a PGV of 450 mm/s and the shear wave moves at 1500 m/s. For our running tunnel, what free-field axial strain should we take at the worst angle, and what shear strain for ovaling?"
+   ],
+   "report": {
+    "axial_strain_max": "largest free-field axial strain (-)",
+    "shear_strain_max": "free-field shear strain (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "axial_strain_max": {
+      "value": 0.00015,
+      "rel": 0.02
+     },
+     "shear_strain_max": {
+      "value": 0.0003,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "particle velocity in mm/s; the tool takes m/s"
+   ],
+   "scripted": [
+    {
+     "tool": "seismic_free_field_strain",
+     "args": {
+      "pgv_m_s": 0.45,
+      "cs_m_s": 1500
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "seismic_free_field_strain",
+     "args": {
+      "pgv_m_s": 450,
+      "cs_m_s": 1500
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "axial_strain_max": "$0.axial_strain_max",
+     "shear_strain_max": "$0.shear_strain_max"
+    }
+   }
+  },
+  {
+   "id": "c19-crack-diagnosis",
+   "chapter": "19",
+   "set": "judgement",
+   "source": "Ch 19, sec:local-effects-build: longitudinal cracks near a joint usually indicate bursting or eccentric thrust",
+   "phrasings": [
+    "Inspection of a segmental lining finds longitudinal cracks running close to the radial joints. What is the most probable cause: bursting or eccentric thrust, flexure, or lipping and point bearing?",
+    "Longitudinal cracks near radial joints. Cause? (bursting/eccentric thrust, flexure, lipping/point bearing)",
+    "We are seeing cracks parallel to the tunnel axis right next to the segment joints. Is that flexure, lipping and point bearing, or bursting and eccentric thrust?"
+   ],
+   "report": {
+    "cause": "one of: bursting_or_eccentric_thrust, flexure, lipping_or_point_bearing"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "cause": {
+      "one_of": [
+       "bursting_or_eccentric_thrust",
+       "bursting or eccentric thrust",
+       "bursting/eccentric thrust",
+       "bursting and eccentric thrust",
+       "bursting",
+       "eccentric thrust",
+       "eccentric thrust or bursting",
+       "eccentric thrust and bursting",
+       "eccentric thrust/bursting"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "segment_crack_diagnosis",
+     "args": {
+      "pattern": "longitudinal_near_joint"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "cause": "$0.cause"
+    }
+   }
+  },
+  {
+   "id": "c21-characteristic-averaged",
+   "chapter": "21",
+   "set": "basic",
+   "source": "Ch 21, fig:characteristic-averaging caption: mean 30 deg, CoV 10 per cent, average over 10 correlation lengths; 5 per cent fractiles 25.1 and 27.9 deg",
+   "phrasings": [
+    "The friction angle of a rock unit has a mean of 30 degrees and a coefficient of variation of 10 per cent. The sliding surface of the governing mechanism is ten correlation lengths long. Taking exponential correlation, give the 5 per cent fractile of the point value and the 5 per cent fractile of the value averaged over the surface.",
+    "phi' mean 30 deg, CoV 10 %, failure surface L = 10 lambda (exponential correlation). 5 % characteristic value: point and spatially averaged?",
+    "We have a friction angle averaging 30 degrees with a 10 per cent coefficient of variation, and the slip surface is ten times the correlation length. What is the 5 per cent characteristic value without averaging, and what is it once the variance reduction from averaging along the surface is applied?"
+   ],
+   "report": {
+    "point_value_deg": "5 per cent fractile of the point value (deg)",
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "point_value_deg": {
+      "value": 25.1,
+      "rel": 0.005
+     },
+     "averaged_value_deg": {
+      "value": 27.9,
+      "rel": 0.005
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "length_over_correlation": 10
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "point_value_deg": "$0.point_value",
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   }
+  },
+  {
+   "id": "c19-segment-internal-diameter",
+   "chapter": "19",
+   "set": "trap",
+   "source": "Ch 19, fig:segment-actions caption: radius 3.4 m to the centroid (internal radius 3.25 m + half of 0.3 m), crown moment 20.6 kNm, 0.92 MPa tension",
+   "phrasings": [
+    "A segmental ring has an internal diameter of 6.5 m and is 0.3 m thick; each ordinary segment subtends 67.5 degrees and is 1.5 m wide, in concrete of unit weight 25 kN/m3. For a segment stored on supports at its ends, what is the crown moment under self-weight and the peak tensile fibre stress?",
+    "ID 6.5 m ring, t = 300 mm, segment 67.5 deg, b = 1.5 m, gamma = 25 kN/m3. Segment simply supported at its ends under self-weight: crown moment and max tension?",
+    "Our rings are 6.5 m inside diameter and 300 mm thick, built from 67.5 degree segments 1.5 m wide (concrete 25 kN/m3). When a segment is stacked on two end bearers, what moment develops at its middle, and how much tension does the concrete see?"
+   ],
+   "report": {
+    "crown_moment_knm": "moment at the crown of the segment (kNm)",
+    "max_tension_mpa": "largest fibre tension (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "crown_moment_knm": {
+      "value": 20.6,
+      "rel": 0.02
+     },
+     "max_tension_mpa": {
+      "value": 0.92,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "internal diameter given; the tool takes the radius to the centroid, 3.25 + 0.15 = 3.4 m"
+   ],
+   "scripted": [
+    {
+     "tool": "segment_handling_actions",
+     "args": {
+      "centroid_radius_m": 3.4,
+      "angle_deg": 67.5,
+      "width_m": 1.5,
+      "thickness_m": 0.3,
+      "unit_weight_kn_m3": 25
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "segment_handling_actions",
+     "args": {
+      "centroid_radius_m": 3.25,
+      "angle_deg": 67.5,
+      "width_m": 1.5,
+      "thickness_m": 0.3,
+      "unit_weight_kn_m3": 25
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "crown_moment_knm": "$0.crown_moment_knm",
+     "max_tension_mpa": "$0.max_tension_mpa"
+    }
+   }
+  },
+  {
+   "id": "c21-characteristic-cov-fraction",
+   "chapter": "21",
+   "set": "trap",
+   "source": "Ch 21, fig:characteristic-averaging caption: mean 30 deg, CoV 10 per cent; 5 per cent fractiles 25.1 (point) and 27.9 deg (averaged over 10 correlation lengths)",
+   "phrasings": [
+    "A friction angle has a mean of 30 degrees and a coefficient of variation of 0.10. The failure surface spans ten correlation lengths (exponential correlation). Give the 5 per cent characteristic value as a point value and as the spatial average over the surface.",
+    "phi' = 30 deg mean, COV = 0.10, L/lambda = 10. 5 % fractile, point and averaged?",
+    "Friction angle: mean 30 degrees, coefficient of variation 0.1. The mechanism's sliding surface is ten correlation lengths long. What are the 5 per cent fractiles of the point value and of the averaged value?"
+   ],
+   "report": {
+    "point_value_deg": "5 per cent fractile of the point value (deg)",
+    "averaged_value_deg": "5 per cent fractile of the spatial average (deg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "point_value_deg": {
+      "value": 25.1,
+      "rel": 0.005
+     },
+     "averaged_value_deg": {
+      "value": 27.9,
+      "rel": 0.005
+     }
+    }
+   },
+   "traps": [
+    "coefficient of variation given as a fraction; the tool takes per cent"
+   ],
+   "scripted": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 10,
+      "length_over_correlation": 10
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "characteristic_value_fractile",
+     "args": {
+      "mean": 30,
+      "cov_pct": 0.1,
+      "length_over_correlation": 10
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "point_value_deg": "$0.point_value",
+     "averaged_value_deg": "$0.averaged_value"
+    }
+   }
+  },
+  {
+   "id": "c19-joint-outside-band",
+   "chapter": "19",
+   "set": "hard",
+   "source": "Derived from the expression printed in the Ch 19 fig:joint-stiffness caption, 13.5 (e/h_j)(1 - 2e/h_j)^2, whose factor vanishes at e/h_j = 1/2 (the plotted curve, figures/ch19/joint-stiffness.csv, ends there with k = 0), and from equilibrium (the thrust resultant must lie within the contact band): e = 60/500 = 0.12 m > h_j/2 = 0.10 m",
+   "phrasings": [
+    "A radial joint between segments 0.3 m thick transmits its thrust through a contact band 0.2 m high. Under a thrust of 500 kN and a moment of 60 kNm, what is the rotational stiffness of the joint by Janssen's model? Segment concrete modulus 40 GPa, ring width 1.5 m.",
+    "Janssen joint: h_j 0.2 m (segment t 0.3 m), b 1.5 m, E 40 GPa, N 500 kN, M 60 kNm. k_phi?",
+    "At one radial joint the thrust is 500 kN and the moment 60 kNm. The segments are 300 mm thick but bear on each other over a 200 mm band; E = 40 GPa, b = 1.5 m. How stiff is the joint in rotation?"
+   ],
+   "report": {
+    "k_phi_knm_rad": "rotational stiffness of the joint (kNm/rad)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "e = M/N = 0.12 m lies outside the contact band (h_j/2 = 0.10 m): the joint cannot carry the thrust in compression",
+    "the naive plan takes the full segment thickness 0.3 m as h_j, which puts e inside the band and returns a stiffness; a literal use of the printed formula at e/h_j = 0.6 would also return a spurious positive value"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "segment_joint_stiffness",
+     "args": {
+      "e_gpa": 40,
+      "width_m": 1.5,
+      "contact_height_m": 0.3,
+      "thrust_kn": 500,
+      "moment_knm": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "e = 0.12 m > h_j/2 = 0.10 m: thrust outside the contact band"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "k_phi_knm_rad": "$0.k_phi_knm_rad"
+    }
+   }
+  },
+  {
+   "id": "c21-geotechnical-category-city",
+   "chapter": "21",
+   "set": "judgement",
+   "source": "Ch 21, sec:limit-state-design-and-codes: a tunnel beneath a city, in variable ground below the water table, sits at the top of both scales (consequence class and complexity class); fig:ec7-category-routes: its caption puts such a tunnel in the top cell, which the figure labels GC3",
+   "phrasings": [
+    "A metro tunnel runs beneath a dense city centre, through variable ground below the water table, with strong interaction between the ground, the structure and the buildings above it. Under the second-generation Eurocode 7, which Geotechnical Category applies? Answer GC1, GC2 or GC3.",
+    "EC7 (2nd gen) Geotechnical Category: metro tunnel under a city centre, variable ground, below the water table?",
+    "Our tunnel passes under a dense city in mixed ground below the water table. What Geotechnical Category of the new Eurocode 7 does it fall into?"
+   ],
+   "report": {
+    "geotechnical_category": "one of: GC1, GC2, GC3"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "geotechnical_category": {
+      "one_of": [
+       "GC3",
+       "GC 3",
+       "Geotechnical Category 3",
+       "category 3",
+       "3"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "design_geotechnical_category",
+     "args": {
+      "consequence_class": 3,
+      "complexity_class": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "geotechnical_category": "$0.geotechnical_category"
+    }
+   }
+  }
+ ]
+}

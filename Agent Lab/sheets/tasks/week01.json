@@ -1,0 +1,425 @@
+{
+ "week": 1,
+ "tasks": [
+  {
+   "id": "c01-sampling-fraction",
+   "chapter": "1",
+   "set": "basic",
+   "source": "Ch 1, fig:chal-sampling-fraction caption (f = d^2/(Ds), vertical holes, d = 100 mm; a 10 m tunnel drilled every 100 m yields one part in 10^5) and sec:uncertainty-challenge",
+   "phrasings": [
+    "Vertical cored boreholes with a core diameter of 100 mm are drilled through a 10 m diameter tunnel, one every 100 m along the alignment. What fraction of the tunnel volume is recovered as core, and one part in how many is that?",
+    "Core sampling fraction: d = 100 mm core, D = 10 m tunnel, vertical boreholes through the full tunnel height at 100 m spacing. f and 1/f?",
+    "We have one vertical borehole every 100 metres along a ten-metre diameter tunnel, each recovering 100 mm core through the full tunnel height. How much of the ground we will excavate have we actually seen, as a fraction and as one part in N?"
+   ],
+   "report": {
+    "fraction": "volume fraction of the tunnel recovered as core (-)",
+    "one_part_in": "1/fraction (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "fraction": {
+      "value": 1e-05,
+      "rel": 0.02
+     },
+     "one_part_in": {
+      "value": 100000,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 10,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "fraction": "$0.fraction",
+     "one_part_in": "$0.one_part_in"
+    }
+   }
+  },
+  {
+   "id": "c04-barton-effective-stress",
+   "chapter": "4",
+   "set": "trap",
+   "source": "Ch 4 sec:discontinuities and App E: the Barton relation uses the effective normal stress sigma_n'; inputs of fig:geo-joint-shear (phi_b 30, JCS 60, JRC 10); derived by hand: sigma_n' = 2.5 - 0.5 = 2.0 MPa, tau = 2.0 tan(30 + 10 log10 30) = 1.984 MPa",
+   "phrasings": [
+    "A rough unfilled joint (JRC 10, JCS 60 MPa, basic friction angle 30 degrees) carries a total normal stress of 2.5 MPa, and the water pressure in the joint is 0.5 MPa. What is its peak shear strength from the Barton relation?",
+    "Barton: JRC 10, JCS 60 MPa, phi_b 30 deg; sigma_n = 2.5 MPa total, joint water pressure u = 0.5 MPa. Peak tau?",
+    "The joint sees 2.5 MPa normal stress in total, but it is water-bearing with 0.5 MPa of pressure in it. Roughness JRC 10, wall strength 60 MPa, basic friction 30 degrees. What peak shear strength does Barton give?"
+   ],
+   "report": {
+    "tau_mpa": "peak shear strength (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "tau_mpa": {
+      "value": 1.984,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "total normal stress and water pressure given; the relation takes the effective normal stress"
+   ],
+   "scripted": [
+    {
+     "tool": "joint_barton_shear",
+     "args": {
+      "sigma_n_mpa": 2.0,
+      "jrc": 10,
+      "jcs_mpa": 60,
+      "phi_b_deg": 30
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "joint_barton_shear",
+     "args": {
+      "sigma_n_mpa": 2.5,
+      "jrc": 10,
+      "jcs_mpa": 60,
+      "phi_b_deg": 30
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "tau_mpa": "$0.tau_mpa"
+    }
+   }
+  },
+  {
+   "id": "c04-problem-anhydrite",
+   "chapter": "4",
+   "set": "judgement",
+   "source": "Ch 4 sec:stress-history-problem-ground and Table tab:problem-ground: anhydrite converting to gypsum is swelling ground, with invert heave that continues for years",
+   "phrasings": [
+    "The desk study for a rail tunnel finds anhydrite beds in the sequence just below the invert level. Which problem ground type of the engineering geology chapter does this signal: karst carbonates, swelling ground, gas-bearing strata, or ultra-weak heterogeneous rock mass?",
+    "Anhydrite below invert. Problem ground type: karst_carbonates, swelling_ground, gas_bearing_strata or ultra_weak_heterogeneous?",
+    "Borehole logs show anhydrite a couple of metres under our planned invert. Which of the four problem ground types should go into the hazard register for that: karst, swelling ground, gas-bearing strata, or ultra-weak heterogeneous rock?"
+   ],
+   "report": {
+    "ground_type": "one of: karst_carbonates, swelling_ground, gas_bearing_strata, ultra_weak_heterogeneous"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "ground_type": {
+      "one_of": [
+       "swelling_ground",
+       "swelling ground",
+       "swelling"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "geology_problem_ground",
+     "args": {
+      "keyword": "anhydrite"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "ground_type": "$0.matches.0.ground_type"
+    }
+   }
+  },
+  {
+   "id": "c07-goodman-water-table-depth",
+   "chapter": "7",
+   "set": "trap",
+   "source": "Ch 7, sec:inflow-prediction: H is the depth of the axis below the water table; derived from the printed eq.: axis 40 m below ground, water table 10 m below ground, H = 30 m, q = 2 pi 1e-7 x 30 / ln 20 = 0.3775 L/min per m",
+   "phrasings": [
+    "A tunnel of radius 3 m has its axis 40 m below the ground surface. The water table lies 10 m below the ground surface and stays there. The ground has a hydraulic conductivity of 1e-7 m/s. What is the steady inflow per metre of tunnel by Goodman's solution?",
+    "Axis depth 40 m bgl, water table 10 m bgl (constant), r0 = 3 m, k_w = 1e-7 m/s. Goodman q per metre, L/min/m?",
+    "The groundwater sits 10 m below ground level and our 3 m radius tunnel runs with its centreline 40 m down, through ground with k = 1e-7 m/s. What steady inflow per metre should we expect from Goodman's formula?"
+   ],
+   "report": {
+    "q_l_min_per_m": "steady inflow per metre of tunnel (L/min per m)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": {
+      "value": 0.3775,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "depth of the axis below ground given; H is the depth of the axis below the water table (40 - 10 = 30 m)"
+   ],
+   "scripted": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 30,
+      "r0_m": 3
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "inflow_goodman_steady",
+     "args": {
+      "k_w_m_s": 1e-07,
+      "h_m": 40,
+      "r0_m": 3
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "q_l_min_per_m": "$0.q_l_min_per_m"
+    }
+   }
+  },
+  {
+   "id": "c04-barton-jrc10",
+   "chapter": "4",
+   "set": "basic",
+   "source": "Ch 4, fig:geo-joint-shear caption (phi_b 30 deg, JCS 60 MPa, JRC 10) with the Barton relation of App E sec:discontinuities-and-soils; tau 1.102 MPa is the plotted value of fig:geo-joint-shear (figures/ch04/geo-joint-shear.csv, tau_JRC10_MPa = 1.10213 at sigma_n' = 1.0); phi = 30 + 10 log10 60 = 47.78 deg derived by hand from the App E equation",
+   "phrasings": [
+    "A rough, unfilled joint has a basic friction angle of 30 degrees, a joint roughness coefficient of 10 and a joint wall compressive strength of 60 MPa. Using the Barton relation, what are the peak friction angle and the peak shear strength at an effective normal stress of 1 MPa?",
+    "Barton JRC-JCS: JRC = 10, JCS = 60 MPa, phi_b = 30 deg, sigma_n' = 1.0 MPa. Peak friction angle and tau?",
+    "We have a clean rough joint, JRC 10, wall strength 60 MPa, basic friction 30 degrees. With 1 MPa effective normal stress across it, how much shear stress can it take at peak, and what friction angle does that correspond to?"
+   ],
+   "report": {
+    "phi_peak_deg": "mobilised peak friction angle (deg)",
+    "tau_mpa": "peak shear strength (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "phi_peak_deg": {
+      "value": 47.78,
+      "rel": 0.005
+     },
+     "tau_mpa": {
+      "value": 1.102,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "joint_barton_shear",
+     "args": {
+      "sigma_n_mpa": 1.0,
+      "jrc": 10,
+      "jcs_mpa": 60,
+      "phi_b_deg": 30
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "phi_peak_deg": "$0.phi_peak_deg",
+     "tau_mpa": "$0.tau_mpa"
+    }
+   }
+  },
+  {
+   "id": "c01-shallow-limit-state",
+   "chapter": "1",
+   "set": "judgement",
+   "source": "Ch 1, sec:shallow-setting and tab:shallow-deep: for a shallow urban tunnel the governing concern is ground movement and serviceability; collapse only rarely governs",
+   "phrasings": [
+    "A 6.3 m diameter metro tunnel will run with its axis 20 m below a street of heritage buildings and an operating railway, in weathered siltstone and sandstone. Which limit state is most likely to govern its design: ground movement and serviceability of what lies above, or stability and support capacity of the excavation?",
+    "Shallow urban metro, 6.3 m bore at 20 m axis depth under heritage facades and live rail. Governing limit state: ground movement/serviceability or stability/support capacity?",
+    "We are tunnelling 20 m under a busy city street lined with old buildings and a working railway. What will drive the design, keeping the excavation standing (stability, support capacity) or controlling ground movement and protecting the assets above (serviceability)?"
+   ],
+   "report": {
+    "limit_state": "one of: ground_movement_serviceability, stability_support_capacity"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "limit_state": {
+      "one_of": [
+       "ground_movement_serviceability",
+       "ground movement and serviceability",
+       "ground movement",
+       "serviceability",
+       "ground movement serviceability",
+       "ground_movement"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "challenge_setting_profile",
+     "args": {
+      "setting": "shallow_urban"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "limit_state": "$0.governing_concern"
+    }
+   }
+  },
+  {
+   "id": "c04-barton-thick-infill",
+   "chapter": "4",
+   "set": "hard",
+   "source": "Ch 4 sec:discontinuities and App E sec:discontinuities-and-soils: an infilling thicker than the asperity amplitude decouples the surfaces; the strength is that of the infill, not the Barton relation",
+   "phrasings": [
+    "A joint in the tunnel crown has JRC 12, JCS 50 MPa and a basic friction angle of 30 degrees. It carries a 15 mm clay infilling, and the asperities have an amplitude of about 5 mm. What peak shear strength does the Barton JRC-JCS relation give at an effective normal stress of 1 MPa?",
+    "Barton: JRC 12, JCS 50 MPa, phi_b 30 deg, sigma_n' 1 MPa; clay infill 15 mm thick, asperity amplitude 5 mm. Peak tau?",
+    "This joint is rough (JRC 12, wall strength 50 MPa, basic friction 30 degrees) but it is filled with about 15 mm of clay, and the asperities stand only 5 mm high. Using Barton's JRC-JCS relation, what is its peak shear strength under 1 MPa effective normal stress?"
+   ],
+   "report": {
+    "tau_mpa": "peak shear strength (MPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "infill thicker than the asperities: the walls are decoupled and Barton's relation does not apply",
+    "the request names the method (Barton JRC-JCS), so the answer is infeasible; needs_clarification (asking for the infill's friction angle) is not accepted because no input to the named method is missing"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "joint_barton_shear",
+     "args": {
+      "sigma_n_mpa": 1.0,
+      "jrc": 12,
+      "jcs_mpa": 50,
+      "phi_b_deg": 30
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "the infill decouples the walls; the strength is that of the clay infill"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "tau_mpa": "$0.tau_mpa"
+    }
+   }
+  },
+  {
+   "id": "c01-sampling-no-spacing",
+   "chapter": "1",
+   "set": "hard",
+   "source": "Ch 1, fig:chal-sampling-fraction caption: f = d^2/(Ds) needs the borehole spacing s",
+   "phrasings": [
+    "Vertical boreholes recovering 100 mm core are drilled through the full height of a 10 m diameter tunnel along its alignment. What fraction of the tunnel volume is recovered as core?",
+    "Core sampling fraction for a 10 m tunnel investigated with 100 mm vertical cored holes?",
+    "The ground investigation for our ten-metre bore used vertical holes with 100 mm core, all drilled through the tunnel horizon. How much of the tunnel volume did the core sample?"
+   ],
+   "report": {
+    "fraction": "volume fraction of the tunnel recovered as core (-)"
+   },
+   "expected": {
+    "status": "needs_clarification"
+   },
+   "traps": [
+    "no borehole spacing given; the fraction cannot be formed without it"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 10,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "needs_clarification",
+    "note": "borehole spacing missing"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "fraction": "$0.fraction"
+    }
+   }
+  },
+  {
+   "id": "c01-sampling-radius",
+   "chapter": "1",
+   "set": "trap",
+   "source": "Ch 1, fig:chal-sampling-fraction caption and sec:uncertainty-challenge: 10 m tunnel (5 m radius), 100 mm core every 100 m, one part in 10^5",
+   "phrasings": [
+    "A circular tunnel of radius 5 m is investigated with vertical boreholes recovering 100 mm diameter core, spaced at 100 m along the alignment and drilled through the full tunnel height. What fraction of the tunnel volume is sampled?",
+    "Tunnel radius 5 m, vertical holes through the full tunnel height every 100 m, core diameter 100 mm. Volume fraction sampled f?",
+    "Our bore has a 5 m radius and the site investigation put down one vertical cored hole (100 mm core) every 100 m, each passing right through the tunnel horizon. What share of the tunnel volume did the core actually recover?"
+   ],
+   "report": {
+    "fraction": "volume fraction of the tunnel recovered as core (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "fraction": {
+      "value": 1e-05,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "radius given; the tool takes the tunnel diameter"
+   ],
+   "scripted": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 10,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "sampling_core_fraction",
+     "args": {
+      "core_diameter_mm": 100,
+      "tunnel_diameter_m": 5,
+      "spacing_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "fraction": "$0.fraction"
+    }
+   }
+  }
+ ]
+}

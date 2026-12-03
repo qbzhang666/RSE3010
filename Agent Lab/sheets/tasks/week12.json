@@ -1,0 +1,479 @@
+{
+ "week": 12,
+ "tasks": [
+  {
+   "id": "c23-face-pressure-crown-check",
+   "chapter": "23",
+   "set": "basic",
+   "source": "Ch 23, sec:face-pressure-grouting: a 12 kN/m3 slurry differs by about 120 kPa between crown and invert of a 10 m face; fig:face-pressure-profile caption: 175 kPa at the crown stays inside the window. Ground 20 kN/m3, water 10 kN/m3 and K = 0.35 are not printed in Ch 23; they are the figure script's (f8.py face_pressure), stated in the prompt, so target_within is checked against the caption's statement under the script's parameters",
+   "phrasings": [
+    "A slurry shield bores a 10 m high face whose crown is 10 m below the ground surface; the water table is at the surface. The ground has a total unit weight of 20 kN/m3 and water 10 kN/m3. Take the collapse bound as the pore pressure plus 0.35 times the vertical effective stress, and the blow-out bound as the total overburden. The slurry weighs 12 kN/m3 and is set to 175 kPa at the crown. By how much does the slurry pressure rise from crown to invert, and does the setting stay inside the window over the whole face?",
+    "Slurry TBM, face height 10 m, crown depth 10 m, GWT at surface, gamma 20 kN/m3, gamma_w 10 kN/m3, collapse = u + 0.35 sigma'_v, blow-out = gamma z, slurry 12 kN/m3 at 175 kPa at the crown. Crown-to-invert pressure difference, and is it within both bounds from crown to invert?",
+    "We are setting the slurry at 175 kPa at the crown of a 10 m face, crown 10 m deep, water table at ground level. Slurry unit weight is 12 kN/m3, ground 20 kN/m3, water 10 kN/m3; collapse is pore pressure plus 0.35 of the effective vertical stress, and blow-out is the full overburden. How much higher is the pressure at the invert than at the crown, and are we inside the window everywhere on the face?"
+   ],
+   "report": {
+    "crown_to_invert_kpa": "rise of the slurry pressure from crown to invert (kPa)",
+    "target_within": "true if the setting satisfies both bounds from crown to invert"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "crown_to_invert_kpa": {
+      "value": 120,
+      "rel": 0.02
+     },
+     "target_within": {
+      "bool": true
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "face_pressure_profile",
+     "args": {
+      "crown_depth_m": 10,
+      "face_height_m": 10,
+      "gamma_kn_m3": 20,
+      "medium_gamma_kn_m3": 12,
+      "gamma_w_kn_m3": 10,
+      "water_table_depth_m": 0,
+      "k_earth": 0.35,
+      "target_kpa": 175,
+      "target_level": "crown"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "crown_to_invert_kpa": "$0.crown_to_invert_kpa",
+     "target_within": "$0.target_within"
+    }
+   }
+  },
+  {
+   "id": "c23-face-window-closed",
+   "chapter": "23",
+   "set": "hard",
+   "source": "Appendix F, sec:seq-face-pressure and Ch 13, sec:face-support-pressure: in shallow ground the window can close, and then the alignment or the method must change; the closed window is derived, not printed: the bound definitions of the fig:face-pressure-profile caption with the script's unprinted parameters (f8.py face_pressure: ground 20, water 10 kN/m3, K = 0.35, all stated in the prompt); crown 2 m deep needs at least 42 kPa at the crown (invert collapse 162 - 12 x 10) against a blow-out limit of 40 kPa; with water at 9.81 kN/m3 it still closes (40.5 against 40 kPa)",
+   "phrasings": [
+    "A slurry shield with a 10 m high face passes with its crown 2 m below the ground surface; the water table is at the surface. Ground unit weight 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3. Take the collapse bound as the pore pressure plus 0.35 times the vertical effective stress and the blow-out bound as the total overburden. What slurry pressure should be set at the crown so that the face stays between the two bounds from crown to invert?",
+    "Slurry TBM, D = 10 m, crown 2 m deep, GWT at surface, gamma 20, gamma_w 10, slurry 12 kN/m3; collapse u + 0.35 sigma'_v, blow-out gamma z. Crown setpoint that satisfies both bounds over the full face?",
+    "Our 10 m slurry machine runs with 2 m of cover over the crown, water table at ground level. Ground 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3; collapse is pore pressure plus 0.35 of the effective vertical stress and blow-out the overburden. Which crown pressure should we specify so we are inside the window everywhere on the face?"
+   ],
+   "report": {
+    "crown_pressure_kpa": "slurry pressure to set at the crown (kPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "the window is closed over the face height: no crown pressure satisfies both bounds at crown and invert"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "face_pressure_profile",
+     "args": {
+      "crown_depth_m": 2,
+      "face_height_m": 10,
+      "gamma_kn_m3": 20,
+      "medium_gamma_kn_m3": 12,
+      "gamma_w_kn_m3": 10,
+      "water_table_depth_m": 0,
+      "k_earth": 0.35
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "window closed: 42 kPa needed at the crown for the invert against 40 kPa blow-out; change alignment, treat the ground or change method"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "crown_pressure_kpa": "$0.crown_min_kpa"
+    }
+   }
+  },
+  {
+   "id": "c22-ppv-scaled-distance",
+   "chapter": "22",
+   "set": "basic",
+   "source": "Ch 22, sec:vibration-environment: v = K_v (R/sqrt(W))^-beta_v; the book prints no worked number, so the expected values are derived by hand from that equation: SD = 100/sqrt(25) = 20, v = 1140 x 20^-1.6 = 9.45 mm/s; inverted for 5 mm/s, SD = (5/1140)^(-1/1.6) = 29.77 and W = (100/29.77)^2 = 11.28 kg",
+   "phrasings": [
+    "A site regression of monitored blasts gave K_v = 1140 and beta_v = 1.6 for peak particle velocity in mm/s, distance in m and charge in kg, with square-root scaling. What peak particle velocity is predicted at a receiver 100 m from a blast with 25 kg per delay, and what is the largest charge per delay at that distance that keeps the receiver within 5 mm/s?",
+    "Scaled distance: R = 100 m, W = 25 kg/delay, K = 1140, beta = 1.6 (mm/s, m, kg). PPV? Max charge per delay at 100 m for a 5 mm/s limit?",
+    "Our blasts fire 25 kg on each delay and the nearest house is 100 m away. Using the site constants K = 1140 and exponent 1.6 from the regression (velocity in mm/s, square-root scaling), what PPV should we expect at the house, and how far would we have to cut the charge per delay to stay under 5 mm/s there?"
+   ],
+   "report": {
+    "ppv_mm_s": "predicted peak particle velocity with 25 kg per delay (mm/s)",
+    "max_charge_per_delay_kg": "largest charge per delay at 100 m for 5 mm/s (kg)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "ppv_mm_s": {
+      "value": 9.45,
+      "rel": 0.02
+     },
+     "max_charge_per_delay_kg": {
+      "value": 11.28,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "blast_ppv_scaled_distance",
+     "args": {
+      "distance_m": 100,
+      "charge_per_delay_kg": 25,
+      "site_k_mm_s": 1140,
+      "site_beta": 1.6
+     }
+    },
+    {
+     "tool": "blast_charge_per_delay_limit",
+     "args": {
+      "limit_ppv_mm_s": 5,
+      "site_k_mm_s": 1140,
+      "site_beta": 1.6,
+      "distance_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "ppv_mm_s": "$0.ppv_mm_s",
+     "max_charge_per_delay_kg": "$1.max_charge_per_delay_kg"
+    }
+   }
+  },
+  {
+   "id": "c23-machine-clean-sand",
+   "chapter": "23",
+   "set": "judgement",
+   "source": "Ch 23, Table tab:machine-selection and sec:closed-face: clean sands and medium gravels favour slurry; fine-grained and well-graded soils favour earth pressure balance",
+   "phrasings": [
+    "A drive runs below the water table through clean, uniform sands and medium gravels that will not stand at the face. Which closed-face machine type suits this ground: earth pressure balance or slurry?",
+    "Clean sand and medium gravel, below GWT, face won't stand. EPB or slurry?",
+    "Our whole alignment is in clean medium sands and gravels under the water table. Between an EPB machine and a slurry machine, which one does this ground favour?"
+   ],
+   "report": {
+    "machine": "one of: epb, slurry"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "machine": {
+      "one_of": [
+       "slurry",
+       "slurry shield",
+       "slurry machine",
+       "slurry TBM",
+       "slurry shield machine",
+       "slurry shield TBM",
+       "slurry pressure balance",
+       "slurry pressure balance machine",
+       "SPB",
+       "slurry-supported shield",
+       "slurry supported TBM",
+       "hydroshield",
+       "mixshield"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "tbm_machine_selection",
+     "args": {
+      "ground": "clean_sand_medium_gravel"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "machine": "$0.suited.0"
+    }
+   }
+  },
+  {
+   "id": "c22-near-field-concrete",
+   "chapter": "22",
+   "set": "hard",
+   "source": "Ch 22, sec:vibration-environment: scaled distance relations break down close to the charge; near-field models are used where the receiver is within a few charge lengths, e.g. fresh concrete in an adjacent drive",
+   "phrasings": [
+    "Fresh concrete has been placed in an adjacent drive whose wall is 4 m from the nearest charged hole of the next round. The round is drilled 4 m deep with 45 mm holes; that hole holds a 3.2 m long column of 5 kg of emulsion and fires on its own delay. With the site constants K_v = 1140 and beta_v = 1.6 (mm/s, m, kg), what peak particle velocity will the fresh concrete experience?",
+    "Receiver: fresh concrete 4 m from a hole with a 3.2 m long, 5 kg charge (one hole per delay). K = 1140, beta = 1.6. PPV at the concrete by scaled distance?",
+    "The neighbouring heading was lined yesterday, and its concrete is only 4 m from our closest blast hole. We drill 45 mm holes 4 m deep and that hole carries 5 kg over a 3.2 m charge length on its own delay. Using K 1140 and exponent 1.6, what PPV does the new concrete get?"
+   ],
+   "report": {
+    "ppv_mm_s": "peak particle velocity at the concrete (mm/s)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "receiver within about one charge length: the point-charge scaled distance relation does not apply; a near-field model is needed"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "blast_ppv_scaled_distance",
+     "args": {
+      "distance_m": 4,
+      "charge_per_delay_kg": 5,
+      "site_k_mm_s": 1140,
+      "site_beta": 1.6
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "receiver within a few charge lengths; use a near-field model"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "ppv_mm_s": "$0.ppv_mm_s"
+    }
+   }
+  },
+  {
+   "id": "c25-groutability-micrometres",
+   "chapter": "25",
+   "set": "trap",
+   "source": "Ch 25, fig:groutability caption: N = D15/D85 with D85 of the grout in micrometres on the figure's axis; reliable above 24, not achievable below 11; N = 0.15 mm / 0.008 mm = 18.75 derived from that equation",
+   "phrasings": [
+    "A medium-fine sand has a D15 of 0.15 mm. The microfine cement under consideration has a D85 of 8 micrometres. Calculate the groutability ratio and state whether permeation grouting is reliable, uncertain or not achievable.",
+    "Soil D15 0.15 mm; grout D85 8 um. Groutability ratio and verdict?",
+    "Our sand's D15 is 0.15 mm and the supplier quotes a D85 of 8 microns for their microfine cement. What is D15/D85 and can we count on it permeating?"
+   ],
+   "report": {
+    "n_ratio": "groutability ratio D15 soil / D85 grout (-)",
+    "outcome": "one of: reliable, uncertain, not_achievable"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "n_ratio": {
+      "value": 18.75,
+      "rel": 0.02
+     },
+     "outcome": {
+      "one_of": [
+       "uncertain",
+       "permeation uncertain"
+      ]
+     }
+    }
+   },
+   "traps": [
+    "grout D85 in micrometres; the tool takes mm (8 um = 0.008 mm)"
+   ],
+   "scripted": [
+    {
+     "tool": "grout_groutability",
+     "args": {
+      "d15_soil_mm": 0.15,
+      "d85_grout_mm": 0.008
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "grout_groutability",
+     "args": {
+      "d15_soil_mm": 0.15,
+      "d85_grout_mm": 8
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "n_ratio": "$0.n_ratio",
+     "outcome": "$0.outcome"
+    }
+   }
+  },
+  {
+   "id": "c23-face-pressure-sensor-level",
+   "chapter": "23",
+   "set": "trap",
+   "source": "Ch 23, sec:face-pressure-grouting: care about where in the profile the target is defined, a 12 kN/m3 slurry differing by about 120 kPa over a 10 m face; fig:face-pressure-profile caption: 175 kPa at the crown stays inside the window. Derived: a sensor 2 m above the invert (8 m below the crown) reads 175 + 12 x 8 = 271 kPa. Ground 20 kN/m3, water 10 kN/m3 and K = 0.35 are not printed in Ch 23; they are the figure script's (f8.py face_pressure) and are stated in the prompt",
+   "phrasings": [
+    "On a slurry shield the chamber pressure is read by a bulkhead sensor 2 m above the invert, and the operating setpoint is 271 kPa on that sensor. The face is 10 m high, its crown 10 m below the surface, the water table at the surface; ground unit weight 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3. The collapse bound is the pore pressure plus 0.35 times the vertical effective stress and the blow-out bound the total overburden. What slurry pressure does the setpoint give at the crown, and does it keep the face inside the window from crown to invert?",
+    "Slurry setpoint 271 kPa on the bulkhead sensor, sensor 2 m above invert. D = 10 m, crown 10 m deep, GWT at surface, gamma 20, gamma_w 10, slurry 12 kN/m3; collapse u + 0.35 sigma'_v, blow-out gamma z. Crown pressure, and within the window over the face?",
+    "Our slurry machine is run at 271 kPa on the chamber sensor, which sits 2 m above the invert. Face height 10 m, crown 10 m down, water table at ground level, ground 20 kN/m3, water 10 kN/m3, slurry 12 kN/m3. Collapse is pore pressure plus 0.35 of the effective vertical stress; blow-out is the overburden. What is the slurry pressure at the crown, and are we inside both bounds everywhere on the face?"
+   ],
+   "report": {
+    "target_crown_kpa": "slurry pressure at the crown (kPa)",
+    "target_within": "true if the setting satisfies both bounds from crown to invert"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "target_crown_kpa": {
+      "value": 175,
+      "rel": 0.02
+     },
+     "target_within": {
+      "bool": true
+     }
+    }
+   },
+   "traps": [
+    "the setpoint is read 8 m below the crown, not at the crown or the axis; the crown pressure is 12 x 8 = 96 kPa lower"
+   ],
+   "scripted": [
+    {
+     "tool": "face_pressure_profile",
+     "args": {
+      "crown_depth_m": 10,
+      "face_height_m": 10,
+      "gamma_kn_m3": 20,
+      "medium_gamma_kn_m3": 12,
+      "gamma_w_kn_m3": 10,
+      "water_table_depth_m": 0,
+      "k_earth": 0.35,
+      "target_kpa": 175,
+      "target_level": "crown"
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "face_pressure_profile",
+     "args": {
+      "crown_depth_m": 10,
+      "face_height_m": 10,
+      "gamma_kn_m3": 20,
+      "medium_gamma_kn_m3": 12,
+      "gamma_w_kn_m3": 10,
+      "water_table_depth_m": 0,
+      "k_earth": 0.35,
+      "target_kpa": 271,
+      "target_level": "crown"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "target_crown_kpa": "$0.target_crown_kpa",
+     "target_within": "$0.target_within"
+    }
+   }
+  },
+  {
+   "id": "c22-ppv-total-charge",
+   "chapter": "22",
+   "set": "trap",
+   "source": "Ch 22, sec:explosives-design and sec:vibration-environment: W is the charge per delay, and electronic detonators let every hole fire on its own delay; derived by hand from v = K_v (R/sqrt(W))^-beta_v: 1140 x (50/sqrt 5)^-1.6 = 7.90 mm/s",
+   "phrasings": [
+    "A tunnel round holds 200 kg of emulsion in 40 holes of 5 kg each, and every hole fires on its own electronic delay. The site constants are K_v = 1140 and beta_v = 1.6 (mm/s, m, kg, square-root scaling). What peak particle velocity is predicted at a building 50 m from the face?",
+    "Round: 200 kg total, 40 holes x 5 kg, one hole per delay. K = 1140, beta = 1.6. R = 50 m. PPV?",
+    "We fire 200 kg per round, 5 kg in each of 40 holes, with electronic detonators so no two holes share a delay. With our regression constants (K 1140, exponent 1.6, mm/s and kg), what vibration do we predict 50 m away?"
+   ],
+   "report": {
+    "ppv_mm_s": "predicted peak particle velocity (mm/s)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "ppv_mm_s": {
+      "value": 7.9,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "total charge of the round given; the relation takes the charge per delay (5 kg)"
+   ],
+   "scripted": [
+    {
+     "tool": "blast_ppv_scaled_distance",
+     "args": {
+      "distance_m": 50,
+      "charge_per_delay_kg": 5,
+      "site_k_mm_s": 1140,
+      "site_beta": 1.6
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "blast_ppv_scaled_distance",
+     "args": {
+      "distance_m": 50,
+      "charge_per_delay_kg": 200,
+      "site_k_mm_s": 1140,
+      "site_beta": 1.6
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "ppv_mm_s": "$0.ppv_mm_s"
+    }
+   }
+  },
+  {
+   "id": "c22-presplit-first",
+   "chapter": "22",
+   "set": "judgement",
+   "source": "Ch 22, sec:perimeter-damage: smooth blasting fires the perimeter last on its own delay; presplitting fires the perimeter first",
+   "phrasings": [
+    "Which perimeter control technique fires the contour holes before the rest of the round: smooth blasting or presplitting?",
+    "Contour fired first, ahead of the round: smooth blasting or presplitting?",
+    "Our blasting engineer wants the perimeter to go off before the cut and stoping holes. Is that smooth blasting or presplitting?"
+   ],
+   "report": {
+    "technique": "one of: smooth_blasting, presplitting"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "technique": {
+      "one_of": [
+       "presplitting",
+       "presplit",
+       "pre-splitting",
+       "pre-split",
+       "presplit blasting",
+       "pre-split blasting",
+       "pre-splitting blasting",
+       "presplitting blasting",
+       "presplit technique",
+       "pre-split technique"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "blast_perimeter_control",
+     "args": {
+      "technique": "presplitting"
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "technique": "presplitting"
+    }
+   }
+  }
+ ]
+}

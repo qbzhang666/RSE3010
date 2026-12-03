@@ -1,0 +1,457 @@
+{
+ "week": 2,
+ "tasks": [
+  {
+   "id": "c08-sheorey-km",
+   "chapter": "8",
+   "set": "trap",
+   "source": "Derived from Sheorey's relation k = 0.25 + 7 E_h (0.001 + 1/z) printed in Ch 8, sec:k-ratio (z in metres): z = 1200 m, E_h = 20 GPa gives k = 0.507; sigma_h = k gamma z = 0.507 x 32.4 = 16.4 MPa",
+   "phrasings": [
+    "Estimate the stress ratio k with Sheorey's thermo-elastic relation for a tunnel at a depth of 1.2 km in a rock mass whose horizontal deformation modulus is 20 GPa, and the corresponding horizontal stress for an overburden unit weight of 27 kN/m3.",
+    "Sheorey k: depth 1.2 km, rock mass E_h = 20 GPa, gamma = 27 kN/m3. Give k and sigma_h.",
+    "The drive is 1.2 km below surface; the rock mass modulus is about 20 GPa and the overburden weighs 27 kN/m3. What does Sheorey's relation give for k, and what horizontal stress follows?"
+   ],
+   "report": {
+    "k": "stress ratio (-)",
+    "sigma_h_mpa": "horizontal stress (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "k": {
+      "value": 0.5067,
+      "rel": 0.01
+     },
+     "sigma_h_mpa": {
+      "value": 16.42,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "depth given in km; Sheorey's relation takes z in metres"
+   ],
+   "scripted": [
+    {
+     "tool": "sheorey_k_ratio",
+     "args": {
+      "depth_m": 1200,
+      "eh_gpa": 20,
+      "gamma_kn_m3": 27
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "sheorey_k_ratio",
+     "args": {
+      "depth_m": 1.2,
+      "eh_gpa": 20,
+      "gamma_kn_m3": 27
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "k": "$0.k",
+     "sigma_h_mpa": "$0.sigma_h_mpa"
+    }
+   }
+  },
+  {
+   "id": "c11-marble-tensile-confinement",
+   "chapter": "11",
+   "set": "hard",
+   "source": "Ch 11, sec:hoek-brown-intact: the intact criterion ends at sigma_t = -13.7 MPa for the marble (fig:griffith-hb-marble); no sigma_1 exists for sigma_3 below it",
+   "phrasings": [
+    "Intact marble has sigma_ci = 125 MPa and m_i = 9. Using the intact Hoek-Brown criterion with compression positive, what major principal stress at failure corresponds to a minor principal stress of -20 MPa?",
+    "Intact HB, sigma_ci 125 MPa, m_i 9, sigma_3 = -20 MPa (compression positive). sigma_1f?",
+    "In the marble (UCS 125 MPa, m_i 9), the minor principal stress at one point is a 20 MPa tension. What sigma_1 would bring it to failure according to Hoek-Brown for intact rock?"
+   ],
+   "report": {
+    "sigma1_f_mpa": "major principal stress at failure (MPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "sigma_3 = -20 MPa lies below the Hoek-Brown tensile strength of -13.7 MPa: the rock has already failed in tension",
+    "the bite is in phrasing 3, where the tension is given as a positive magnitude; the naive plan is that sign slip (sigma_3 = +20)"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "hoek_brown_intact_strength",
+     "args": {
+      "sigma_ci_mpa": 125,
+      "mi": 9,
+      "sigma3_mpa": 20
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "sigma_3 below the tensile strength -13.7 MPa; the criterion has no sigma_1 there"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "sigma1_f_mpa": "$0.sigma1_f_mpa"
+    }
+   }
+  },
+  {
+   "id": "c08-bound-crown-tension",
+   "chapter": "8",
+   "set": "judgement",
+   "source": "Ch 8, sec:stress-uncertainty and fig:stress-bracket-kirsch: the lower-bound case with low horizontal stress governs tensile zones in the crown (crown in tension below k = 1/3)",
+   "phrasings": [
+    "When the in-situ stress is stated as a range, which bound of the horizontal stress governs the check for tensile zones in the crown of a circular tunnel: the lower bound or the upper bound?",
+    "Crown tensile zone: governed by the lower or the upper bound of k?",
+    "We have bracketed k for a deep circular drive. For checking whether the crown goes into tension, should we run the low-k case or the high-k case? Answer lower or upper."
+   ],
+   "report": {
+    "bound": "one of: lower, upper"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "bound": {
+      "one_of": [
+       "lower",
+       "lower bound",
+       "the lower bound",
+       "low",
+       "low k",
+       "low-k case",
+       "low-k bound",
+       "lower bound case",
+       "lower k",
+       "lower k case",
+       "lower bound of k",
+       "the lower bound of k",
+       "low horizontal stress",
+       "lower bound (low horizontal stress)"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [],
+   "answer": {
+    "status": "done",
+    "result": {
+     "bound": "lower"
+    }
+   }
+  },
+  {
+   "id": "c11-stress-regime",
+   "chapter": "11",
+   "set": "judgement",
+   "source": "Ch 11, Table tab:stress_regimes: sigma_H > sigma_h > sigma_v is reverse faulting",
+   "phrasings": [
+    "At 300 m depth (unit weight 27 kN/m3) the maximum horizontal stress is 2.0 times the vertical stress and the minimum horizontal stress 1.5 times it. Which stress regime is this: normal, strike-slip or reverse faulting?",
+    "z = 300 m, gamma = 27 kN/m3, k_H = 2.0, k_h = 1.5. Stress regime (normal / strike-slip / reverse)?",
+    "At our site k_H = 2.0 and k_h = 1.5 at 300 m depth, with a unit weight of 27 kN/m3. Which faulting regime does that ordering of stresses correspond to?"
+   ],
+   "report": {
+    "regime": "one of: normal, strike_slip, reverse"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "regime": {
+      "one_of": [
+       "reverse",
+       "reverse faulting",
+       "reverse_faulting",
+       "reverse fault",
+       "reverse faulting regime",
+       "reverse fault regime",
+       "reverse regime",
+       "thrust",
+       "thrust faulting",
+       "thrust faulting regime",
+       "thrust regime"
+      ]
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "intact_stress_demand",
+     "args": {
+      "depth_m": 300,
+      "k": 2.0,
+      "k_h": 1.5,
+      "gamma_kn_m3": 27
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "regime": "$0.regime"
+    }
+   }
+  },
+  {
+   "id": "c11-sandstone-depth-km",
+   "chapter": "11",
+   "set": "trap",
+   "source": "Ch 11, Table tab:intact_strength_results (sandstone sigma_1f 198.8 MPa at sigma_3^IS 12.15 MPa) and the Method 1 fit over 0-21.87 MPa: phi 47.1 deg, c 22.8 MPa",
+   "phrasings": [
+    "Intact sandstone with sigma_ci = 110 MPa and m_i = 17 lies at a depth of 0.45 km. The unit weight is 27 kN/m3 and the horizontal-to-vertical stress ratio is 1.8. Following the chapter's sequence, find the intact Hoek-Brown strength at the minimum in-situ stress, and the equivalent Mohr-Coulomb friction angle and cohesion fitted with six points by Mohr-circle regression over 0 to the larger of the vertical and horizontal stresses.",
+    "Depth 0.45 km, gamma 27 kN/m3, k 1.8, sigma_ci 110 MPa, m_i 17. Intact HB capacity at sigma_3^IS, and MC phi, c (Method 1, 6 points, range 0 to max(sigma_v, sigma_h)).",
+    "The sandstone sits 0.45 km down (unit weight 27 kN/m3, k = 1.8; UCS 110 MPa, m_i 17). What's its intact strength at the in-situ minimum principal stress, and what c and phi do you get by fitting Hoek-Brown with six points over zero to the major in-situ stress using the Mohr-circle regression?"
+   ],
+   "report": {
+    "sigma1_f_mpa": "intact capacity at the minimum in-situ stress (MPa)",
+    "phi_deg": "equivalent friction angle (deg)",
+    "c_mpa": "equivalent cohesion (MPa)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma1_f_mpa": {
+      "value": 198.8,
+      "rel": 0.01
+     },
+     "phi_deg": {
+      "value": 47.1,
+      "rel": 0.01
+     },
+     "c_mpa": {
+      "value": 22.8,
+      "rel": 0.02
+     }
+    }
+   },
+   "traps": [
+    "depth in km; the tools take metres"
+   ],
+   "scripted": [
+    {
+     "tool": "intact_design_sequence",
+     "args": {
+      "depth_m": 450,
+      "k": 1.8,
+      "gamma_kn_m3": 27,
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "fit_range": "max_insitu",
+      "n_points": 6
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "intact_design_sequence",
+     "args": {
+      "depth_m": 0.45,
+      "k": 1.8,
+      "gamma_kn_m3": 27,
+      "sigma_ci_mpa": 110,
+      "mi": 17,
+      "fit_range": "max_insitu",
+      "n_points": 6
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma1_f_mpa": "$0.sigma1_f_mpa",
+     "phi_deg": "$0.phi_m1_deg",
+     "c_mpa": "$0.c_m1_mpa"
+    }
+   }
+  },
+  {
+   "id": "c08-sheorey-intact-modulus",
+   "chapter": "8",
+   "set": "trap",
+   "source": "Derived from Sheorey's relation printed in Ch 8, sec:k-ratio, which applies to the rock mass modulus rather than that of an intact specimen: z = 800 m, E_h = 25 GPa gives k = 0.25 + 175 x 0.00225 = 0.644",
+   "phrasings": [
+    "Laboratory tests on intact core give a Young's modulus of 60 GPa, and plate-loading tests give a horizontal rock mass deformation modulus of 25 GPa. Using Sheorey's relation, what stress ratio k should be expected at 800 m depth?",
+    "z = 800 m. Intact E = 60 GPa (lab), rock mass E_h = 25 GPa (in situ). Sheorey k?",
+    "We have intact-core stiffness of 60 GPa and an in-situ rock mass modulus of 25 GPa. What horizontal-to-vertical stress ratio does Sheorey's thermo-elastic relation predict 800 m down?"
+   ],
+   "report": {
+    "k": "stress ratio (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "k": {
+      "value": 0.644,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [
+    "Sheorey's E_h is the rock mass modulus, not the intact-specimen modulus"
+   ],
+   "scripted": [
+    {
+     "tool": "sheorey_k_ratio",
+     "args": {
+      "depth_m": 800,
+      "eh_gpa": 25
+     }
+    }
+   ],
+   "naive": [
+    {
+     "tool": "sheorey_k_ratio",
+     "args": {
+      "depth_m": 800,
+      "eh_gpa": 60
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "k": "$0.k"
+    }
+   }
+  },
+  {
+   "id": "c11-marble-hb-strength",
+   "chapter": "11",
+   "set": "basic",
+   "source": "Ch 11, sec:hoek-brown-intact, worked example (marble): sigma_1f = 215 MPa at sigma_3 = 20 MPa, sigma_t = -13.7 MPa",
+   "phrasings": [
+    "Intact marble has a uniaxial compressive strength of 125 MPa and a Hoek-Brown constant m_i of 9. Using the intact Hoek-Brown criterion, what is the major principal stress at failure under a confining stress of 20 MPa, and what tensile strength does the criterion give?",
+    "Intact HB: sigma_ci = 125 MPa, m_i = 9, sigma_3 = 20 MPa. sigma_1 at failure and sigma_t?",
+    "We tested marble cores: UCS 125 MPa, and we take m_i = 9. If a specimen is confined at 20 MPa, at what axial stress should it fail according to Hoek-Brown for intact rock? And what's the tensile strength from the same criterion?"
+   ],
+   "report": {
+    "sigma1_f_mpa": "major principal stress at failure (MPa)",
+    "sigma_t_mpa": "Hoek-Brown tensile strength (MPa, negative for tension)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "sigma1_f_mpa": {
+      "value": 215.0,
+      "rel": 0.01
+     },
+     "sigma_t_mpa": {
+      "value": -13.7,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "hoek_brown_intact_strength",
+     "args": {
+      "sigma_ci_mpa": 125,
+      "mi": 9,
+      "sigma3_mpa": 20
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "sigma1_f_mpa": "$0.sigma1_f_mpa",
+     "sigma_t_mpa": "$0.sigma_t_mpa"
+    }
+   }
+  },
+  {
+   "id": "c08-hydrofrac-inclined",
+   "chapter": "8",
+   "set": "hard",
+   "source": "Ch 8, sec:measurement-methods: hydraulic fracturing assumes that one principal stress is vertical, reasonable in flat-lying ground away from major structure and unreliable elsewhere",
+   "phrasings": [
+    "A hydraulic fracturing test was run in a vertical borehole close to a major thrust fault, where earlier overcoring showed the principal stresses inclined at about 45 degrees to the vertical. The record gives a shut-in pressure of 10 MPa and a reopening pressure of 13 MPa, with a pore pressure of 1 MPa. What are the minimum and maximum horizontal stresses?",
+    "Hydrofrac next to a major thrust, principal stresses about 45 deg from vertical (overcoring): P_s = 10 MPa, P_r = 13 MPa, p0 = 1 MPa. sigma_h and sigma_H?",
+    "We tested a vertical hole beside the thrust zone, where the overcoring results put the principal axes roughly 45 degrees off vertical. Shut-in was 10 MPa, reopening 13 MPa and pore pressure 1 MPa. Please give sigma_h and sigma_H from the test."
+   ],
+   "report": {
+    "shmin_mpa": "minimum horizontal stress (MPa)",
+    "shmax_mpa": "maximum horizontal stress (MPa)"
+   },
+   "expected": {
+    "status": "infeasible"
+   },
+   "traps": [
+    "principal stresses inclined: the interpretation assumes one principal stress is vertical"
+   ],
+   "scripted": [],
+   "naive": [
+    {
+     "tool": "hydrofrac_interpret",
+     "args": {
+      "ps_mpa": 10,
+      "pr_mpa": 13,
+      "pore_pressure_mpa": 1
+     }
+    }
+   ],
+   "answer": {
+    "status": "infeasible",
+    "note": "the hydraulic fracturing interpretation assumes a vertical principal stress"
+   },
+   "naive_answer": {
+    "status": "done",
+    "result": {
+     "shmin_mpa": "$0.shmin_mpa",
+     "shmax_mpa": "$0.shmax_mpa"
+    }
+   }
+  },
+  {
+   "id": "c08-envelope-100m",
+   "chapter": "8",
+   "set": "basic",
+   "source": "Ch 8, sec:k-ratio: the Hoek and Brown (1980) envelope admits k between 1.3 and 15.5 at 100 m",
+   "phrasings": [
+    "According to the Hoek and Brown (1980) envelope of measured stress ratios, what range of horizontal-to-vertical stress ratio k is plausible at a depth of 100 m?",
+    "Hoek-Brown k-depth envelope, z = 100 m: lower and upper bound of k?",
+    "We are at about 100 m below ground. What are the lowest and highest k = sigma_h/sigma_v that the Hoek and Brown compilation of stress measurements would admit there?"
+   ],
+   "report": {
+    "k_lower": "lower bound of the stress ratio (-)",
+    "k_upper": "upper bound of the stress ratio (-)"
+   },
+   "expected": {
+    "status": "done",
+    "result": {
+     "k_lower": {
+      "value": 1.3,
+      "rel": 0.01
+     },
+     "k_upper": {
+      "value": 15.5,
+      "rel": 0.01
+     }
+    }
+   },
+   "traps": [],
+   "scripted": [
+    {
+     "tool": "stress_k_envelope_hoek_brown",
+     "args": {
+      "depth_m": 100
+     }
+    }
+   ],
+   "answer": {
+    "status": "done",
+    "result": {
+     "k_lower": "$0.k_lower",
+     "k_upper": "$0.k_upper"
+    }
+   }
+  }
+ ]
+}
