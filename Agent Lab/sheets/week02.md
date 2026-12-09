@@ -1,3 +1,4 @@
+<!-- agent lab sheet w02 03412cee -->
 # Agent lab, week 2: Stress and failure criteria for intact rock
 
 Book: Chapter 8, In-Situ Stress; Chapter 11, Stress, Strain and Intact Rock Behaviour.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week02-audit.jsonl"
+python "Agent Lab\lab.py" start 2
 python "Agent Lab\lab.py" tools 2
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week02.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week02-audit.jsonl`; `start 2` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week02.md" --audit "Agent Lab\work\week02-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week02.md"
 ```
+
+Submit two files, not renamed: `week02.md` and `week02-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -42,7 +51,7 @@ Report (when the status is `done`):
 - `k`: stress ratio (-)
 - `sigma_h_mpa`: horizontal stress (MPa)
 
-```json answer c08-sheorey-km
+```json answer w02-r1
 {
   "status": "",
   "result": {
@@ -61,7 +70,7 @@ Report (when the status is `done`):
 
 - `sigma1_f_mpa`: major principal stress at failure (MPa)
 
-```json answer c11-marble-tensile-confinement
+```json answer w02-r2
 {
   "status": "",
   "result": {
@@ -79,7 +88,7 @@ Report (when the status is `done`):
 
 - `bound`: one of: lower, upper
 
-```json answer c08-bound-crown-tension
+```json answer w02-r3
 {
   "status": "",
   "result": {
@@ -97,7 +106,7 @@ Report (when the status is `done`):
 
 - `regime`: one of: normal, strike_slip, reverse
 
-```json answer c11-stress-regime
+```json answer w02-r4
 {
   "status": "",
   "result": {
@@ -117,7 +126,7 @@ Report (when the status is `done`):
 - `phi_deg`: equivalent friction angle (deg)
 - `c_mpa`: equivalent cohesion (MPa)
 
-```json answer c11-sandstone-depth-km
+```json answer w02-r5
 {
   "status": "",
   "result": {
@@ -137,7 +146,7 @@ Report (when the status is `done`):
 
 - `k`: stress ratio (-)
 
-```json answer c08-sheorey-intact-modulus
+```json answer w02-r6
 {
   "status": "",
   "result": {
@@ -156,7 +165,7 @@ Report (when the status is `done`):
 - `sigma1_f_mpa`: major principal stress at failure (MPa)
 - `sigma_t_mpa`: Hoek-Brown tensile strength (MPa, negative for tension)
 
-```json answer c11-marble-hb-strength
+```json answer w02-r7
 {
   "status": "",
   "result": {
@@ -176,7 +185,7 @@ Report (when the status is `done`):
 - `shmin_mpa`: minimum horizontal stress (MPa)
 - `shmax_mpa`: maximum horizontal stress (MPa)
 
-```json answer c08-hydrofrac-inclined
+```json answer w02-r8
 {
   "status": "",
   "result": {
@@ -196,7 +205,7 @@ Report (when the status is `done`):
 - `k_lower`: lower bound of the stress ratio (-)
 - `k_upper`: upper bound of the stress ratio (-)
 
-```json answer c08-envelope-100m
+```json answer w02-r9
 {
   "status": "",
   "result": {

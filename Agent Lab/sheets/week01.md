@@ -1,3 +1,4 @@
+<!-- agent lab sheet w01 ee8778a6 -->
 # Agent lab, week 1: Engineering earth sciences and geotechnical topics
 
 Book: Chapter 1, Challenges and Opportunities in Modern Practice; Chapter 4, Engineering Geology; Chapter 7, Groundwater and Hydrogeology.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week01-audit.jsonl"
+python "Agent Lab\lab.py" start 1
 python "Agent Lab\lab.py" tools 1
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week01.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week01-audit.jsonl`; `start 1` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week01.md" --audit "Agent Lab\work\week01-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week01.md"
 ```
+
+Submit two files, not renamed: `week01.md` and `week01-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -42,7 +51,7 @@ Report (when the status is `done`):
 - `fraction`: volume fraction of the tunnel recovered as core (-)
 - `one_part_in`: 1/fraction (-)
 
-```json answer c01-sampling-fraction
+```json answer w01-r1
 {
   "status": "",
   "result": {
@@ -61,7 +70,7 @@ Report (when the status is `done`):
 
 - `tau_mpa`: peak shear strength (MPa)
 
-```json answer c04-barton-effective-stress
+```json answer w01-r2
 {
   "status": "",
   "result": {
@@ -79,7 +88,7 @@ Report (when the status is `done`):
 
 - `ground_type`: one of: karst_carbonates, swelling_ground, gas_bearing_strata, ultra_weak_heterogeneous
 
-```json answer c04-problem-anhydrite
+```json answer w01-r3
 {
   "status": "",
   "result": {
@@ -97,7 +106,7 @@ Report (when the status is `done`):
 
 - `q_l_min_per_m`: steady inflow per metre of tunnel (L/min per m)
 
-```json answer c07-goodman-water-table-depth
+```json answer w01-r4
 {
   "status": "",
   "result": {
@@ -116,7 +125,7 @@ Report (when the status is `done`):
 - `phi_peak_deg`: mobilised peak friction angle (deg)
 - `tau_mpa`: peak shear strength (MPa)
 
-```json answer c04-barton-jrc10
+```json answer w01-r5
 {
   "status": "",
   "result": {
@@ -135,7 +144,7 @@ Report (when the status is `done`):
 
 - `limit_state`: one of: ground_movement_serviceability, stability_support_capacity
 
-```json answer c01-shallow-limit-state
+```json answer w01-r6
 {
   "status": "",
   "result": {
@@ -153,7 +162,7 @@ Report (when the status is `done`):
 
 - `tau_mpa`: peak shear strength (MPa)
 
-```json answer c04-barton-thick-infill
+```json answer w01-r7
 {
   "status": "",
   "result": {
@@ -171,7 +180,7 @@ Report (when the status is `done`):
 
 - `fraction`: volume fraction of the tunnel recovered as core (-)
 
-```json answer c01-sampling-no-spacing
+```json answer w01-r8
 {
   "status": "",
   "result": {
@@ -189,7 +198,7 @@ Report (when the status is `done`):
 
 - `fraction`: volume fraction of the tunnel recovered as core (-)
 
-```json answer c01-sampling-radius
+```json answer w01-r9
 {
   "status": "",
   "result": {

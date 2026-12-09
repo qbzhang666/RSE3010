@@ -14,9 +14,12 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.optimize import brentq, minimize_scalar
 
+from ..._lazy import lazy
 from ..core import ToolError, tool
+
+brentq = lazy("scipy.optimize", "brentq")
+minimize_scalar = lazy("scipy.optimize", "minimize_scalar")
 
 GAMMA_W = 9.81
 LB_CONTINUUM = 0.1          # sec:sidewalls-fractured: below about a tenth, equivalent continuum

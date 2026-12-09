@@ -12,11 +12,13 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.optimize import brentq
-from scipy.stats import norm
 
 from ... import settlement
+from ..._lazy import lazy
 from ..core import ToolError, tool
+
+brentq = lazy("scipy.optimize", "brentq")
+ndtr = lazy("scipy.special", "ndtr")      # standard normal CDF
 
 # Limiting tensile strain at the category boundaries (per cent), Appendix E (sec:settlement-parameters-and-conversions)
 _CATEGORIES = (("negligible", 0.0, 0.05), ("very slight", 0.05, 0.075), ("slight", 0.075, 0.15),
@@ -358,7 +360,7 @@ def building_settlement_development(x_behind_face_m, i_m, s_final_mm=None):
     """Longitudinal development of settlement (Chapter 26): cumulative normal form, S/S_final = Phi(x/i) with x the
     distance behind the face. Half the final value occurs as the face passes and nearly all of it two trough widths
     behind; ahead of the face a structure hogs, and sags once the trough deepens beneath it."""
-    f = float(norm.cdf(x_behind_face_m / i_m))
+    f = float(ndtr(x_behind_face_m / i_m))
     out = {"fraction": f, "x_over_i": x_behind_face_m / i_m}
     if s_final_mm is not None:
         out["s_mm"] = f * s_final_mm

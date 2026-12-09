@@ -92,8 +92,11 @@ import math
 from dataclasses import asdict, dataclass, fields
 
 import numpy as np
-import pandas as pd
-from scipy.special import ndtr
+
+from ._lazy import lazy, lazy_module
+
+ndtr = lazy("scipy.special", "ndtr")
+pd = lazy_module("pandas")      # the agent's tools load this module but never need pandas
 
 OCCUPANCIES = ("Residential", "Teaching and office", "Unoccupied")
 STRUCTURE_CLASSES = ("Ordinary", "Heritage")

@@ -1,3 +1,4 @@
+<!-- agent lab sheet w11 ebe9755a -->
 # Agent lab, week 11: Stereonets and kinematic analysis
 
 Book: Chapter 9, Discontinuities and Structural Analysis; Appendix C, Stereographic nets.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week11-audit.jsonl"
+python "Agent Lab\lab.py" start 11
 python "Agent Lab\lab.py" tools 11
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week11.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week11-audit.jsonl`; `start 11` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week11.md" --audit "Agent Lab\work\week11-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week11.md"
 ```
+
+Submit two files, not renamed: `week11.md` and `week11-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -41,7 +50,7 @@ Report (when the status is `done`):
 
 - `net`: one of: equal_area, equal_angle
 
-```json answer c09-net-for-contouring
+```json answer w11-r1
 {
   "status": "",
   "result": {
@@ -60,7 +69,7 @@ Report (when the status is `done`):
 - `pole_trend_deg`: trend of the pole (deg)
 - `pole_plunge_deg`: plunge of the pole (deg)
 
-```json answer c09-pole-60-130
+```json answer w11-r2
 {
   "status": "",
   "result": {
@@ -80,7 +89,7 @@ Report (when the status is `done`):
 - `possible`: true if wedge sliding is kinematically possible
 - `plunge_deg`: plunge of the line of intersection (deg)
 
-```json answer c09-portal-wedge-face-strike
+```json answer w11-r3
 {
   "status": "",
   "result": {
@@ -99,7 +108,7 @@ Report (when the status is `done`):
 
 - `jp`: joint pyramid code as a three-digit string, one of: 000, 001, 010, 011, 100, 101, 110, 111
 
-```json answer c09-sidewall-removable-jp
+```json answer w11-r4
 {
   "status": "",
   "result": {
@@ -117,7 +126,7 @@ Report (when the status is `done`):
 
 - `weight_kn`: weight of the wedge (kN)
 
-```json answer c09-crown-wedge-no-unit-weight
+```json answer w11-r5
 {
   "status": "",
   "result": {
@@ -136,7 +145,7 @@ Report (when the status is `done`):
 - `pole_trend_deg`: trend of the pole (deg)
 - `pole_plunge_deg`: plunge of the pole (deg)
 
-```json answer c09-pole-strike-record
+```json answer w11-r6
 {
   "status": "",
   "result": {
@@ -156,7 +165,7 @@ Report (when the status is `done`):
 - `trend_deg`: trend of the line of intersection (deg)
 - `plunge_deg`: plunge of the line of intersection (deg)
 
-```json answer c09-same-plane-two-conventions
+```json answer w11-r7
 {
   "status": "",
   "result": {
@@ -175,7 +184,7 @@ Report (when the status is `done`):
 
 - `w`: Terzaghi weight after the cut-off (-)
 
-```json answer c09-terzaghi-pole-angle
+```json answer w11-r8
 {
   "status": "",
   "result": {
@@ -194,7 +203,7 @@ Report (when the status is `done`):
 - `trend_deg`: trend after rotation (deg)
 - `plunge_deg`: plunge after rotation (deg)
 
-```json answer c09-rotation-p1
+```json answer w11-r9
 {
   "status": "",
   "result": {

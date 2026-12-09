@@ -1,3 +1,4 @@
+<!-- agent lab sheet w08 56e5bbee -->
 # Agent lab, week 8: Numerical modelling
 
 Book: Chapter 17, Numerical Modelling.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week08-audit.jsonl"
+python "Agent Lab\lab.py" start 8
 python "Agent Lab\lab.py" tools 8
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week08.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week08-audit.jsonl`; `start 8` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week08.md" --audit "Agent Lab\work\week08-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week08.md"
 ```
+
+Submit two files, not renamed: `week08.md` and `week08-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -42,7 +51,7 @@ Report (when the status is `done`):
 - `i_m`: distance from the centreline to the point of inflection (m)
 - `s_max_mm`: maximum surface settlement (mm)
 
-```json answer c17-trough-shallow-clay
+```json answer w08-r1
 {
   "status": "",
   "result": {
@@ -61,7 +70,7 @@ Report (when the status is `done`):
 
 - `model`: one of: mohr_coulomb, hoek_brown, hardening_soil_small_strain, cwfs, creep_viscoplastic
 
-```json answer c17-constitutive-urban-settlement
+```json answer w08-r2
 {
   "status": "",
   "result": {
@@ -79,7 +88,7 @@ Report (when the status is `done`):
 
 - `family`: one of: continuum, boundary_element, distinct_element, combined_finite_discrete
 
-```json answer c17-method-blocky-crown
+```json answer w08-r3
 {
   "status": "",
   "result": {
@@ -97,7 +106,7 @@ Report (when the status is `done`):
 
 - `s_max_mm`: maximum surface settlement (mm)
 
-```json answer c17-trough-no-ground
+```json answer w08-r4
 {
   "status": "",
   "result": {
@@ -116,7 +125,7 @@ Report (when the status is `done`):
 - `i_m`: distance from the centreline to the point of inflection (m)
 - `s_max_mm`: maximum surface settlement (mm)
 
-```json answer c17-trough-crown-depth
+```json answer w08-r5
 {
   "status": "",
   "result": {
@@ -136,7 +145,7 @@ Report (when the status is `done`):
 - `n_kn_m`: hoop force in the lining at the junction (kN/m)
 - `m_knm_m`: bending moment in the lining at the junction (kNm/m)
 
-```json answer c17-plane-strain-junction
+```json answer w08-r6
 {
   "status": "",
   "result": {
@@ -157,7 +166,7 @@ Report (when the status is `done`):
 - `sigma_h_in_plane_kpa`: in-plane horizontal stress (kPa)
 - `sigma_h_out_of_plane_kpa`: out-of-plane horizontal stress (kPa)
 
-```json answer c17-initial-stress-two-unit
+```json answer w08-r7
 {
   "status": "",
   "result": {
@@ -177,7 +186,7 @@ Report (when the status is `done`):
 
 - `s_max_mm`: maximum surface settlement (mm)
 
-```json answer c17-trough-lining-diameter
+```json answer w08-r8
 {
   "status": "",
   "result": {
@@ -195,7 +204,7 @@ Report (when the status is `done`):
 
 - `s_max_mm`: maximum surface settlement (mm)
 
-```json answer c17-trough-vl-fraction
+```json answer w08-r9
 {
   "status": "",
   "result": {

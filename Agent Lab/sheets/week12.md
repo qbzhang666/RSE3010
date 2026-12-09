@@ -1,3 +1,4 @@
+<!-- agent lab sheet w12 be1ec3e0 -->
 # Agent lab, week 12: Construction methods underground
 
 Book: Chapter 22, Excavation Methods and Design Philosophies; Chapter 23, Mechanised Tunnelling; Chapter 25, Ground Improvement, Pre-Support and Construction Hazards; Chapter 26, Ground Movement, Monitoring and the Observational Method; Chapter 28, Risk, Contracts and Project Delivery.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week12-audit.jsonl"
+python "Agent Lab\lab.py" start 12
 python "Agent Lab\lab.py" tools 12
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week12.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week12-audit.jsonl`; `start 12` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week12.md" --audit "Agent Lab\work\week12-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week12.md"
 ```
+
+Submit two files, not renamed: `week12.md` and `week12-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -42,7 +51,7 @@ Report (when the status is `done`):
 - `crown_to_invert_kpa`: rise of the slurry pressure from crown to invert (kPa)
 - `target_within`: true if the setting satisfies both bounds from crown to invert
 
-```json answer c23-face-pressure-crown-check
+```json answer w12-r1
 {
   "status": "",
   "result": {
@@ -61,7 +70,7 @@ Report (when the status is `done`):
 
 - `crown_pressure_kpa`: slurry pressure to set at the crown (kPa)
 
-```json answer c23-face-window-closed
+```json answer w12-r2
 {
   "status": "",
   "result": {
@@ -80,7 +89,7 @@ Report (when the status is `done`):
 - `ppv_mm_s`: predicted peak particle velocity with 25 kg per delay (mm/s)
 - `max_charge_per_delay_kg`: largest charge per delay at 100 m for 5 mm/s (kg)
 
-```json answer c22-ppv-scaled-distance
+```json answer w12-r3
 {
   "status": "",
   "result": {
@@ -99,7 +108,7 @@ Report (when the status is `done`):
 
 - `machine`: one of: epb, slurry
 
-```json answer c23-machine-clean-sand
+```json answer w12-r4
 {
   "status": "",
   "result": {
@@ -117,7 +126,7 @@ Report (when the status is `done`):
 
 - `ppv_mm_s`: peak particle velocity at the concrete (mm/s)
 
-```json answer c22-near-field-concrete
+```json answer w12-r5
 {
   "status": "",
   "result": {
@@ -136,7 +145,7 @@ Report (when the status is `done`):
 - `n_ratio`: groutability ratio D15 soil / D85 grout (-)
 - `outcome`: one of: reliable, uncertain, not_achievable
 
-```json answer c25-groutability-micrometres
+```json answer w12-r6
 {
   "status": "",
   "result": {
@@ -156,7 +165,7 @@ Report (when the status is `done`):
 - `target_crown_kpa`: slurry pressure at the crown (kPa)
 - `target_within`: true if the setting satisfies both bounds from crown to invert
 
-```json answer c23-face-pressure-sensor-level
+```json answer w12-r7
 {
   "status": "",
   "result": {
@@ -175,7 +184,7 @@ Report (when the status is `done`):
 
 - `ppv_mm_s`: predicted peak particle velocity (mm/s)
 
-```json answer c22-ppv-total-charge
+```json answer w12-r8
 {
   "status": "",
   "result": {
@@ -193,7 +202,7 @@ Report (when the status is `done`):
 
 - `technique`: one of: smooth_blasting, presplitting
 
-```json answer c22-presplit-first
+```json answer w12-r9
 {
   "status": "",
   "result": {

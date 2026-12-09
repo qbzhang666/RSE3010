@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import math
 
-from scipy.optimize import brentq
-
 from ... import ccm
+from ..._lazy import lazy
 from ..core import ToolError, tool
+
+brentq = lazy("scipy.optimize", "brentq")
 
 A_PROP = {"type": "number", "exclusiveMinimum": 0, "description": "tunnel RADIUS a (m), not the diameter"}
 

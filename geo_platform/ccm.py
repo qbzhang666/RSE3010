@@ -32,7 +32,10 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.optimize import brentq
+
+from ._lazy import lazy
+
+brentq = lazy("scipy.optimize", "brentq")
 
 GRC_METHODS = ("Salençon (zero dilation; the book's form)", "Duncan Fama (1993)")
 LDP_METHODS = ("Vlachopoulos and Diederichs (2009)", "Panet (1995)", "Panet, exponential variant")

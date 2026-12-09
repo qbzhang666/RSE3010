@@ -15,11 +15,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
 from . import bench, core
+
+LAB_CURRENT = Path(__file__).resolve().parents[2] / "Agent Lab" / "work" / ".current"   # set by lab.py start
 
 
 def _print(x):
@@ -33,23 +36,34 @@ def mcp_serve():
     for line in sys.stdin:
         if not line.strip():
             continue
-        msg = json.loads(line)
+        try:
+            msg = json.loads(line)
+            bad = None if isinstance(msg, dict) else (-32600, "Invalid Request: not a single JSON-RPC object")
+        except ValueError:
+            bad = (-32700, "Parse error: not JSON")
+        if bad:                                      # a malformed message is answered, never the end of the server
+            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": None,
+                                         "error": {"code": bad[0], "message": bad[1]}}) + "\n")
+            sys.stdout.flush()
+            continue
+        if "id" not in msg:                          # a notification (initialized, cancelled): nothing to answer
+            continue
         mid, method, res, err = msg.get("id"), msg.get("method"), None, None
+        p = msg.get("params") if isinstance(msg.get("params"), dict) else {}
         if method == "initialize":
-            res = {"protocolVersion": msg.get("params", {}).get("protocolVersion", "2024-11-05"),
+            res = {"protocolVersion": p.get("protocolVersion", "2024-11-05"),
                    "capabilities": {"tools": {}},
                    "serverInfo": {"name": "underground-design-book", "version": __version__}}
         elif method == "tools/list":
             res = {"tools": tools}
         elif method == "tools/call":
-            p = msg.get("params", {})
             try:
-                out = core.call(p["name"], p.get("arguments") or {})
+                out = core.call(p.get("name"), p.get("arguments") or {})
                 res = {"content": [{"type": "text", "text": json.dumps(out)}]}
             except core.ToolError as e:
                 res = {"content": [{"type": "text", "text": f"error: {e}"}], "isError": True}
-        elif mid is None:
-            continue
+            except Exception as e:                   # noqa: BLE001 - a tool's own bug is reported, not fatal
+                res = {"content": [{"type": "text", "text": f"error: {type(e).__name__}: {e}"}], "isError": True}
         else:
             err = {"code": -32601, "message": f"unknown method {method}"}
         sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": mid, **({"error": err} if err else {"result": res})}) + "\n")
@@ -66,7 +80,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("list"); p.add_argument("--chapter"); p.add_argument("--query")
     p = sub.add_parser("describe"); p.add_argument("tool")
-    p = sub.add_parser("call"); p.add_argument("tool"); p.add_argument("args", nargs="?", default="{}")
+    p = sub.add_parser("call"); p.add_argument("tool"); p.add_argument("args", nargs="*")
     p = sub.add_parser("bench")
     p.add_argument("--agent", default="scripted"); p.add_argument("--k", type=int, default=3)
     p.add_argument("--set"); p.add_argument("--chapters"); p.add_argument("--modules")
@@ -86,10 +100,30 @@ def main(argv=None):
             _print({"error": f"unknown tool {a.tool}"}); return 1
         _print(core.REGISTRY[a.tool].schema("anthropic"))
     elif a.cmd == "call":
+        # usage errors in plain text, so the command they suggest can be copied as printed
+        lab_form = f'python "Agent Lab/lab.py" call {a.tool} key=value ...'
+        if len(a.args) > 1 or (a.args and not a.args[0].lstrip().startswith("{") and "=" in a.args[0]):
+            print("error: python -m geo_platform.agent call takes the arguments as one JSON object. key=value is "
+                  f"the Agent Lab's form, which also logs the call to the sheet's audit log:\n  {lab_form}")
+            return 1
         try:
-            _print(core.call(a.tool, json.loads(a.args)))
+            args = json.loads(a.args[0] if a.args else "{}")
+        except ValueError as e:
+            print(f"error: the arguments are not valid JSON ({e}). Windows PowerShell 5.1 removes the double quotes "
+                  f"inside an argument; there, and for an Agent Lab sheet (whose calls are logged), use:\n  {lab_form}")
+            return 1
+        if not isinstance(args, dict):
+            print("error: the arguments must be a JSON object, {...}"); return 1
+        try:
+            _print(core.call(a.tool, args))
         except (core.ToolError, ValueError) as e:
             _print({"error": str(e)}); return 1
+        except Exception as e:                       # noqa: BLE001 - a tool's own bug: a message, not a traceback
+            _print({"error": f"{a.tool} failed ({type(e).__name__}: {e}); this is a fault in the tool, not in "
+                             "the arguments: please report it"}); return 1
+        # someone typing at a terminal after lab.py start (a student), not a program such as a benchmark agent
+        if not os.environ.get("GEO_AGENT_AUDIT") and LAB_CURRENT.exists() and sys.stderr.isatty():
+            print(f"(not logged: an Agent Lab sheet's calls are made with  {lab_form})", file=sys.stderr)
     elif a.cmd == "validate":
         mods = _split(a.modules)
         errs = {}

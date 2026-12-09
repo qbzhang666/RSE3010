@@ -12,9 +12,11 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.optimize import brentq
 
+from ..._lazy import lazy
 from ..core import ToolError, tool
+
+brentq = lazy("scipy.optimize", "brentq")
 
 # ---------------------------------------------------------------------------
 # Book constants

@@ -59,6 +59,8 @@ MAX_TOOL_TEXT = 20000
 
 
 def run_tool(name: str, args: dict) -> str:
+    if not isinstance(args, dict):               # a model's slip goes back to it as an error, not a crash
+        return f"error: the arguments of {name} must be a JSON object, {{\"name\": value, ...}}"
     try:
         if name == "list_tools":
             out = core.listing(args.get("chapter"), args.get("query"))
@@ -82,7 +84,7 @@ def run_tool(name: str, args: dict) -> str:
         return text
     except core.ToolError as e:
         return f"error: {e}"
-    except (KeyError, TypeError) as e:
+    except (KeyError, TypeError, AttributeError, ValueError) as e:     # a slip of format costs a turn, no more
         return f"error: bad arguments for {name}: {e}"
 
 

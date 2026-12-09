@@ -37,7 +37,10 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.integrate import trapezoid
+
+from ._lazy import lazy
+
+trapezoid = lazy("scipy.integrate", "trapezoid")
 
 
 @dataclass(frozen=True)

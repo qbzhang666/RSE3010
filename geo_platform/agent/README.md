@@ -20,13 +20,15 @@ python -m geo_platform.agent mcp                                        # MCP se
 python -m pytest tests -q -k agent
 ```
 
-Run from the `RSE3010` folder. Needs numpy, scipy and jsonschema; `anthropic` only for the Anthropic agent.
+Run from the `RSE3010` folder. Needs numpy and scipy (`requirements-lab.txt`); `anthropic` only for the Anthropic
+agent. scipy is imported on a tool's first call (`geo_platform/_lazy.py`), so loading all the tools takes about a
+second. No tool needs pandas, which the platform's pages use. The tests also need pytest and jsonschema.
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `core.py` | registry, `@tool` decorator, argument validation (JSON schema), output guard, audit log |
+| `core.py` | registry, `@tool` decorator, argument check against the schema, output guard, audit log |
 | `tools/cNN_<topic>.py` | the tools of chapter NN (`appX_<topic>.py` for an appendix); imported automatically |
 | `tasks/cNN_<topic>.json` | the bench tasks of the same chapter, same stem as the tool module |
 | `bench.py` | task loading, scoring, scripted and naive agents, pass^k, external agents |
@@ -42,7 +44,10 @@ Copy their structure.
 
 1. One module per chapter, `tools/cNN_<topic>.py` (two digits). It imports only numpy, scipy, the standard
    library and `geo_platform` (`from ... import rock, ccm, settlement, lining, slopes, vibration`). It does not
-   import Streamlit, read or write files, or import another tool module.
+   import Streamlit, read or write files, or import another tool module. scipy is bound lazily, so that loading
+   every tool stays fast: `from ..._lazy import lazy`, then `brentq = lazy("scipy.optimize", "brentq")` at module
+   level. `test_agent_core.py` fails if loading the tools imports scipy, pandas or jsonschema, or if a tool needs
+   pandas (`requirements-lab.txt` leaves it out).
 2. Reuse `geo_platform` where it already implements the method, so the application, the book and the agent share
    one implementation. Where the method exists only in a figure script (`Underground Design and Construction
    Book/tools/figs/f*.py`, `tools/classic_figures.py`), reimplement it in the tool module (do not import the figure
@@ -61,6 +66,10 @@ Copy their structure.
      "cover above the crown, not the depth to the axis"). Give bounds (`minimum`, `exclusiveMinimum`,
      `maximum`) for physical limits. Optional arguments have a `"default"` (use `"default": None` for an optional
      argument with no value); arguments without a default are required. Use `enum` for method choices.
+     `core._check` checks the arguments itself, without jsonschema, and knows only the keywords in
+     `core.SCHEMA_KEYWORDS` (type, enum, the four bounds, items with minItems, maxItems and uniqueItems,
+     properties, required, additionalProperties). `test_agent_core.py` fails on any other keyword, and checks
+     `_check` against jsonschema on every task's arguments.
    * the function's docstring is the description the model reads: what the tool computes, when to use it, the
      equation in words, units, and the limits of validity. Two to six lines.
    * `returns`: output key -> meaning with unit. Output keys also end in their unit.

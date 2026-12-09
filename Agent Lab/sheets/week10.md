@@ -1,3 +1,4 @@
+<!-- agent lab sheet w10 ddb530f4 -->
 # Agent lab, week 10: Sustainability, resilience and the digital twin
 
 Book: Chapter 3, Sustainability, Carbon and Resilience; Chapter 2, Digital Engineering and the Lifecycle Digital Twin; Chapter 27, Operation and Asset Management.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week10-audit.jsonl"
+python "Agent Lab\lab.py" start 10
 python "Agent Lab\lab.py" tools 10
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week10.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week10-audit.jsonl`; `start 10` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week10.md" --audit "Agent Lab\work\week10-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week10.md"
 ```
+
+Submit two files, not renamed: `week10.md` and `week10-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -41,7 +50,7 @@ Report (when the status is `done`):
 
 - `factor_kgco2e_m3`: combined A1-A3 factor of the reinforced lining (kgCO2e/m3)
 
-```json answer c03-lining-combined-factor
+```json answer w10-r1
 {
   "status": "",
   "result": {
@@ -59,7 +68,7 @@ Report (when the status is `done`):
 
 - `r_index`: resilience index (-)
 
-```json answer c03-resilience-no-window
+```json answer w10-r2
 {
   "status": "",
   "result": {
@@ -79,7 +88,7 @@ Report (when the status is `done`):
 - `pv_relining`: present cost of the relining (units of one repair)
 - `cheaper`: one of: repair, relining
 
-```json answer c27-rate-as-fraction
+```json answer w10-r3
 {
   "status": "",
   "result": {
@@ -100,7 +109,7 @@ Report (when the status is `done`):
 - `overall_accuracy`: share of all faces classified correctly (-)
 - `recall`: recall on the fault gouge class (-)
 
-```json answer c02-gouge-nineteen-in-twenty
+```json answer w10-r4
 {
   "status": "",
   "result": {
@@ -119,7 +128,7 @@ Report (when the status is `done`):
 
 - `construction_contribution_mm`: settlement attributable to the works in the first construction year (mm)
 
-```json answer c02-attribution-cumulative
+```json answer w10-r5
 {
   "status": "",
   "result": {
@@ -137,7 +146,7 @@ Report (when the status is `done`):
 
 - `level`: one of: none (no structured asset model), descriptive (level 1), reflective (level 2), predictive (level 3), prescriptive (level 4)
 
-```json answer c02-maturity-simulation
+```json answer w10-r6
 {
   "status": "",
   "result": {
@@ -155,7 +164,7 @@ Report (when the status is `done`):
 
 - `gwp_a1a3_kgco2e`: A1-A3 carbon of the lining concrete per metre of tunnel (kgCO2e)
 
-```json answer c03-concrete-factor-per-kg
+```json answer w10-r7
 {
   "status": "",
   "result": {
@@ -173,7 +182,7 @@ Report (when the status is `done`):
 
 - `verdict`: one of: comparable, not_comparable
 
-```json answer c03-boundary-comparable
+```json answer w10-r8
 {
   "status": "",
   "result": {
@@ -191,7 +200,7 @@ Report (when the status is `done`):
 
 - `construction_contribution_mm`: settlement attributable to the works (mm)
 
-```json answer c02-attribution-no-archive
+```json answer w10-r9
 {
   "status": "",
   "result": {

@@ -21,12 +21,15 @@ Conventions every tool follows (see README.md in this folder):
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import importlib
 import json
 import math
+import numbers
 import os
 import pkgutil
+import sys
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -87,6 +90,7 @@ def tool(name: str, *, chapters, book_ref: str, summary: str, params: dict, retu
 
 
 _LOADED = False
+_AUDIT_WARNED = False
 LOAD_ERRORS: dict[str, str] = {}      # module -> error; a broken module does not stop the others loading
 MODULE_OF: dict[str, str] = {}        # tool name -> module that registered it
 
@@ -139,68 +143,146 @@ def _guard(v: Any, path: str = "") -> None:
             _guard(x, f"{path}[{i}]")
 
 
-_WARNED = False
-_TYPES = {"number": (int, float), "integer": (int,), "string": (str,), "boolean": (bool,), "object": (dict,),
-          "array": (list, tuple)}
+# The JSON-schema keywords the tools' argument schemas use. _check implements exactly these, with jsonschema's
+# meaning and wording on JSON-decoded values (dict, list, str, int, float, bool, None; numpy numbers count as
+# numbers); the core tests fail if a tool uses any other keyword, and they compare _check with jsonschema on every
+# task's arguments and on altered ones. Importing jsonschema costs one to four seconds, which every lab command and
+# the MCP server's start would pay, so it is used only by the tests.
+SCHEMA_KEYWORDS = {"type", "description", "default", "enum", "minimum", "maximum", "exclusiveMinimum",
+                   "exclusiveMaximum", "items", "minItems", "maxItems", "uniqueItems", "properties", "required",
+                   "additionalProperties"}
 
 
-def _basic_check(t: Tool, args: dict) -> None:
-    """The checks the tools rely on, for an installation without jsonschema: required and unknown arguments,
-    top-level types, enums and numeric bounds. Nested schemas are not checked."""
-    props = t.params.get("properties", {})
-    missing = [k for k in t.params.get("required", []) if k not in args]
-    if missing:
-        raise ToolError(f"{t.name}: arguments: missing {missing}")
-    if t.params.get("additionalProperties") is False:
-        extra = [k for k in args if k not in props]
-        if extra:
-            raise ToolError(f"{t.name}: arguments: Additional properties are not allowed ({extra})")
-    for k, v in args.items():
-        s = props.get(k, {})
-        if v is None and s.get("default", 0) is None:
-            continue
-        types = s.get("type")
-        types = [types] if isinstance(types, str) else (types or [])
-        if types and not any(isinstance(v, _TYPES.get(x, object)) and not (isinstance(v, bool) and x in
-                                                                          ("number", "integer")) for x in types):
-            raise ToolError(f"{t.name}: {k}: {v!r} is not of type {types}")
-        if "enum" in s and v not in s["enum"]:
-            raise ToolError(f"{t.name}: {k}: {v!r} is not one of {s['enum']}")
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            for key, bad in (("minimum", lambda b: v < b), ("maximum", lambda b: v > b),
-                             ("exclusiveMinimum", lambda b: v <= b), ("exclusiveMaximum", lambda b: v >= b)):
-                if key in s and bad(s[key]):
-                    raise ToolError(f"{t.name}: {k}: {v} violates {key} {s[key]}")
+class _SchemaError(Exception):
+    def __init__(self, where: str, message: str):
+        super().__init__(message)
+        self.where, self.message = where, message
+
+
+def _is_type(v: Any, x: str) -> bool:
+    if x == "null":
+        return v is None
+    if x == "boolean":
+        return isinstance(v, bool)
+    if isinstance(v, (bool, np.bool_)):
+        return False
+    if x == "integer":
+        return isinstance(v, numbers.Integral) or (isinstance(v, numbers.Real) and float(v).is_integer())
+    if x == "number":
+        return isinstance(v, numbers.Real)
+    if x == "string":
+        return isinstance(v, str)
+    if x == "array":
+        return isinstance(v, list)
+    if x == "object":
+        return isinstance(v, dict)
+    return True
+
+
+def _is_number(v: Any) -> bool:
+    return isinstance(v, numbers.Real) and not isinstance(v, (bool, np.bool_))
+
+
+def _same(a: Any, b: Any) -> bool:
+    """JSON equality: true and 1 differ, also inside lists and objects; 1 and 1.0 are equal."""
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same(a[k], b[k]) for k in a)
+    return isinstance(a, (bool, np.bool_)) == isinstance(b, (bool, np.bool_)) and a == b
+
+
+def _ints(s: dict, v: Any) -> Any:
+    """Python ints where the schema says integer: JSON's 16.0 is the integer 16 (and so is numpy's 16.0 or int64
+    16 from a caller in Python), and a tool that counts with it (range, list repetition) needs an int."""
+    if s.get("type") == "integer" and _is_number(v) and not isinstance(v, int) and float(v).is_integer():
+        return int(v)
+    if isinstance(v, list) and isinstance(s.get("items"), dict):
+        return [_ints(s["items"], x) for x in v]
+    if isinstance(v, dict):
+        props = s.get("properties", {})
+        return {k: _ints(props[k], x) if k in props else x for k, x in v.items()}
+    return v
+
+
+def _items(n: int) -> str:
+    return f"{n} item" + ("" if n == 1 else "s")
+
+
+def _check(s: dict, v: Any, where: str = "") -> None:
+    """Check v against schema s (the subset in SCHEMA_KEYWORDS). Raises _SchemaError with jsonschema's wording."""
+    types = s.get("type")
+    if types is not None:
+        types = [types] if isinstance(types, str) else list(types)
+        if not any(_is_type(v, x) for x in types):
+            raise _SchemaError(where, f"{v!r} is not of type {', '.join(repr(x) for x in types)}")
+    if "enum" in s and not any(_same(v, e) for e in s["enum"]):
+        raise _SchemaError(where, f"{v!r} is not one of {s['enum']!r}")
+    if _is_number(v):
+        if "minimum" in s and v < s["minimum"]:
+            raise _SchemaError(where, f"{v!r} is less than the minimum of {s['minimum']!r}")
+        if "exclusiveMinimum" in s and v <= s["exclusiveMinimum"]:
+            raise _SchemaError(where, f"{v!r} is less than or equal to the minimum of {s['exclusiveMinimum']!r}")
+        if "maximum" in s and v > s["maximum"]:
+            raise _SchemaError(where, f"{v!r} is greater than the maximum of {s['maximum']!r}")
+        if "exclusiveMaximum" in s and v >= s["exclusiveMaximum"]:
+            raise _SchemaError(where, f"{v!r} is greater than or equal to the maximum of {s['exclusiveMaximum']!r}")
+    if isinstance(v, list):
+        if "minItems" in s and len(v) < s["minItems"]:
+            raise _SchemaError(where, f"{v!r} is too short (at least {_items(s['minItems'])})")
+        if "maxItems" in s and len(v) > s["maxItems"]:
+            raise _SchemaError(where, f"{v!r} is too long (at most {_items(s['maxItems'])})")
+        if s.get("uniqueItems") and any(_same(x, y) for i, x in enumerate(v) for y in v[i + 1:]):
+            raise _SchemaError(where, f"{v!r} has non-unique elements")
+        if "items" in s:
+            for i, x in enumerate(v):
+                _check(s["items"], x, f"{where}/{i}" if where else str(i))
+    if isinstance(v, dict):
+        props = s.get("properties", {})
+        for k in s.get("required", []):
+            if k not in v:
+                raise _SchemaError(where, f"{k!r} is a required property")
+        extra = [k for k in v if k not in props]
+        if extra and s.get("additionalProperties") is False:
+            raise _SchemaError(where, "Additional properties are not allowed (" + ", ".join(repr(k) for k in extra)
+                               + (" was" if len(extra) == 1 else " were") + " unexpected)")
+        if extra and isinstance(s.get("additionalProperties"), dict):
+            for k in extra:
+                _check(s["additionalProperties"], v[k], f"{where}/{k}" if where else k)
+        for k, x in v.items():
+            if k in props:
+                ps = props[k]
+                if x is None and "default" in ps and ps["default"] is None:
+                    continue                     # null stands for "not given" where the default is null
+                _check(ps, x, f"{where}/{k}" if where else k)
+
+
+def _check_args(t: Tool, args: dict) -> None:
+    try:
+        _check(t.params, args)
+    except _SchemaError as e:
+        raise ToolError(f"{t.name}: {e.where or 'arguments'}: {e.message}") from None
 
 
 def _validate(t: Tool, args: dict) -> dict:
-    global _WARNED
-    try:
-        import jsonschema
-    except ImportError:
-        if not _WARNED:
-            import warnings
-            warnings.warn("jsonschema is not installed: tool arguments get a basic check only "
-                          "(pip install jsonschema)", RuntimeWarning, stacklevel=3)
-            _WARNED = True
-        _basic_check(t, args)
-    else:
-        try:
-            jsonschema.validate(args, t.params)
-        except jsonschema.ValidationError as e:
-            where = "/".join(str(p) for p in e.path) or "arguments"
-            raise ToolError(f"{t.name}: {where}: {e.message}") from None
+    _check_args(t, args)
     full = {k: v["default"] for k, v in t.params.get("properties", {}).items() if "default" in v}
-    full.update(args)
+    full.update(_ints(t.params, args))
     return full
 
 
 def call(name: str, args: dict | None = None, *, audit: str | None = None) -> dict:
     """Validate the arguments, run the tool, convert and guard the output. Raises ToolError."""
+    global _AUDIT_WARNED
     load_all()
-    if name not in REGISTRY:
-        raise ToolError(f"unknown tool {name}; use list_tools to see the tools")
+    if not isinstance(name, str) or name not in REGISTRY:
+        close = difflib.get_close_matches(name, list(REGISTRY), n=3) if isinstance(name, str) else []
+        raise ToolError(f"unknown tool {name!r}" + (f"; did you mean {', '.join(close)}?" if close else ".") +
+                        " Search the tools by topic (list_tools, or python -m geo_platform.agent list --query WORDS)")
     t = REGISTRY[name]
+    if args is not None and not isinstance(args, dict):
+        raise ToolError(f"{name}: the arguments must be a JSON object, {{\"name\": value, ...}}, not "
+                        f"{type(args).__name__}")
     args = dict(args or {})
     rec = {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "tool": name, "args": args}
     try:
@@ -217,14 +299,20 @@ def call(name: str, args: dict | None = None, *, audit: str | None = None) -> di
     except (ValueError, ZeroDivisionError, OverflowError, KeyError) as e:
         rec.update(ok=False, error=str(e)[:300])
         raise ToolError(f"{name}: {e}") from None
+    except Exception as e:                       # a tool's own bug: raised as it is, but logged as a failed call
+        rec.update(ok=False, error=f"{type(e).__name__}: {e}"[:300])
+        raise
     finally:
         path = audit or os.environ.get("GEO_AGENT_AUDIT")
         if path:
             try:
                 with open(path, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps(rec, default=str) + "\n")
-            except OSError:
-                pass
+            except OSError as e:
+                if not _AUDIT_WARNED:            # stderr: stdout carries the MCP protocol
+                    print(f"warning: the audit log {path} cannot be written ({e.strerror or e}); "
+                          "this call is not logged", file=sys.stderr)
+                    _AUDIT_WARNED = True
 
 
 def schemas(style: str = "anthropic", names=None) -> list[dict]:
@@ -237,7 +325,7 @@ def listing(chapter: str | None = None, query: str | None = None) -> list[dict]:
     """One line per tool, optionally filtered by chapter or by words in its name and summary."""
     load_all()
     out = []
-    q = [w.lower() for w in (query or "").split()]
+    q = [w.lower() for w in str(query or "").split()]          # a model may send a number or a list
     for n, t in sorted(REGISTRY.items(), key=lambda kv: (_chap_key(kv[1].chapters[0]), kv[0])):
         if chapter and str(chapter) not in t.chapters:
             continue

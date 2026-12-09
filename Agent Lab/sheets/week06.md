@@ -1,3 +1,4 @@
+<!-- agent lab sheet w06 11592a98 -->
 # Agent lab, week 6: Empirical design underground
 
 Book: Chapter 15, Empirical Design Methods; Chapter 13, Ground Behaviour and Face Stability; Chapter 14, Squeezing, Swelling and High-Stress Ground; Chapter 24, Shafts, Caverns and Multiple Openings.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week06-audit.jsonl"
+python "Agent Lab\lab.py" start 6
 python "Agent Lab\lab.py" tools 6
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week06.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week06-audit.jsonl`; `start 6` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week06.md" --audit "Agent Lab\work\week06-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week06.md"
 ```
+
+Submit two files, not renamed: `week06.md` and `week06-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -41,7 +50,7 @@ Report (when the status is `done`):
 
 - `strain_pct`: closure strain of the unsupported tunnel (%)
 
-```json answer c15-squeezing-principal-stresses
+```json answer w06-r1
 {
   "status": "",
   "result": {
@@ -59,7 +68,7 @@ Report (when the status is `done`):
 
 - `mechanism`: one of: structurally_controlled, stress_induced_spalling, stress_induced_yielding, transitional_detailed_analysis
 
-```json answer c15-decision-tree-mine
+```json answer w06-r2
 {
   "status": "",
   "result": {
@@ -78,7 +87,7 @@ Report (when the status is `done`):
 - `stability_ratio`: N of the unsupported face (-)
 - `sigma_t_required_kpa`: face pressure for N = 6 (kPa)
 
-```json answer c13-stability-ratio-crown-cover
+```json answer w06-r3
 {
   "status": "",
   "result": {
@@ -97,7 +106,7 @@ Report (when the status is `done`):
 
 - `crown_pressure_kpa`: support pressure to set at the crown (kPa)
 
-```json answer c13-window-closed-river
+```json answer w06-r4
 {
   "status": "",
   "result": {
@@ -115,7 +124,7 @@ Report (when the status is `done`):
 
 - `behaviour_class`: one of: massive, stratified, blocky, transition, heavily_fractured, weak_soft, high_stress
 
-```json answer c13-behaviour-high-stress
+```json answer w06-r5
 {
   "status": "",
   "result": {
@@ -134,7 +143,7 @@ Report (when the status is `done`):
 - `allowance_mm`: radial allowance at the mean strain (mm)
 - `percentile_allowance_mm`: radial allowance at the 84th-percentile strain (mm)
 
-```json answer c14-allowance-diameter
+```json answer w06-r6
 {
   "status": "",
   "result": {
@@ -156,7 +165,7 @@ Report (when the status is `done`):
 - `severity_low`: sigma_max/CI with CI = 0.4 UCS (-)
 - `severity_high`: sigma_max/CI with CI = 0.6 UCS (-)
 
-```json answer c15-spalling-severity
+```json answer w06-r7
 {
   "status": "",
   "result": {
@@ -177,7 +186,7 @@ Report (when the status is `done`):
 
 - `load_kn`: load per bolt (kN)
 
-```json answer c13-roof-suspension-56kn
+```json answer w06-r8
 {
   "status": "",
   "result": {
@@ -195,7 +204,7 @@ Report (when the status is `done`):
 
 - `support`: primary support designed with the RMR system (text)
 
-```json answer c15-rmr-squeezing-ground
+```json answer w06-r9
 {
   "status": "",
   "result": {

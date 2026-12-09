@@ -1,3 +1,4 @@
+<!-- agent lab sheet w03 ef646815 -->
 # Agent lab, week 3: Rock mass classification: RMR, Q and GSI
 
 Book: Chapter 10, Rock Mass Classification.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week03-audit.jsonl"
+python "Agent Lab\lab.py" start 3
 python "Agent Lab\lab.py" tools 3
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week03.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week03-audit.jsonl`; `start 3` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week03.md" --audit "Agent Lab\work\week03-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week03.md"
 ```
+
+Submit two files, not renamed: `week03.md` and `week03-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -41,7 +50,7 @@ Report (when the status is `done`):
 
 - `primary_estimate`: one of: chart, rmr89, jcond_correlation, jr_ja_correlation
 
-```json answer c10-gsi-primary-estimate
+```json answer w03-r1
 {
   "status": "",
   "result": {
@@ -60,7 +69,7 @@ Report (when the status is `done`):
 - `q`: rock mass quality Q (-)
 - `quality`: quality class
 
-```json answer c10-q-missing-srf
+```json answer w03-r2
 {
   "status": "",
   "result": {
@@ -79,7 +88,7 @@ Report (when the status is `done`):
 
 - `srf_category`: one of: weakness_zones, competent_rock_stress, squeezing, swelling
 
-```json answer c10-srf-category
+```json answer w03-r3
 {
   "status": "",
   "result": {
@@ -97,7 +106,7 @@ Report (when the status is `done`):
 
 - `gsi`: GSI (-)
 
-```json answer c10-gsi-rmr-poor-ground
+```json answer w03-r4
 {
   "status": "",
   "result": {
@@ -117,7 +126,7 @@ Report (when the status is `done`):
 - `spacing_m`: mean spacing (m)
 - `r3`: RMR89 spacing rating (-)
 
-```json answer c10-priest-hudson-spacing
+```json answer w03-r5
 {
   "status": "",
   "result": {
@@ -138,7 +147,7 @@ Report (when the status is `done`):
 - `rmr89_dry`: the RMR value the GSI is based on (-)
 - `gsi`: GSI (-)
 
-```json answer c10-gsi-basic-not-dry
+```json answer w03-r6
 {
   "status": "",
   "result": {
@@ -159,7 +168,7 @@ Report (when the status is `done`):
 - `rmr89_dry`: RMR'89 with R5 = 15 (-)
 - `gsi`: GSI from RMR'89 (-)
 
-```json answer c10-sandstone-rmr-gsi
+```json answer w03-r7
 {
   "status": "",
   "result": {
@@ -180,7 +189,7 @@ Report (when the status is `done`):
 - `q`: rock mass quality Q (-)
 - `quality`: one of: Exceptionally poor, Extremely poor, Very poor, Poor, Fair, Good, Very good, Extremely good, Exceptionally good
 
-```json answer c10-q-rqd-decimal
+```json answer w03-r8
 {
   "status": "",
   "result": {
@@ -199,7 +208,7 @@ Report (when the status is `done`):
 
 - `gsi`: GSI from the Q-system correlation (-)
 
-```json answer c10-gsi-q-prime
+```json answer w03-r9
 {
   "status": "",
   "result": {

@@ -1,0 +1,10 @@
+# The book agent (geo_platform/agent) and the Agent Lab (Agent Lab/lab.py)
+# only. A lab machine needs these and nothing else; requirements.txt adds
+# pandas, Streamlit and the plotting libraries for the platform and the
+# standalone scripts. No tool needs pandas, and scipy is imported only when a
+# tool needs it, so the lab's commands start in about a second.
+#
+# Install:  python -m pip install -r requirements-lab.txt
+
+numpy>=1.26            # tested at 2.4.3
+scipy>=1.11            # tested at 1.17.1

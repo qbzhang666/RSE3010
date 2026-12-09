@@ -21,7 +21,10 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.stats import norm
+
+from ._lazy import lazy
+
+ndtr = lazy("scipy.special", "ndtr")   # the standard normal CDF
 
 
 @dataclass(frozen=True)
@@ -80,7 +83,7 @@ def slope(bores: list[Bore], y) -> np.ndarray:
 
 def longitudinal_factor(x, face: float, i: float):
     """Fraction of the final settlement developed at x when the face is at ``face``."""
-    return norm.cdf((face - np.asarray(x, float)) / i)
+    return ndtr((face - np.asarray(x, float)) / i)
 
 
 def plan_field(bores: list[Bore], faces: list[float], x, y) -> np.ndarray:
@@ -88,7 +91,7 @@ def plan_field(bores: list[Bore], faces: list[float], x, y) -> np.ndarray:
     xx, yy = np.meshgrid(np.asarray(x, float), np.asarray(y, float))
     total = np.zeros_like(xx)
     for b, f in zip(bores, faces):
-        total += b.smax_mm * np.exp(-((yy - b.offset) ** 2) / (2 * b.i ** 2)) * norm.cdf((f - xx) / b.i)
+        total += b.smax_mm * np.exp(-((yy - b.offset) ** 2) / (2 * b.i ** 2)) * ndtr((f - xx) / b.i)
     return total
 
 

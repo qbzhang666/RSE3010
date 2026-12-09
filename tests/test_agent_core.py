@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -101,20 +102,223 @@ def test_cli_and_mcp():
     assert json.loads(lines[2]["result"]["content"][0]["text"])["ustar"] == pytest.approx(0.73)
 
 
-def test_basic_check_without_jsonschema():
-    # the fallback used when jsonschema is missing still refuses bad arguments
+def test_mcp_server_survives_malformed_messages():
+    # a client's slip is answered as an error, and the server goes on to the next message
+    msgs = "\n".join(["not json", "[1, 2]", json.dumps({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                                                        "params": {"arguments": {}}}),
+                      json.dumps({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
+                                  "params": {"name": "ccm_longitudinal_profile", "arguments": [1]}}),
+                      json.dumps({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": "x"}),
+                      json.dumps({"jsonrpc": "2.0", "id": 8, "method": "initialize", "params": "x"}),
+                      json.dumps({"jsonrpc": "2.0", "method": "tools/call",            # a notification: no answer
+                                  "params": {"name": "ccm_longitudinal_profile",
+                                             "arguments": {"x_m": 3, "a_m": 6, "method": "panet"}}}),
+                      json.dumps({"jsonrpc": "2.0", "id": 7, "method": "tools/list"})]) + "\n"
+    out = subprocess.run([sys.executable, "-m", "geo_platform.agent", "mcp"], cwd=ROOT, input=msgs,
+                         capture_output=True, text=True, env={**os.environ, "PYTHONPATH": ROOT}, timeout=120)
+    lines = [json.loads(x) for x in out.stdout.splitlines() if x.strip()]
+    assert out.returncode == 0, out.stderr
+    assert [m.get("id") for m in lines] == [None, None, 4, 5, 6, 8, 7]
+    assert [m["error"]["code"] for m in lines[:2]] == [-32700, -32600]        # not JSON; JSON but not one object
+    assert all(m["result"]["isError"] for m in lines[2:5]) and "tools" in lines[6]["result"]
+    assert lines[5]["result"]["serverInfo"]["name"] == "underground-design-book"
+
+
+def test_cli_call_points_key_value_to_the_lab():
+    env = {**os.environ, "PYTHONPATH": ROOT}
+    out = subprocess.run([sys.executable, "-m", "geo_platform.agent", "call", "ccm_ground_reaction", "p0_mpa=10",
+                          "a_m=3"], cwd=ROOT, capture_output=True, text=True, env=env, timeout=120)
+    assert out.returncode == 1 and 'python "Agent Lab/lab.py" call ccm_ground_reaction key=value' in out.stdout
+    assert "key=value is the Agent Lab's form" in out.stdout
+    assert "\\\"" not in out.stdout                                      # plain text: copied as printed
+    out = subprocess.run([sys.executable, "-m", "geo_platform.agent", "call", "ccm_ground_reaction", "{p0_mpa: 10}"],
+                         cwd=ROOT, capture_output=True, text=True, env=env, timeout=120)
+    assert out.returncode == 1 and "not valid JSON" in out.stdout and "lab.py" in out.stdout
+
+
+GOOD_CCM = {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1.72}
+
+
+def test_cli_call_says_it_is_not_logged_to_a_student_only(tmp_path, monkeypatch, capsys):
+    from geo_platform.agent import cli
+    current = tmp_path / ".current"
+    current.write_text("week07", encoding="utf-8")
+    monkeypatch.setattr(cli, "LAB_CURRENT", current)
+    monkeypatch.delenv("GEO_AGENT_AUDIT", raising=False)
+    for tty, said in ((True, True), (False, False)):          # a terminal after lab.py start; a program
+        monkeypatch.setattr(sys.stderr, "isatty", lambda: tty)
+        assert cli.main(["call", "ccm_ground_reaction", json.dumps(GOOD_CCM)]) == 0
+        assert ("not logged" in capsys.readouterr().err) is said
+    current.unlink()                                            # no lab session: nothing to say
+    monkeypatch.setattr(sys.stderr, "isatty", lambda: True)
+    assert cli.main(["call", "ccm_ground_reaction", json.dumps(GOOD_CCM)]) == 0
+    assert "not logged" not in capsys.readouterr().err
+
+
+def test_a_tool_that_fails_is_logged_as_failed(tmp_path, monkeypatch, capsys):
+    from geo_platform.agent import cli
+
+    def boom(**kw):
+        raise AttributeError("a bug")
+    core.load_all()
+    t = core.REGISTRY["ccm_ground_reaction"]
+    monkeypatch.setitem(core.REGISTRY, "boom_tool", core.Tool("boom_tool", ("16",), "x", "x", t.params, boom))
+    log = tmp_path / "a.jsonl"
+    with pytest.raises(AttributeError):
+        core.call("boom_tool", GOOD_CCM, audit=str(log))
+    rec = json.loads(log.read_text(encoding="utf-8"))
+    assert rec["ok"] is False and "AttributeError" in rec["error"]
+    assert cli.main(["call", "boom_tool", json.dumps(GOOD_CCM)]) == 1      # a message, not a traceback
+    assert "fault in the tool" in capsys.readouterr().out
+
+
+def test_arguments_that_are_not_an_object():
+    for args in ([1], "a_m=3", 5):
+        with pytest.raises(core.ToolError, match="must be a JSON object"):
+            core.call("ccm_ground_reaction", args)
+
+
+def _keywords(s, acc):
+    for k, v in s.items():
+        acc.add(k)
+        if k == "items" or (k == "additionalProperties" and isinstance(v, dict)):
+            _keywords(v, acc)
+        if k == "properties":
+            for p in v.values():
+                _keywords(p, acc)
+
+
+def test_schemas_use_only_checked_keywords():
+    # core._check implements exactly these; a tool using another keyword needs the checker extended first
+    for name, t in core.REGISTRY.items():
+        used = set()
+        _keywords(t.params, used)
+        assert used <= core.SCHEMA_KEYWORDS, f"{name}: {used - core.SCHEMA_KEYWORDS}"
+
+
+def test_argument_messages():
     t = core.REGISTRY["ccm_ground_reaction"]
     good = {"p0_mpa": 16.9, "a_m": 4.75, "nu": 0.22, "em_gpa": 2.12, "phi_deg": 23.8, "c_mpa": 1.72}
-    core._basic_check(t, good)
-    for bad, word in [({**good, "nu": 0.6}, "nu"), ({**good, "method": "x"}, "method"),
-                      ({**good, "extra": 1}, "Additional"), ({k: v for k, v in good.items() if k != "a_m"}, "missing"),
-                      ({**good, "a_m": "4.75"}, "type")]:
-        with pytest.raises(core.ToolError, match=word):
-            core._basic_check(t, bad)
-    # every task's scripted arguments pass the fallback as they pass jsonschema
+    core._check_args(t, good)
+    for bad, word in [({**good, "nu": 0.6}, "nu: 0.6 is greater than or equal to the maximum of 0.5"),
+                      ({**good, "method": "x"}, "method: 'x' is not one of"),
+                      ({**good, "extra": 1}, "Additional properties are not allowed"),
+                      ({k: v for k, v in good.items() if k != "a_m"}, "'a_m' is a required property"),
+                      ({**good, "a_m": "4.75"}, "a_m: '4.75' is not of type 'number'")]:
+        with pytest.raises(core.ToolError, match=re.escape(word)):
+            core._check_args(t, bad)
+
+
+def test_an_integer_valued_float_is_an_integer():
+    # JSON's 5.0 is the integer 5 (jsonschema agrees); the tool gets an int, so range() and list repetition work
+    args = {"segment_angle_deg": 67.5, "n_segments": 5, "key_centres_deg": [0, 67.5]}
+    assert core.call("ring_joint_stagger", {**args, "n_segments": 5.0}) == core.call("ring_joint_stagger", args)
+    with pytest.raises(core.ToolError, match=re.escape("n_segments: 5.5 is not of type 'integer'")):
+        core.call("ring_joint_stagger", {**args, "n_segments": 5.5})
+    assert core._ints({"type": "array", "items": {"type": "integer"}}, [1.0, 2]) == [1, 2]
+    assert type(core._ints({"type": "number"}, 3.0)) is float
+    # from Python, numpy's numbers too: the tool gets a plain int
+    import numpy as np
+    for n in (np.float32(5.0), np.int64(5)):
+        assert type(core._ints({"type": "integer"}, n)) is int
+        assert core.call("ring_joint_stagger", {**args, "n_segments": n}) == core.call("ring_joint_stagger", args)
+
+
+def test_unknown_tool_of_any_type():
+    for name in (None, 3, ["ccm_ground_reaction"], {"a": 1}, "ccm_ground_reacton"):
+        with pytest.raises(core.ToolError, match="unknown tool"):
+            core.call(name, {})
+
+
+def test_enum_and_unique_items_use_json_equality():
+    assert core._same([1, 2.0], [1.0, 2]) and core._same({"a": [1]}, {"a": [1.0]})
+    assert not core._same([True], [1]) and not core._same({"a": True}, {"a": 1}) and not core._same(1, True)
+    with pytest.raises(core._SchemaError, match="non-unique"):
+        core._check({"type": "array", "uniqueItems": True}, [[1, 2], [1.0, 2.0]])
+    core._check({"type": "array", "uniqueItems": True}, [[1], [True]])
+    with pytest.raises(core._SchemaError, match=re.escape("too short (at least 1 item)")):
+        core._check({"type": "array", "minItems": 1}, [])
+
+
+def _variants(t, args):
+    """The task's arguments, then altered copies: each argument of the wrong type, beyond each bound, off its
+    enum, each required argument left out, and an unknown argument."""
+    yield args
+    props = t.params.get("properties", {})
+    yield {**args, "unknown_argument_x": 1}
+    for k in t.params.get("required", []):
+        yield {a: v for a, v in args.items() if a != k}
+    for k, s in props.items():
+        for bad in ("text", 1.5, True, [1.0], {"a": 1}, 7):
+            yield {**args, k: bad}
+        for key in ("minimum", "exclusiveMinimum", "maximum", "exclusiveMaximum"):
+            if key in s:
+                yield {**args, k: s[key]}
+                yield {**args, k: s[key] - 1e-9}
+                yield {**args, k: s[key] + 1e-9}
+        if "enum" in s:
+            yield {**args, k: "not_an_option"}
+        if s.get("type") == "array" and isinstance(args.get(k), list):
+            yield {**args, k: []}
+            yield {**args, k: args[k] * 80}
+            yield {**args, k: args[k][:1] + ["text"]}
+
+
+def test_argument_check_matches_jsonschema():
+    # core._check replaces jsonschema at run time; on every task's arguments and on altered copies it must
+    # accept and refuse exactly what jsonschema does (except null for an argument whose default is null, which
+    # core accepts as "not given")
+    jsonschema = pytest.importorskip("jsonschema")
+    seen = 0
     for task in bench.load_tasks():
-        for step in task.scripted:
-            core._basic_check(core.REGISTRY[step["tool"]], step.get("args", {}))
+        for step in (task.scripted or []) + (task.naive or []):
+            t = core.REGISTRY[step["tool"]]
+            for args in _variants(t, step.get("args", {})):
+                try:
+                    jsonschema.validate(args, t.params)
+                    ref = True
+                except jsonschema.ValidationError:
+                    ref = False
+                try:
+                    core._check_args(t, args)
+                    mine = True
+                except core.ToolError:
+                    mine = False
+                assert mine == ref, f"{t.name} {args}: core {'accepts' if mine else 'refuses'}, jsonschema not"
+                seen += 1
+    assert seen > 10000
+
+
+def test_loading_the_tools_imports_no_heavy_library():
+    # the lab's commands and the MCP server start by loading every tool; scipy, pandas and jsonschema are
+    # imported only when a call needs them (geo_platform._lazy)
+    code = ("import sys; from geo_platform.agent import core; core.load_all(); "
+            "print(sorted({m.split('.')[0] for m in sys.modules} & {'scipy', 'pandas', 'jsonschema'}))")
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=120,
+                         env={**os.environ, "PYTHONPATH": ROOT})
+    assert out.stdout.strip() == "[]", out.stdout + out.stderr
+
+
+def test_every_reference_plan_runs_without_pandas():
+    # requirements-lab.txt leaves pandas out: a lab machine without it must still run every tool the tasks call
+    code = ("import sys; sys.modules['pandas'] = None\n"            # importing pandas now raises ImportError
+            "from geo_platform.agent import bench, core\n"
+            "bad, n = [], 0\n"
+            "for t in bench.load_tasks():\n"
+            "    for s in (t.scripted or []) + (t.naive or []):\n"
+            "        n += 1\n"
+            "        try:\n"
+            "            core.call(s['tool'], s.get('args', {}))\n"
+            "        except core.ToolError:\n"
+            "            pass\n"
+            "        except Exception as e:\n"
+            "            bad.append(f\"{t.id} {s['tool']}: {type(e).__name__}: {e}\")\n"
+            "bad += [f'{m} did not load: {e}' for m, e in core.LOAD_ERRORS.items()]\n"   # a module importing pandas
+            "print(n, bad)")
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, timeout=600,
+                         env={**os.environ, "PYTHONPATH": ROOT})
+    n, _, bad = out.stdout.strip().partition(" ")
+    assert out.returncode == 0 and int(n) > 400 and bad == "[]", out.stdout[-2000:] + out.stderr[-2000:]
 
 
 def test_llm_tool_messages_stay_valid_json():
@@ -123,6 +327,43 @@ def test_llm_tool_messages_stay_valid_json():
     assert len(full["tools"]) == len(core.REGISTRY)          # every tool named, nothing cut off
     assert json.loads(llm.run_tool("list_tools", {"chapter": "16"}))
     assert llm.run_tool("call_tool", {"arguments": {}}).startswith("error:")
+    for args in ([1], "x", None):                            # a model's slip goes back to it, not up as a crash
+        assert llm.run_tool("list_tools", args).startswith("error:")
+        assert llm.run_tool("describe_tool", args).startswith("error:")
+
+
+def test_null_fields_of_a_task_file_read_as_empty(tmp_path, monkeypatch):
+    t = json.loads((bench.TASK_DIR / "c16_analytical.json").read_text(encoding="utf-8"))["tasks"][0]
+    (tmp_path / "t.json").write_text(json.dumps({"tasks": [{**t, "traps": None, "source": None}]}), encoding="utf-8")
+    monkeypatch.setattr(bench, "TASK_DIR", tmp_path)
+    (task,) = bench.load_tasks()
+    assert (task.traps, task.source) == ([], "")
+
+
+@pytest.mark.parametrize("raw, value", [
+    ("−13.7", -13.7), ("–13.7", -13.7), ("1 234.5", 1234.5), ("1 234", 1234.0), ("0,29", 0.29),
+    ("11,17 mm", 11.17), ("1,234", 1234.0), ("1,234.5", 1234.5), ("1,234,567", 1234567.0), ("-.5", -0.5),
+    ("u = 11.17", 11.17), ("1.0E+05", 1e5), ("[0,20,40]", 2040.0),
+    # a label's digit is not the number, nor a part of an abbreviation's full stop
+    ("σ1 = 198.8 MPa", 198.8), ("sigma3 = -13.7", -13.7), ("us0_mm = 61.95", 61.95), ("p0 = 16.9", 16.9),
+    ("approx.11.17", 11.17), ("ca.0.29", 0.29), ("约12.7", 12.7),
+    # a decimal comma after a lone 0, a minus with a space after it, powers of ten
+    ("0,089", 0.089), ("-0,250", -0.25), ("10,089", 10089.0), ("− 13.7", -13.7), ("sigma = - 13.7", -13.7),
+    ("fos – 2.78", 2.78), ("1 × 10^5", 1e5), ("1×10⁵", 1e5), ("1.2×10⁻³", 1.2e-3), ("10^5", 1e5)])
+def test_numbers_as_people_write_them(raw, value):
+    assert bench._num(raw) == pytest.approx(value)
+
+
+@pytest.mark.parametrize("raw", ["GC3", "e5", "x12.5"])
+def test_a_label_is_not_read_as_a_number(raw):
+    assert bench._num(raw) is None
+
+
+def test_a_query_that_is_not_text_costs_the_model_a_turn():
+    from geo_platform.agent import llm
+    for q in (5, ["plastic", "radius"]):
+        out = llm.run_tool("list_tools", {"query": q})
+        assert isinstance(out, str) and (out.startswith("error:") or isinstance(json.loads(out), (list, dict)))
 
 
 def test_openai_agent_survives_malformed_arguments(monkeypatch):

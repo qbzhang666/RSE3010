@@ -76,8 +76,8 @@ def load_tasks(sets=None, chapters=None, modules=None) -> list[Task]:
         d = json.loads(f.read_text(encoding="utf-8"))
         for t in d["tasks"]:
             task = Task(t["id"], f.stem, str(t["chapter"]), t["set"], t["phrasings"], t["report"], t["expected"],
-                        t.get("scripted", []), t.get("naive"), t.get("answer", {}), t.get("naive_answer"),
-                        t.get("source", ""), t.get("traps", []))
+                        t.get("scripted") or [], t.get("naive"), t.get("answer") or {}, t.get("naive_answer"),
+                        t.get("source") or "", t.get("traps") or [])
             if sets and task.set not in sets:
                 continue
             if chapters and task.chapter not in {str(c) for c in chapters}:
@@ -97,13 +97,59 @@ def _norm(s: Any) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
 
 
+# .29, 1.0E+05, -.5; never from inside a word or a number: not the 1 of "sigma1 = 198.8", nor the .11 of
+# "approx.11.17", nor the 89 of "RMR'89" or the 2 of "m^2". Latin and Greek letters only, so a number written
+# straight after a Chinese word is still read.
+_WORD = r"A-Za-z_Ͱ-Ͽ"
+_LABEL_END = (rf"(?<![{_WORD}]['’′])(?<![{_WORD}]\^)(?<![{_WORD}'’′][\^_][{{(])"       # σ'1, RMR’89, R^2, σ_{1}
+              rf"(?<![{_WORD}][\^_][{{(][-+ ])(?<![{_WORD}]\^[-+])(?<![{_WORD}][\^_] )"   # s^{-1}, s^-1, σ_{ 1}
+              rf"(?<![{_WORD}]\^ [-+])(?<![{_WORD}][\^_][{{(] [-+])")                     # s^ -1, s^{ -1}
+NUMBER = (rf"[-+]?(?:(?<![{_WORD}\d])(?<!\d\.){_LABEL_END}\d+(?:\.\d*)?|(?<![{_WORD}\d.]){_LABEL_END}\.\d+)"
+          r"(?:[eE][-+]?\d+)?")
+_SPACED_GROUPS = re.compile(r"(?<![\d.])\d{1,3}(?:[    ]\d{3})+(?!\d)")   # 1 234.5
+# 0,29 and 11,17; and 0,089, since a thousands group never follows a lone 0
+_DECIMAL_COMMA = re.compile(r"(?<![\d.,])(\d+),(\d{1,2}|\d{4,}|(?<=(?<![\d.,])0,)\d{3})(?![\d.,])")
+_SUPERSCRIPT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+")
+# ^5, **(-3), ^{-4}, ^ - 4, ⁵, ⁻³; a space after it is kept, so the unit of "10^-5 1/s" stays apart
+_POWER = r"(?:\s*(?:\^|\*\*)\s*[({]?\s*([-+]?\s*\d+)(?:\s*[)}])?|([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))"
+_TIMES_TEN = re.compile(r"(\d)\s*[×xX*·⋅∙]\s*10" + _POWER)                      # 1.2 × 10^5, 1×10⁵, 1.2⋅10^5
+_TEN_TO = re.compile(r"(?<![\d.])10" + _POWER)                                  # 10^5 alone
+
+
+def _exponent(m) -> str:
+    return "e" + re.sub(r"\s", "", m.group(m.lastindex) or "").translate(_SUPERSCRIPT)
+
+
+def number_text(s: str) -> str:
+    """A number as people write it, in the form float() reads: a Unicode minus or an en dash before the digits (and
+    a minus with a space after it, at the start or after = or :), powers of ten (1.2 × 10^5, 1×10⁵, 10^5), digit
+    groups split by spaces (1 234.5) or commas (1,234.5), and a decimal comma (0,29). A comma followed by exactly
+    three digits is a thousands separator, so 1,234 is 1234, unless the whole part is 0 (0,089)."""
+    s = re.sub(r"[−–](?=\s*[\d.])", "-", s)
+    s = re.sub(rf"(?<=[{_WORD}])\s*\^\s*(?=[-+{{(\d])", "^", s)     # "m s ^ -1", "R ^ 2": a label's power, closed up
+    s = re.sub(rf"(?<=[{_WORD}]\^)([{{(]?)\s*([-+])\s+(?=\d)", r"\1\2", s)   # and its sign: "s ^ - 1", "s^{- 1}"
+    s = re.sub(r"(^\s*|[=:≈~]\s*)-\s+(?=\.?\d)", r"\1-", s)       # "− 13.7", "sigma = - 13.7"; not "fos – 2.78"
+    s = _TIMES_TEN.sub(lambda m: m.group(1) + _exponent(m), s)
+    s = _TEN_TO.sub(lambda m: "1" + _exponent(m), s)
+    s = _SPACED_GROUPS.sub(lambda m: re.sub(r"\D", "", m.group()), s)
+    return _DECIMAL_COMMA.sub(r"\1.\2", s).replace(",", "")
+
+
+def as_float(v: int | float) -> float:
+    """A number as a float; an integer too large for one is infinite, as 1e400 is."""
+    try:
+        return float(v)
+    except OverflowError:
+        return math.inf if v > 0 else -math.inf
+
+
 def _num(v):
     if isinstance(v, bool):
         return None
     if isinstance(v, (int, float)):
-        return float(v)
+        return as_float(v)
     if isinstance(v, str):
-        m = re.search(r"-?\d+(?:\.\d+)?(?:[eE]-?\d+)?", v.replace(",", ""))
+        m = re.search(NUMBER, number_text(v))
         return float(m.group()) if m else None
     return None
 

@@ -27,8 +27,9 @@ scikit-learn>=1.4
 XlsxWriter>=3.1
 openpyxl>=3.1
 
-# Required by the book agent (geo_platform/agent) to check tool arguments
-# against their schemas: types, bounds, enums and unknown arguments.
+# Used only by the tests: tests/test_agent_core.py checks the book agent's own
+# argument checker (geo_platform/agent/core.py) against jsonschema. The agent
+# itself does not import it; requirements-lab.txt is all a lab machine needs.
 jsonschema>=4.20       # tested at 4.26.0
 
 # Required by SMR Slope.py and smr_streamlit.py for the stereographic

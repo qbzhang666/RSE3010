@@ -1,3 +1,4 @@
+<!-- agent lab sheet w05 13e3d2dd -->
 # Agent lab, week 5: Site investigation and RQD
 
 Book: Chapter 5, Site Investigation and Data Reliability; Chapter 6, Three-Dimensional Ground Modelling.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week05-audit.jsonl"
+python "Agent Lab\lab.py" start 5
 python "Agent Lab\lab.py" tools 5
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week05.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week05-audit.jsonl`; `start 5` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week05.md" --audit "Agent Lab\work\week05-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week05.md"
 ```
+
+Submit two files, not renamed: `week05.md` and `week05-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -41,7 +50,7 @@ Report (when the status is `done`):
 
 - `gamma`: semivariance at 50 m (GSI squared)
 
-```json answer c06-variogram-nugget-percent
+```json answer w05-r1
 {
   "status": "",
   "result": {
@@ -59,7 +68,7 @@ Report (when the status is `done`):
 
 - `rqd_pct`: Rock Quality Designation of the run (%)
 
-```json answer c05-core-run-depth-interval
+```json answer w05-r2
 {
   "status": "",
   "result": {
@@ -78,7 +87,7 @@ Report (when the status is `done`):
 - `rqd_pct`: Rock Quality Designation (%)
 - `tcr_pct`: total core recovery (%)
 
-```json answer c05-core-run-rqd
+```json answer w05-r3
 {
   "status": "",
   "result": {
@@ -97,7 +106,7 @@ Report (when the status is `done`):
 
 - `rqd_pct`: Rock Quality Designation of the run (%)
 
-```json answer c05-core-run-contradictory
+```json answer w05-r4
 {
   "status": "",
   "result": {
@@ -115,7 +124,7 @@ Report (when the status is `done`):
 
 - `estimate`: kriged GSI at chainage 80 m (-)
 
-```json answer c06-kriging-across-front
+```json answer w05-r5
 {
   "status": "",
   "result": {
@@ -133,7 +142,7 @@ Report (when the status is `done`):
 
 - `model`: one of: geological, hydrogeological, ground, design
 
-```json answer c06-model-type-hydro
+```json answer w05-r6
 {
   "status": "",
   "result": {
@@ -151,7 +160,7 @@ Report (when the status is `done`):
 
 - `gamma`: semivariance at the separation (normalised, -)
 
-```json answer c06-variogram-spherical
+```json answer w05-r7
 {
   "status": "",
   "result": {
@@ -169,7 +178,7 @@ Report (when the status is `done`):
 
 - `rqd_class`: one of: excellent, good, fair, poor, very poor
 
-```json answer c05-deere-class
+```json answer w05-r8
 {
   "status": "",
   "result": {
@@ -187,7 +196,7 @@ Report (when the status is `done`):
 
 - `rqd_pct`: expected RQD of the vertical hole (%)
 
-```json answer c05-rqd-spacing-not-frequency
+```json answer w05-r9
 {
   "status": "",
   "result": {

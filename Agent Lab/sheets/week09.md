@@ -1,3 +1,4 @@
+<!-- agent lab sheet w09 7811a93f -->
 # Agent lab, week 9: Integrated design
 
 Book: Chapter 21, Reliability, Optimisation and Integrated Design; Chapter 19, Linings, Waterproofing and Durability; Chapter 20, Seismic and Dynamic Design; Appendix G, Codes and standards.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week09-audit.jsonl"
+python "Agent Lab\lab.py" start 9
 python "Agent Lab\lab.py" tools 9
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week09.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week09-audit.jsonl`; `start 9` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week09.md" --audit "Agent Lab\work\week09-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week09.md"
 ```
+
+Submit two files, not renamed: `week09.md` and `week09-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -42,7 +51,7 @@ Report (when the status is `done`):
 - `crown_moment_knm`: moment at the crown of the segment (kNm)
 - `max_tension_mpa`: largest fibre tension (MPa)
 
-```json answer c19-segment-stacking
+```json answer w09-r1
 {
   "status": "",
   "result": {
@@ -61,7 +70,7 @@ Report (when the status is `done`):
 
 - `averaged_value_deg`: 5 per cent fractile of the spatial average (deg)
 
-```json answer c21-averaging-no-correlation-length
+```json answer w09-r2
 {
   "status": "",
   "result": {
@@ -80,7 +89,7 @@ Report (when the status is `done`):
 - `axial_strain_max`: largest free-field axial strain (-)
 - `shear_strain_max`: free-field shear strain (-)
 
-```json answer c20-free-field-mm-per-s
+```json answer w09-r3
 {
   "status": "",
   "result": {
@@ -99,7 +108,7 @@ Report (when the status is `done`):
 
 - `cause`: one of: bursting_or_eccentric_thrust, flexure, lipping_or_point_bearing
 
-```json answer c19-crack-diagnosis
+```json answer w09-r4
 {
   "status": "",
   "result": {
@@ -118,7 +127,7 @@ Report (when the status is `done`):
 - `point_value_deg`: 5 per cent fractile of the point value (deg)
 - `averaged_value_deg`: 5 per cent fractile of the spatial average (deg)
 
-```json answer c21-characteristic-averaged
+```json answer w09-r5
 {
   "status": "",
   "result": {
@@ -138,7 +147,7 @@ Report (when the status is `done`):
 - `crown_moment_knm`: moment at the crown of the segment (kNm)
 - `max_tension_mpa`: largest fibre tension (MPa)
 
-```json answer c19-segment-internal-diameter
+```json answer w09-r6
 {
   "status": "",
   "result": {
@@ -158,7 +167,7 @@ Report (when the status is `done`):
 - `point_value_deg`: 5 per cent fractile of the point value (deg)
 - `averaged_value_deg`: 5 per cent fractile of the spatial average (deg)
 
-```json answer c21-characteristic-cov-fraction
+```json answer w09-r7
 {
   "status": "",
   "result": {
@@ -177,7 +186,7 @@ Report (when the status is `done`):
 
 - `k_phi_knm_rad`: rotational stiffness of the joint (kNm/rad)
 
-```json answer c19-joint-outside-band
+```json answer w09-r8
 {
   "status": "",
   "result": {
@@ -195,7 +204,7 @@ Report (when the status is `done`):
 
 - `geotechnical_category`: one of: GC1, GC2, GC3
 
-```json answer c21-geotechnical-category-city
+```json answer w09-r9
 {
   "status": "",
   "result": {

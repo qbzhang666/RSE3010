@@ -33,8 +33,8 @@ if [ ! -x "$VENV/bin/python" ]; then
   "$PY" -m venv "$VENV"
 fi
 "$VENV/bin/python" -m pip install --quiet --upgrade pip
-"$VENV/bin/python" -m pip install --quiet "numpy>=1.26" "scipy>=1.11" "pandas>=2.2" "jsonschema>=4.20"
-"$VENV/bin/python" -c 'import sys, numpy, scipy, pandas, jsonschema; print("Python", sys.version.split()[0], "with numpy, scipy, pandas, jsonschema")'
+"$VENV/bin/python" -m pip install --quiet -r requirements-lab.txt
+"$VENV/bin/python" -c 'import sys, numpy, scipy; print("Python", sys.version.split()[0], "with numpy, scipy")'
 
 say "ollama"
 curl -sf "$OLLAMA_URL/api/version" >/dev/null \

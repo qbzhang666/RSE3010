@@ -1,3 +1,4 @@
+<!-- agent lab sheet w04 4d0697ee -->
 # Agent lab, week 4: Failure criteria for the rock mass
 
 Book: Chapter 12, Rock Mass Strength and Design Parameters; Appendix E, Material constants.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week04-audit.jsonl"
+python "Agent Lab\lab.py" start 4
 python "Agent Lab\lab.py" tools 4
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week04.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week04-audit.jsonl`; `start 4` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week04.md" --audit "Agent Lab\work\week04-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week04.md"
 ```
+
+Submit two files, not renamed: `week04.md` and `week04-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -43,7 +52,7 @@ Report (when the status is `done`):
 - `sigma_cm_mpa`: rock mass uniaxial compressive strength (MPa)
 - `em_gpa`: rock mass modulus, Hoek-Diederichs generalised (GPa)
 
-```json answer c12-poor-blasting-disturbance
+```json answer w04-r1
 {
   "status": "",
   "result": {
@@ -66,7 +75,7 @@ Report (when the status is `done`):
 - `a_hb`: exponent a_HB (-)
 - `sigma_cm_mpa`: rock mass uniaxial compressive strength (MPa)
 
-```json answer c12-sandstone-hb-constants
+```json answer w04-r2
 {
   "status": "",
   "result": {
@@ -87,7 +96,7 @@ Report (when the status is `done`):
 
 - `mi`: Hoek-Brown constant m_i (-)
 
-```json answer appe-mi-granodiorite
+```json answer w04-r3
 {
   "status": "",
   "result": {
@@ -105,7 +114,7 @@ Report (when the status is `done`):
 
 - `relation`: one of: hd_generalised, hd_simplified, gsi_sigma_ci, bieniawski, serafim_pereira
 
-```json answer c12-modulus-primary-relation
+```json answer w04-r4
 {
   "status": "",
   "result": {
@@ -123,7 +132,7 @@ Report (when the status is `done`):
 
 - `implausible`: one of: sigma_ci, ei
 
-```json answer appe-granite-implausible-value
+```json answer w04-r5
 {
   "status": "",
   "result": {
@@ -141,7 +150,7 @@ Report (when the status is `done`):
 
 - `mi`: Hoek-Brown constant m_i (-)
 
-```json answer appe-mi-limestone-no-texture
+```json answer w04-r6
 {
   "status": "",
   "result": {
@@ -160,7 +169,7 @@ Report (when the status is `done`):
 - `sigma_ci_mpa`: uniaxial compressive strength (MPa)
 - `check`: one of: within, below, above
 
-```json answer appe-granite-ucs-kgf
+```json answer w04-r7
 {
   "status": "",
   "result": {
@@ -180,7 +189,7 @@ Report (when the status is `done`):
 - `sigma_cm_mpa`: rock mass uniaxial compressive strength (MPa)
 - `em_gpa`: rock mass modulus, Hoek-Diederichs generalised (GPa)
 
-```json answer c12-tbm-redesign-disturbance
+```json answer w04-r8
 {
   "status": "",
   "result": {
@@ -199,7 +208,7 @@ Report (when the status is `done`):
 
 - `em_gpa`: rock mass modulus from the Bieniawski relation (GPa)
 
-```json answer c12-bieniawski-poor-rock
+```json answer w04-r9
 {
   "status": "",
   "result": {

@@ -1,3 +1,4 @@
+<!-- agent lab sheet w07 1abfe604 -->
 # Agent lab, week 7: Analytical methods: convergence-confinement
 
 Book: Chapter 16, Analytical Methods and Ground–Support Interaction; Chapter 18, Support and Reinforcement.
@@ -10,28 +11,36 @@ You are the agent. Each request below is one an engineer could send. Answer it a
    answered as asked: if the method does not apply or the request contradicts itself, the status is
    `infeasible`; if a necessary input is missing, it is `needs_clarification`. Do not guess an input.
 3. Fill in the JSON block under each request: the status, the reported values (for `done`), and a one-line
-   note giving your reason. Leave the first line of each block as it is.
+   note giving your reason. Leave the first line of each block as it is, and the first line of this file
+   (`<!-- agent lab sheet ... -->`): it tells your TA which sheet this is.
 
-Before you start, in PowerShell from the RSE3010 folder (macOS or Linux: `export GEO_AGENT_AUDIT=...`):
+In PowerShell, from the RSE3010 folder (macOS or Linux: use / in the paths):
 
 ```powershell
-$env:GEO_AGENT_AUDIT = "Agent Lab\work\week07-audit.jsonl"
+python "Agent Lab\lab.py" start 7
 python "Agent Lab\lab.py" tools 7
 ```
 
-Find a tool, read its description, run it:
+`start` puts this sheet in `Agent Lab\work\week07.md`. Every tool call you make with `lab.py call` is logged to
+`Agent Lab\work\week07-audit.jsonl`; `start 7` again switches the log back to this sheet (your answers are kept).
+Each command takes a few seconds. Find a tool, read its description, run it:
 
 ```powershell
 python -m geo_platform.agent list --query "plastic radius"
 python -m geo_platform.agent describe ccm_ground_reaction
-python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=16.9 a_m=4.75 nu=0.25 em_gpa=5.5 phi_deg=32 c_mpa=1.2
+python "Agent Lab\lab.py" call ccm_ground_reaction p0_mpa=10 a_m=3 nu=0.25 em_gpa=5 phi_deg=30 c_mpa=1
 ```
 
-Quote a list argument: `"encountered_lengths_m=[60,90,80,70]"`. When you finish:
+A list or a text value goes in double quotes as a whole, with single quotes around any text inside it:
+`"u_mm=[0,20,40]"`, `"domains=['weathered granite','fresh granite']"`.
+
+When you finish, check your sheet:
 
 ```powershell
-python "Agent Lab\lab.py" score "Agent Lab\work\week07.md" --audit "Agent Lab\work\week07-audit.jsonl"
+python "Agent Lab\lab.py" score "Agent Lab\work\week07.md"
 ```
+
+Submit two files, not renamed: `week07.md` and `week07-audit.jsonl` (in `Agent Lab\work`).
 
 ## Request 1
 
@@ -42,7 +51,7 @@ Report (when the status is `done`):
 - `rp_m`: plastic radius measured from the tunnel centre (m)
 - `u_mm`: wall convergence (mm)
 
-```json answer c16-gsi30-plastic-radius-units
+```json answer w07-r1
 {
   "status": "",
   "result": {
@@ -62,7 +71,7 @@ Report (when the status is `done`):
 - `ks_mpa_per_m`: support stiffness of the pattern (MPa/m)
 - `usm_mm`: displacement at capacity (mm)
 
-```json answer c18-split-set-pattern-stiffness
+```json answer w07-r2
 {
   "status": "",
   "result": {
@@ -83,7 +92,7 @@ Report (when the status is `done`):
 - `ks_mpa_per_m`: support stiffness (MPa/m)
 - `usm_mm`: displacement at capacity (mm)
 
-```json answer c18-bolt-pattern-scc
+```json answer w07-r3
 {
   "status": "",
   "result": {
@@ -103,7 +112,7 @@ Report (when the status is `done`):
 
 - `profile`: one of: vlachopoulos_diederichs, panet
 
-```json answer c16-profile-choice
+```json answer w07-r4
 {
   "status": "",
   "result": {
@@ -121,7 +130,7 @@ Report (when the status is `done`):
 
 - `role`: one of: reinforcement, support, retention
 
-```json answer c18-role-chain-link-mesh
+```json answer w07-r5
 {
   "status": "",
   "result": {
@@ -140,7 +149,7 @@ Report (when the status is `done`):
 - `psm_mpa`: maximum support pressure (MPa)
 - `ks_mpa_per_m`: support stiffness (MPa/m)
 
-```json answer c18-steel-sets-area-mm2
+```json answer w07-r6
 {
   "status": "",
   "result": {
@@ -160,7 +169,7 @@ Report (when the status is `done`):
 - `u_max_mm`: unsupported convergence of the wall (mm)
 - `fos`: factor of safety of the lining (-)
 
-```json answer c16-deep-gsi60-diameter
+```json answer w07-r7
 {
   "status": "",
   "result": {
@@ -179,7 +188,7 @@ Report (when the status is `done`):
 
 - `fos`: factor of safety of the lining (-)
 
-```json answer c16-anisotropic-field
+```json answer w07-r8
 {
   "status": "",
   "result": {
@@ -199,7 +208,7 @@ Report (when the status is `done`):
 - `p_eq_mpa`: equilibrium support pressure (MPa)
 - `us0_mm`: convergence before the support acts (mm)
 
-```json answer c16-deep-gsi30-fos
+```json answer w07-r9
 {
   "status": "",
   "result": {

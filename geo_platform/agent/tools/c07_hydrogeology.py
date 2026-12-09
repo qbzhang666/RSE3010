@@ -12,16 +12,18 @@ from __future__ import annotations
 
 import math
 
-from scipy.special import erfc, erfcinv
-
+from ..._lazy import lazy
 from ..core import ToolError, tool
+
+erfc = lazy("scipy.special", "erfc")
+erfcinv = lazy("scipy.special", "erfcinv")
 
 TO_LMIN = 1000.0 * 60.0          # m3/s per m -> L/min per m
 LUGEON_M_S = 1.3e-7              # Appendix E (app:constants): 1 Lu ~ 1.3e-7 m/s
 GAMMA_W = 9.81                   # Appendix E: a head of 1 m of water = 9.81 kPa
 DAY_S = 86400.0
-ERFCINV_HALF = float(erfcinv(0.5))     # 0.4769
-ERFCINV_TENTH = float(erfcinv(0.1))    # 1.1631
+ERFCINV_HALF = 0.4769362762044699     # erfcinv(0.5), written out so loading the module needs no scipy
+ERFCINV_TENTH = 1.1630871536766743    # erfcinv(0.1)
 
 GOODMAN = {
     "k_w_m_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 1e-2,

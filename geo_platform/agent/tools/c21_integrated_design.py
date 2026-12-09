@@ -16,11 +16,14 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.optimize import brentq
-from scipy.stats import norm
 
 from ... import ccm
+from ..._lazy import lazy
 from ..core import ToolError, tool
+
+brentq = lazy("scipy.optimize", "brentq")
+ndtr = lazy("scipy.special", "ndtr")      # standard normal CDF
+ndtri = lazy("scipy.special", "ndtri")    # its inverse
 
 Z05 = 1.645                                     # standard normal deviate of the 5 per cent fractile (as printed)
 
@@ -117,7 +120,7 @@ def characteristic_value_fractile(mean, cov_pct=None, std_dev=None, fractile_pct
     if cov_pct is not None and cov_pct < 1.0:
         notes.append(f"cov_pct = {cov_pct:g} per cent is far below published ranges (5 to 40 per cent); "
                      "check that a fraction was not given for a percentage")
-    z = Z05 if abs(fractile_pct - 5.0) < 1e-9 else float(-norm.ppf(fractile_pct / 100.0))
+    z = Z05 if abs(fractile_pct - 5.0) < 1e-9 else float(-ndtri(fractile_pct / 100.0))
     sign = -1.0 if unfavourable_when == "low" else 1.0
     lengths = (averaging_length_m, correlation_length_m)
     if length_over_correlation is not None and any(v is not None for v in lengths):
@@ -389,8 +392,8 @@ def reliability_index_normal(mean=None, std_dev=None, threshold=None, failure_si
     if given[0]:
         beta = (mean - threshold) / std_dev if failure_side == "below" else (threshold - mean) / std_dev
     elif given[2]:
-        beta = float(-norm.ppf(probability))
-    pf = float(norm.cdf(-beta))
+        beta = float(-ndtri(probability))
+    pf = float(ndtr(-beta))
     notes = ["beta < 0: the mean already lies on the unsatisfactory side"] if beta < 0 else []
     return {"beta": beta, "pf": pf, "one_in": 1.0 / pf if pf > 0 else None, "notes": notes}
 
@@ -465,7 +468,7 @@ def reliability_squeezing_pem(gsi, sci_mpa, mi, p0_mpa, gsi_sd=0, sci_sd_mpa=0, 
     mu, sd = float(ratios.mean()), float(ratios.std())
     thr = math.sqrt(0.2 / threshold_strain_pct)
     if sd > 1e-12:
-        beta, pf = (mu - thr) / sd, float(norm.cdf(-(mu - thr) / sd))
+        beta, pf = (mu - thr) / sd, float(ndtr(-(mu - thr) / sd))
     else:
         beta = pf = None
         sd = 0.0
